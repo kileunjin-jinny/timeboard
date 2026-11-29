@@ -306,25 +306,43 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 }
 /* ── 📖 오늘의 속담 · 🈶 오늘의 한자 ── */
 .study-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis}
-#dailyStudy{position:fixed;inset:0;margin:auto;width:min(430px,calc(100vw - 28px));max-height:calc(100dvh - 22px);overflow:auto;padding:clamp(20px,4vw,30px) clamp(19px,4vw,28px) clamp(16px,3vw,22px);border:none;border-radius:28px;background:radial-gradient(circle at 50% 0,#fffdf8 0,#fff1f6 46%,#f6ecfb 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;text-align:center;font-family:inherit}
+#dailyStudy{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 20px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2.2vw,20px) clamp(13px,2.2vw,22px) clamp(11px,1.8vw,16px);border:none;border-radius:26px;background:radial-gradient(circle at 50% 0,#fffdf8 0,#fff1f6 46%,#f6ecfb 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;text-align:center;font-family:inherit}
 #dailyStudy::backdrop{background:#4b2f3e5c}
-#dailyStudy .study-kicker{display:block;font-size:clamp(13px,3.3vw,16px);font-weight:900;letter-spacing:.02em;color:#b4638a;margin:0 0 8px}
-#dailyStudy .study-glyph{font-size:clamp(70px,16vw,104px);line-height:1.02;font-weight:800;color:#7b3f60;margin:2px 0 2px;font-family:"Jua","Malgun Gothic",sans-serif}
-#dailyStudy .study-reading{margin:0 0 10px;font-size:clamp(17px,4.4vw,22px);font-weight:900;color:#9a4d6e;letter-spacing:-.01em}
-#dailyStudy .study-title{margin:0 0 9px;font-size:clamp(21px,5vw,28px);line-height:1.32;color:#7b3f60;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
-#dailyStudy .study-desc{margin:0 0 10px;font-size:clamp(15px,3.9vw,19px);line-height:1.55;color:#6b4a5c;font-weight:750;word-break:keep-all;overflow-wrap:anywhere}
-#dailyStudy .study-words{margin:0 0 clamp(14px,3vw,18px);padding:8px 12px;border-radius:14px;background:#fff9fc;border:1px dashed #e7c4d4;font-size:clamp(13px,3.4vw,16px);color:#8a5b74;font-weight:850;line-height:1.4;word-break:keep-all}
-#dailyStudy .study-btns{display:flex;gap:8px}
-#dailyStudy .study-btns button{flex:1;min-height:52px;border:none;border-radius:16px;font-family:inherit;font-weight:900;font-size:clamp(16px,4.2vw,20px);letter-spacing:-.02em;cursor:pointer}
+#dailyStudy .study-kicker{display:block;font-size:clamp(12px,2.2vw,15px);font-weight:900;letter-spacing:.02em;color:#b4638a;margin:0 0 4px}
+#dailyStudy .study-reading{margin:0 0 3px;font-size:clamp(19px,3.2vw,24px);font-weight:900;color:#9a4d6e;letter-spacing:-.01em}
+#dailyStudy .study-title{margin:0 0 2px;font-size:clamp(18px,2.9vw,23px);line-height:1.28;color:#7b3f60;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere}
+#dailyStudy .study-desc{margin:8px 0 0;font-size:clamp(14px,2.6vw,18px);line-height:1.45;color:#6b4a5c;font-weight:750;word-break:keep-all;overflow-wrap:anywhere}
+#dailyStudy .study-words{margin:7px 0 0;padding:6px 12px;border-radius:13px;background:#fff9fc;border:1px dashed #e7c4d4;font-size:clamp(12px,2.2vw,15px);color:#8a5b74;font-weight:850;line-height:1.4;word-break:keep-all}
+#dailyStudy .study-comic{margin:7px 0 0}
+#dailyStudy .study-cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+#dailyStudy .cut{margin:0;padding:0;border-radius:13px;overflow:hidden;background:#fffdf9;box-shadow:0 3px 10px #b9859a26,inset 0 0 0 2px #f6e0ea;animation:cut-in .42s cubic-bezier(.2,.9,.3,1.25) both;cursor:pointer}
+#dailyStudy .cut-svg{display:block;width:100%;height:auto;overflow:hidden}
+#dailyStudy .study-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:3px}
+#dailyStudy .step{margin:0;padding:0;position:relative;border-radius:13px;overflow:hidden;background:#fffdf9;box-shadow:0 3px 10px #b9859a26,inset 0 0 0 2px #f6e0ea;animation:cut-in .42s cubic-bezier(.2,.9,.3,1.25) both;cursor:pointer}
+#dailyStudy .step figcaption{position:absolute;left:0;right:0;bottom:0;padding:2px 0 3px;font-size:clamp(9px,1.5vw,11px);font-weight:900;letter-spacing:.01em;color:#8a5b74;background:#fffdf9e0}
+#dailyStudy .study-arw{font-style:normal;font-size:clamp(13px,2vw,18px);font-weight:900;color:#c68aa6;animation:arw-pulse 1.1s ease-in-out infinite}
+#dailyStudy .hanja-final{animation:hanja-glow 1.8s ease-in-out infinite}
+#dailyStudy .hanja-halo{animation:halo 1.8s ease-in-out infinite;transform-origin:100px 72px}
+@keyframes cut-in{from{opacity:0;transform:translateY(9px) scale(.93)}to{opacity:1;transform:none}}
+@keyframes arw-pulse{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.2);opacity:1}}
+@keyframes hanja-glow{0%,100%{filter:none}50%{filter:drop-shadow(0 0 6px #e79abd)}}
+@keyframes halo{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+#dailyStudy .study-btns{display:flex;gap:7px;margin-top:9px}
+#dailyStudy .study-btns button{flex:1;min-height:46px;border:none;border-radius:15px;font-family:inherit;font-weight:900;font-size:clamp(14px,2.6vw,18px);letter-spacing:-.02em;cursor:pointer;padding:0 6px;white-space:nowrap}
 #dailyStudy .study-speak{background:#fff;border:2px solid #e7b7c9;color:#9a4767;box-shadow:0 3px 0 #f0dae2}
 #dailyStudy .study-speak:active{transform:translateY(2px);box-shadow:0 1px 0 #f0dae2}
+#dailyStudy .study-replay{background:#fff;border:2px solid #ddd0ee;color:#7b5f96;box-shadow:0 3px 0 #e8e0f4}
+#dailyStudy .study-replay:active{transform:translateY(2px);box-shadow:0 1px 0 #e8e0f4}
 #dailyStudy .study-close{background:#b96382;color:#fff;box-shadow:0 4px 0 #9c4b69}
 #dailyStudy .study-close:active{transform:translateY(2px);box-shadow:0 2px 0 #9c4b69}
-#dailyStudy button:focus-visible{outline:3px solid #7b3f60;outline-offset:3px}
+#dailyStudy .study-video{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:7px;min-height:34px;border-radius:12px;background:#eef7fd;border:1.5px dashed #b9d6e8;color:#4a6f8a;font-weight:900;font-size:clamp(12px,2vw,14px);text-decoration:none}
+#dailyStudy .study-video:active{background:#e2f0fa}
+#dailyStudy button:focus-visible,#dailyStudy a:focus-visible{outline:3px solid #7b3f60;outline-offset:3px}
 #dailyStudy[open]{animation:time-popup-in .3s cubic-bezier(.2,.9,.3,1.18) both}
-@media(prefers-reduced-motion:reduce){#dailyStudy[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){#dailyStudy[open],#dailyStudy .cut,#dailyStudy .step,#dailyStudy .study-arw,#dailyStudy .hanja-final,#dailyStudy .hanja-halo{animation:none}}
 @media(max-width:430px){#shell>header .study-btn{font-size:11.5px;padding:6px 8px;gap:2px}}
-@media(orientation:landscape) and (max-height:440px){#dailyStudy{padding:12px 18px 14px;border-radius:20px}#dailyStudy .study-kicker{margin-bottom:4px;font-size:12px}#dailyStudy .study-glyph{font-size:52px;margin:0}#dailyStudy .study-reading{margin-bottom:4px;font-size:16px}#dailyStudy .study-title{font-size:19px;margin-bottom:5px}#dailyStudy .study-desc{font-size:14px;margin-bottom:6px;line-height:1.4}#dailyStudy .study-words{padding:5px 10px;margin-bottom:8px;font-size:12px}#dailyStudy .study-btns button{min-height:42px;font-size:15px}}
+@media(max-width:640px){#dailyStudy{width:calc(100vw - 14px)}#dailyStudy .study-cuts{grid-template-columns:1fr}#dailyStudy .study-cuts .cut{max-height:44vh}#dailyStudy .study-cuts .cut-svg{max-height:44vh;margin:0 auto}#dailyStudy .study-steps{grid-template-columns:1fr;gap:5px}#dailyStudy .study-arw{transform:rotate(90deg);justify-self:center;line-height:1}#dailyStudy .study-steps .step{max-height:26vh}#dailyStudy .study-steps .step-svg{max-height:26vh}}
+@media(orientation:landscape) and (max-height:440px){#dailyStudy{padding:8px 14px 10px;border-radius:18px;width:min(620px,calc(100vw - 14px))}#dailyStudy .study-kicker{margin-bottom:2px;font-size:11px}#dailyStudy .study-title{font-size:17px}#dailyStudy .study-reading{font-size:17px}#dailyStudy .study-desc{font-size:13px;margin-top:5px}#dailyStudy .study-words{padding:4px 10px;margin-top:5px;font-size:11px}#dailyStudy .study-btns button{min-height:38px;font-size:14px}#dailyStudy .study-btns{margin-top:6px}#dailyStudy .study-video{min-height:28px;font-size:11px;margin-top:5px}}
 </style>
 </head>
 <body>
@@ -541,12 +559,13 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <dialog id="timePopup" class="time-popup" aria-labelledby="timePopupTitle" aria-describedby="timePopupMsg"><span class="time-popup-spark" aria-hidden="true">✦ ✿ ✦</span><h2 id="timePopupTitle">🎒 8시 30분이에요!</h2><p id="timePopupMsg">지아야, 이제 유치원 출발할 시간이에요 ✨</p><button type="button" class="time-popup-ok" id="timePopupOk" autofocus>확인</button></dialog>
 <dialog id="dailyStudy" class="study-popup" aria-label="오늘의 속담">
 <span class="study-kicker" id="studyKicker">📖 오늘의 속담</span>
-<div class="study-glyph" id="studyGlyph" hidden aria-hidden="true">日</div>
 <p class="study-reading" id="studyReading" hidden></p>
 <h2 class="study-title" id="studyTitle">가는 말이 고와야 오는 말이 곱다</h2>
+<div class="study-comic" id="studyComic" aria-live="polite"></div>
 <p class="study-desc" id="studyDesc">내가 예쁘게 말하면 친구도 예쁘게 말해요.</p>
 <p class="study-words" id="studyWords" hidden></p>
-<div class="study-btns"><button type="button" class="study-speak" id="studySpeak">🔊 읽어주기</button><button type="button" class="study-close" id="studyClose" autofocus>닫기</button></div>
+<div class="study-btns"><button type="button" class="study-speak" id="studySpeak">🔊 읽어주기</button><button type="button" class="study-replay" id="studyReplay">↻ 다시 보기</button><button type="button" class="study-close" id="studyClose" autofocus>닫기</button></div>
+<a class="study-video" id="studyVideo" href="https://www.youtube.com/" target="_blank" rel="noopener">🎬 짧은 영상 더 보기</a>
 </dialog>
 <button id="night" type="button" aria-label="화면을 터치하여 1분 동안 대시보드 보기"></button>
 <dialog id="editor"><form id="editForm"><h2>우리 가족 할 일 바꾸기</h2><p>이모지와 할 일을 입력하세요. 매일 반복할 목록이에요. 최대 10개까지 추가할 수 있어요.</p><div id="editRows"></div><button class="secondary" type="button" id="addTask">＋ 할 일 추가</button><div id="editError" role="alert"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel">취소</button><button type="submit" class="primary">저장하기</button></div></form></dialog>
@@ -1249,75 +1268,492 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
 })();
 </script>
 <script>
-/* ---------- 📖 오늘의 속담 · 🈶 오늘의 한자 (한국 시간 기준 하루씩 번갈아) ---------- */
+/* ---------- 📖 오늘의 속담 · 🈶 오늘의 한자 (3컷 만화 · 그림→한자 변신) ---------- */
 (()=>{
  'use strict';
- /* 속담 30개: 7살이 이해하기 쉬운 기초 속담과 쉬운 뜻 */
+ const INK='#7d4f63', SKIN='#ffdfcc', HAIRC='#6b4636', PINK='#f7a8c4', CHEEK='#ffb0c4', BE='#e7b9cb';
+ const BG={day:['#dff1ff','#ccebc0'],night:['#4e4d7d','#60618f'],room:['#fff1e4','#f4d9c2'],
+  rain:['#ccd9e8','#bccfbb'],sunset:['#ffd9c2','#d3dcb4'],dawn:['#ffe9dc','#d9edc9'],
+  sky:['#dff1ff','#eef7ff'],paper:['#fffaf2','#fff4e6'],none:['#fffaf2','#fffaf2']};
+ const STARS=[[26,20,3],[52,36,2],[78,16,2.4],[118,30,2],[148,18,2.6],[170,44,2],[36,54,2],[96,44,1.8],[140,60,1.6]];
+
+ /* ---------- 기본 도형 도구 ---------- */
+ const G=(x,y,s,inner,flip)=>`<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})">${inner}</g>`;
+ const line=(d,c,w=3)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const star=(x,y,r=5,c='#fff3b0')=>`<path d="M${x},${y-r} L${x+r*.32},${y-r*.32} L${x+r},${y} L${x+r*.32},${y+r*.32} L${x},${y+r} L${x-r*.32},${y+r*.32} L${x-r},${y} L${x-r*.32},${y-r*.32}Z" fill="${c}"/>`;
+ const heart=(x,y,s=1,c='#f07a9b')=>G(x,y,s,`<path d="M0,6C-3,3-10,-2-10,-7c0-3.4,2.6-5.6,5.6-5.6C-2,-12.6,0,-11,0,-9.4c0-1.6,2-3.2,4.4-3.2C7.4-12.6,10,-10.4,10,-7c0,5-7,10-10,13z" fill="${c}"/>`);
+ const sparkle=(x,y,s=1,c='#ffd66e')=>`<g transform="translate(${x},${y}) scale(${s})">${star(0,0,7,c)}</g>`;
+ const sun=(x,y,r=13,faceOn=false)=>`<g>${[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return line(`M${x+Math.cos(t)*(r+4)},${y+Math.sin(t)*(r+4)} L${x+Math.cos(t)*(r+10)},${y+Math.sin(t)*(r+10)}`,'#ffc35c',3)}).join('')}<circle cx="${x}" cy="${y}" r="${r}" fill="#ffdf8f"/>${faceOn?`<circle cx="${x-4}" cy="${y-1}" r="1.7" fill="${INK}"/><circle cx="${x+4}" cy="${y-1}" r="1.7" fill="${INK}"/><path d="M${x-3},${y+4} q3,3 6,0" fill="none" stroke="${INK}" stroke-width="1.8" stroke-linecap="round"/>`:''}</g>`;
+ const moon=(x,y,r=11,sky='#4e4d7d')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff3c9"/><circle cx="${x+r*.42}" cy="${y-r*.16}" r="${r*.86}" fill="${sky}"/>`;
+ const cloud=(x,y,s=1,c='#ffffff')=>G(x,y,s,`<ellipse cx="-12" cy="3" rx="12" ry="8.5" fill="${c}"/><ellipse cx="1" cy="-4" rx="14" ry="11" fill="${c}"/><ellipse cx="16" cy="3" rx="11" ry="8" fill="${c}"/><rect x="-12" y="1" width="28" height="9" rx="4" fill="${c}"/>`);
+ const rain=(x,y,s=1)=>cloud(x,y,s)+[0,1,2].map(i=>line(`M${x-10+i*10},${y+10*s+6} l-3,9`,'#7fb0d8',2.6)).join('');
+ const tree=(x,y,s=1)=>G(x,y,s,`<rect x="-5" y="-34" width="10" height="34" rx="4" fill="#b07a52"/><circle cx="0" cy="-52" r="20" fill="#8ecb8a"/><circle cx="-16" cy="-42" r="13" fill="#a5d79c"/><circle cx="16" cy="-42" r="13" fill="#a5d79c"/>`);
+ const pine=(x,y,s=1)=>G(x,y,s,`<rect x="-4" y="-18" width="8" height="18" rx="3" fill="#a9744f"/><path d="M0,-92 L22,-50 H-22Z" fill="#82c287"/><path d="M0,-72 L26,-34 H-26Z" fill="#93cf95"/>`);
+ const bush=(x,y,s=1)=>G(x,y,s,`<circle cx="-10" cy="0" r="10" fill="#a5d79c"/><circle cx="6" cy="-3" r="12" fill="#8ecb8a"/><circle cx="18" cy="2" r="8" fill="#a5d79c"/>`);
+ const grass=(x,y)=>[0,1,2].map(i=>line(`M${x+i*5},${y} q1,-7 ${(i-1)*3},-11`,'#8ecb8a',2.4)).join('');
+ const flower=(x,y,c='#f7a8c4')=>`${line(`M${x},${y} v-16`,'#7fb871',2.6)}<circle cx="${x-5}" cy="${y-20}" r="5" fill="${c}"/><circle cx="${x+5}" cy="${y-20}" r="5" fill="${c}"/><circle cx="${x}" cy="${y-25}" r="5" fill="${c}"/><circle cx="${x}" cy="${y-14}" r="5" fill="${c}"/><circle cx="${x}" cy="${y-20}" r="3" fill="#ffd66e"/>`;
+ const hill=(x,y,w=80,h=30,c='#bfe3b0')=>`<path d="M${x-w/2},${y} Q${x},${y-h} ${x+w/2},${y}Z" fill="${c}"/>`;
+ const mountains=(y=128)=>`<path d="M-10,${y} L34,${y-58} L62,${y-30} L92,${y-72} L128,${y-24} L160,${y-50} L210,${y}Z" fill="#c3d7e8"/><path d="M34,${y-58} L46,${y-44} L38,${y-40} L30,${y-46}Z" fill="#fff"/><path d="M92,${y-72} L106,${y-55} L97,${y-50} L88,${y-57}Z" fill="#fff"/>`;
+ const house=(x,y,s=1)=>G(x,y,s,`<rect x="-26" y="-38" width="52" height="38" rx="4" fill="#ffe6cd" stroke="#e0b79b" stroke-width="2"/><path d="M-32,-38 L0,-64 L32,-38Z" fill="#f4a3b6"/><rect x="-8" y="-22" width="16" height="22" rx="3" fill="#d99a74"/><rect x="-22" y="-30" width="10" height="9" rx="2" fill="#cfe9f7"/>`);
+ const barn=(x,y,s=1,openDoor=false)=>G(x,y,s,`<rect x="-32" y="-38" width="64" height="38" rx="3" fill="#f6b3a8" stroke="#d98a80" stroke-width="2"/><path d="M-36,-38 L0,-64 L36,-38Z" fill="#e8867c"/><rect x="-13" y="-30" width="26" height="30" rx="2" fill="${openDoor?'#8b5d4c':'#c06b62'}"/>${openDoor?'':`<path d="M-13,-30 L13,0 M13,-30 L-13,0" stroke="#fbe7e1" stroke-width="2"/>`}`);
+ const door=(x,y,s=1)=>G(x,y,s,`<rect x="-24" y="-44" width="48" height="44" rx="3" fill="#c98c66"/><rect x="-18" y="-38" width="16" height="38" rx="2" fill="#e3b28c"/><rect x="2" y="-38" width="16" height="38" rx="2" fill="#e3b28c"/><circle cx="-4" cy="-18" r="2" fill="#8b5d4c"/><circle cx="4" cy="-18" r="2" fill="#8b5d4c"/>`);
+ const well=(x,y,s=1,frog=false)=>G(x,y,s,`<ellipse cx="0" cy="0" rx="34" ry="12" fill="#b9a98f"/><path d="M-34,0 v-26 h68 v26" fill="#d8c9ae" stroke="#b9a98f" stroke-width="3"/><ellipse cx="0" cy="-26" rx="34" ry="11" fill="#6fa8c9"/><ellipse cx="0" cy="-26" rx="26" ry="8" fill="#9fcfe4"/>${frog?`<ellipse cx="0" cy="-28" rx="12" ry="8" fill="#8ecf7f"/><circle cx="-5" cy="-32" r="3" fill="#fff"/><circle cx="5" cy="-32" r="3" fill="#fff"/><circle cx="-5" cy="-32" r="1.4" fill="${INK}"/><circle cx="5" cy="-32" r="1.4" fill="${INK}"/>`:''}<rect x="-40" y="-52" width="80" height="5" rx="2" fill="#b07a52"/><rect x="-38" y="-52" width="5" height="26" fill="#b07a52"/><rect x="33" y="-52" width="5" height="26" fill="#b07a52"/>`);
+ const bridge=(x,y,s=1)=>G(x,y,s,`<path d="M-44,0 Q0,-34 44,0" fill="none" stroke="#c89a72" stroke-width="9"/><path d="M-44,0 h88" stroke="#b07a52" stroke-width="5" stroke-linecap="round"/><path d="M-30,-6 v14 M-14,-18 v26 M0,-22 v30 M14,-18 v26 M30,-6 v14" stroke="#c89a72" stroke-width="3"/>`);
+ const cart=(x,y,s=1,full=false)=>G(x,y,s,`<rect x="-26" y="-30" width="52" height="20" rx="4" fill="#d9a06f" stroke="#b07a52" stroke-width="2"/><rect x="-20" y="-30" width="40" height="4" fill="#f0cfa4"/><circle cx="-15" cy="-8" r="8" fill="#8b5d4c"/><circle cx="15" cy="-8" r="8" fill="#8b5d4c"/><circle cx="-15" cy="-8" r="3" fill="#f0d3bb"/><circle cx="15" cy="-8" r="3" fill="#f0d3bb"/>${full?`<circle cx="-8" cy="-34" r="8" fill="#ffd66e"/><circle cx="6" cy="-35" r="9" fill="#f7a8c4"/><circle cx="18" cy="-33" r="7" fill="#8ecb8a"/>`:''}`);
+ const box=(x,y,s=1,c='#f0c49b')=>G(x,y,s,`<rect x="-24" y="-34" width="48" height="34" rx="4" fill="${c}" stroke="#c99a72" stroke-width="2"/><path d="M0,-34 v34 M-24,-22 h48" stroke="#d8ab82" stroke-width="2"/>`);
+ const jar=(x,y,s=1,fill=0)=>G(x,y,s,`<path d="M-20,0 q-6,-16 -4,-26 q1,-8 8,-8 h32 q7,0 8,8 q2,10 -4,26Z" fill="#e8d3b8" stroke="#c9ac8a" stroke-width="2"/>${fill?`<path d="M${-16},${-6} q16,6 32,0 q-1,4 -3,6 h-26 q-2,-2 -3,-6Z" fill="#9fcfe4"/>`:''}<ellipse cx="0" cy="-34" rx="20" ry="6" fill="#d8c0a2"/>`);
+ const marble=(x,y,c='#f7a8c4',r=4)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.3}" cy="${y-r*.35}" r="${r*.3}" fill="#fff" opacity=".8"/>`;
+ const pile=(x,y,n=9)=>[[0,-8],[ -11,-3],[9,-4],[-6,-14],[7,-14],[0,-20],[-16,-11],[15,-11],[0,-2]].slice(0,n).map(([dx,dy],i)=>marble(x+dx,y+dy,['#f7a8c4','#9fcfe4','#ffd66e','#b8e0a8'][i%4],5)).join('');
+ const mound=(x,y)=>[0,1,2,3].map(r=>{const n=7-r*2;return Array.from({length:n},(_,i)=>marble(x+(i-(n-1)/2)*12,y-r*11,['#f7a8c4','#9fcfe4','#ffd66e','#b8e0a8'][(i+r)%4],6.4)).join('')}).join('');
+ const lying=(x,y,m='happy')=>G(x,y,1,`<rect x="-34" y="-13" width="58" height="17" rx="8.5" fill="#f7a8c4"/>
+  <rect x="-44" y="-15" width="16" height="10" rx="5" fill="${SKIN}"/>
+  <circle cx="28" cy="-25" r="13.5" fill="${SKIN}"/>
+  <path d="M15,-29 A13.5,13.5 0 0 1 41,-29 Q34,-33 28,-35 Q22,-33 15,-29Z" fill="${HAIRC}"/>
+  <circle cx="10" cy="-22" r="6" fill="${HAIRC}"/><circle cx="46" cy="-22" r="6" fill="${HAIRC}"/>
+  <circle cx="22" cy="-19" r="2.8" fill="${CHEEK}" opacity=".85"/><circle cx="34" cy="-19" r="2.8" fill="${CHEEK}" opacity=".85"/>
+  ${eyesM(m,28,-25)}${mouthM(m,28,-15,8)}`);
+ const ricecake=(x,y,s=1)=>G(x,y,s,`<ellipse cx="-8" cy="0" rx="13" ry="10" fill="#fff6ea" stroke="#e6c9ae" stroke-width="1.6"/><ellipse cx="9" cy="-2" rx="13" ry="10" fill="#fff6ea" stroke="#e6c9ae" stroke-width="1.6"/><circle cx="-8" cy="-2" r="2.6" fill="#f7a8c4"/><circle cx="9" cy="-4" r="2.6" fill="#b8e0a8"/>`);
+ const plate=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="22" ry="6" fill="#fff" stroke="#e0c9d4" stroke-width="2"/>`;
+ const book=(x,y,s=1)=>G(x,y,s,`<path d="M-18,0 q9,-4 18,0 q9,-4 18,0 v-22 q-9,-4 -18,0 q-9,-4 -18,0Z" fill="#fff" stroke="#c9a9b8" stroke-width="2"/><path d="M0,0 v-22" stroke="#c9a9b8" stroke-width="2"/><path d="M-13,-6 h8 M-13,-12 h8 M5,-6 h8 M5,-12 h8" stroke="#dcc3cf" stroke-width="1.6"/>`);
+ const pencil=(x,y,s=1)=>G(x,y,s,`<rect x="-2" y="-26" width="4" height="24" fill="#ffd66e" stroke="#d9a94a" stroke-width="1.4"/><path d="M-2,-2 L2,-2 L0,3Z" fill="#8b5d4c"/><rect x="-2" y="-26" width="4" height="4" fill="#f7a8c4"/>`);
+ const paper=(x,y,s=1)=>G(x,y,s,`<rect x="-20" y="-26" width="40" height="26" rx="3" fill="#fff" stroke="#e0c9d4" stroke-width="2"/><path d="M-13,-18 h18 M-13,-12 h26 M-13,-6 h14" stroke="#e3c2d1" stroke-width="2"/>`);
+ const clockF=(x,y,r=14,hh=-60,mm=60)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="2.4"/><path d="M${x},${y} L${x+Math.cos(hh*Math.PI/180)*r*.5},${y+Math.sin(hh*Math.PI/180)*r*.5} M${x},${y} L${x+Math.cos(mm*Math.PI/180)*r*.78},${y+Math.sin(mm*Math.PI/180)*r*.78}" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="1.8" fill="${INK}"/>`;
+ const ladder=(x,y,s=1)=>G(x,y,s,`<path d="M-10,0 V-70 M10,0 V-70" stroke="#c89a72" stroke-width="4" stroke-linecap="round"/>${[0,1,2,3,4].map(i=>line(`M-10,${-12-i*14} h20`,'#c89a72',3)).join('')}`);
+ const sign=(x,y,s=1)=>G(x,y,s,`<rect x="-3" y="-40" width="6" height="40" rx="3" fill="#b07a52"/><path d="M-26,-52 h40 l10,10 -10,10 h-40Z" fill="#ffe6cd" stroke="#c99a72" stroke-width="2"/><path d="M-18,-42 h18" stroke="#c99a72" stroke-width="2.4"/>`);
+ const cup=(x,y,s=1,tip=0)=>G(x,y,s,`<g transform="rotate(${tip})"><path d="M-9,-16 h18 l-3,16 h-12Z" fill="#fff" stroke="#c9a9b8" stroke-width="2"/><path d="M-7,-14 h14" stroke="#9fcfe4" stroke-width="3"/></g>`);
+ const spill=(x,y,s=1)=>G(x,y,s,`<ellipse cx="0" cy="0" rx="26" ry="8" fill="#9fcfe4" opacity=".9"/><ellipse cx="-24" cy="2" rx="7" ry="4" fill="#9fcfe4" opacity=".9"/><ellipse cx="22" cy="3" rx="6" ry="3.4" fill="#9fcfe4" opacity=".9"/>`);
+ const apple=(x,y,s=1)=>G(x,y,s,`<circle cx="0" cy="0" r="13" fill="#f07a9b"/><circle cx="-4" cy="-4" r="4" fill="#ffb3c4" opacity=".7"/><path d="M0,-12 q2,-6 7,-7" stroke="#7fb871" stroke-width="2.6" fill="none"/><path d="M2,-16 q7,-3 9,2 q-7,3 -9,-2Z" fill="#8ecb8a"/>`);
+ const bean=(x,y,c='#d9a06f')=>`<ellipse cx="${x}" cy="${y}" rx="4" ry="3" fill="${c}"/>`;
+ const pot=(x,y,s=1)=>G(x,y,s,`<path d="M-18,0 h36 l-4,-24 h-28Z" fill="#e0a07a" stroke="#c07d59" stroke-width="2"/><ellipse cx="0" cy="-24" rx="14" ry="4" fill="#f0c19c"/>`);
+ const hammer=(x,y,s=1)=>G(x,y,s,`<rect x="-2" y="-30" width="4" height="26" rx="2" fill="#c89a72"/><rect x="-11" y="-36" width="22" height="10" rx="3" fill="#9fb6c9"/>`);
+ const glasses=(x,y,s=1)=>G(x,y,s,`<circle cx="-8" cy="0" r="6" fill="#eaf7ff" stroke="${INK}" stroke-width="2"/><circle cx="8" cy="0" r="6" fill="#eaf7ff" stroke="${INK}" stroke-width="2"/><path d="M-2,0 h4" stroke="${INK}" stroke-width="2"/>`);
+ const bandage=(x,y,s=1)=>G(x,y,s,`<g transform="rotate(-25)"><rect x="-9" y="-4" width="18" height="8" rx="3" fill="#ffe6cd" stroke="#e0b79b" stroke-width="1.4"/><circle cx="0" cy="0" r="1.6" fill="#e0b79b"/></g>`);
+ const rainbow=(x,y,r=60)=>['#f7a8c4','#ffd66e','#b8e0a8','#9fcfe4','#c9b8ee'].map((c,i)=>`<path d="M${x-r+i*5},${y} A${r-i*5},${r-i*5} 0 0 1 ${x+r-i*5},${y}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join('');
+ const qmark=(x,y,s=1)=>G(x,y,s,`<text x="0" y="0" text-anchor="middle" font-size="26" font-weight="900" fill="${INK}" font-family="Jua,sans-serif">?</text>`);
+ const note=(x,y,s=1)=>G(x,y,s,`<text x="0" y="0" text-anchor="middle" font-size="22" font-weight="900" fill="#b96382" font-family="Jua,sans-serif">♪</text>`);
+ const noise=(x,y,s=1)=>G(x,y,s,`<path d="M-14,-4 q-6,-6 -2,-10 M0,-6 q-7,-8 -2,-13 M14,-4 q6,-6 2,-10" stroke="#c9a0b4" stroke-width="2.6" fill="none" stroke-linecap="round"/>`);
+ const sweat=(x,y)=>`<path d="M${x},${y} q-2.5,4 0,6 q2.5,-2 0,-6Z" fill="#9fcfe4"/>`;
+ const seed=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.4" fill="#c9a06a"/>`;
+ const sprout=(x,y)=>`${line(`M${x},${y} v-12`,'#7fb871',2.6)}<path d="M${x},${y-10} q-8,-6 -10,0 q6,5 10,0Z" fill="#8ecb8a"/><path d="M${x},${y-8} q8,-6 10,0 q-6,5 -10,0Z" fill="#a5d79c"/>`;
+ const treeStump=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="12" ry="5" fill="#b07a52"/>`;
+ const fallenTree=(x,y)=>`<g transform="translate(${x},${y}) rotate(-72)"><rect x="-5" y="-52" width="10" height="52" rx="4" fill="#b07a52"/><circle cx="0" cy="-62" r="16" fill="#8ecb8a"/></g>`;
+ const fish=(x,y,c='#9fcfe4')=>`<ellipse cx="${x}" cy="${y}" rx="14" ry="8" fill="${c}"/><path d="M${x+12},${y} l9,-7 v14Z" fill="${c}"/><circle cx="${x-6}" cy="${y-2}" r="1.6" fill="${INK}"/>`;
+ const lily=(x,y)=>`<path d="M${x-16},${y} q16,-9 32,0 q-16,5 -32,0Z" fill="#8ecb8a"/>`;
+ const tadpole=(x,y,s=1)=>G(x,y,s,`<ellipse cx="0" cy="0" rx="8" ry="6" fill="#7fbf6f"/><path d="M7,0 q9,-6 14,2 q-9,1 -14,-2Z" fill="#7fbf6f"/><circle cx="-2" cy="-2" r="1.6" fill="#fff"/><circle cx="-2" cy="-2" r="0.9" fill="${INK}"/>`);
+ const frogBody=(x,y,s=1,m='happy')=>G(x,y,s,`<ellipse cx="0" cy="-9" rx="13" ry="9" fill="#8ecf7f"/><circle cx="-7" cy="-19" r="5" fill="#8ecf7f"/><circle cx="7" cy="-19" r="5" fill="#8ecf7f"/><circle cx="-7" cy="-20" r="3" fill="#fff"/><circle cx="7" cy="-20" r="3" fill="#fff"/><circle cx="-7" cy="-20" r="1.4" fill="${INK}"/><circle cx="7" cy="-20" r="1.4" fill="${INK}"/><path d="M-5,-6 q5,4 10,0" stroke="${INK}" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="-11" cy="-3" rx="6" ry="3.4" fill="#7fbf6f"/><ellipse cx="11" cy="-3" rx="6" ry="3.4" fill="#7fbf6f"/>`);
+ const monkey=()=>'';
+ const toothbrush=(x,y,rot=-24)=>`<g transform="translate(${x},${y}) rotate(${rot})"><rect x="-4.6" y="-5" width="9.2" height="11" rx="3.6" fill="#fff" stroke="#c9a9b8" stroke-width="1.4"/><path d="M-2.6,-2 h5.2 M-2.6,1.4 h5.2" stroke="#c9d9e8" stroke-width="1.2"/><rect x="-2" y="6" width="4" height="21" rx="2" fill="#8fd0ef"/></g>`;
+ const foam=(x,y)=>`<circle cx="${x}" cy="${y}" r="3" fill="#fff" opacity=".95"/><circle cx="${x+4}" cy="${y+2}" r="2.4" fill="#fff" opacity=".95"/><circle cx="${x-3}" cy="${y+3}" r="2" fill="#fff" opacity=".95"/>`;
+ const basket=(x,y)=>`<path d="M-24,-2 h48 l-6,-20 h-36Z" fill="#d9a06f" stroke="#b07a52" stroke-width="2"/><path d="M-22,-6 h44" stroke="#b07a52" stroke-width="2"/><ellipse cx="0" cy="-22" rx="24" ry="5" fill="#e8c39a"/>`+[[-14,-26],[-4,-30],[8,-28],[16,-25],[-18,-24]].map(([dx,dy],i)=>apple(x+dx,y+dy,.56)).join('');
+ const banana=(x,y)=>`<path d="M${x},${y} q10,2 12,-8 q2,10 -8,12 q-3,0 -4,-4Z" fill="#ffd66e"/>`;
+
+ /* ---------- 얼굴 ---------- */
+ function eyesM(m,cx,cy){
+  const L=cx-6.5,R=cx+6.5;
+  const d=(x,y,r=2.5)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${INK}"/>`;
+  const arc=(x,up=1)=>`<path d="M${x-3},${cy+1*up} q3,${-4.5*up} 6,0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+  switch(m){
+   case 'joy': case 'happy': return arc(L)+arc(R);
+   case 'sad': return d(L,cy)+d(R,cy)+line(`M${L-4},${cy-7} L${L+2},${cy-10}`,'#8a6072',2)+line(`M${R+4},${cy-7} L${R-2},${cy-10}`,'#8a6072',2);
+   case 'angry': return d(L,cy)+d(R,cy)+line(`M${L-5},${cy-8} L${L+2},${cy-5}`,'#8a6072',2.2)+line(`M${R+5},${cy-8} L${R-2},${cy-5}`,'#8a6072',2.2);
+   case 'surprised': return `<circle cx="${L}" cy="${cy}" r="4" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="${L}" cy="${cy}" r="1.8" fill="${INK}"/><circle cx="${R}" cy="${cy}" r="4" fill="#fff" stroke="${INK}" stroke-width="1.6"/><circle cx="${R}" cy="${cy}" r="1.8" fill="${INK}"/>`;
+   case 'wink': return arc(L)+d(R,cy);
+   case 'think': return d(L-1,cy-2)+d(R+1,cy-2)+line(`M${L-5},${cy-8} L${L+1},${cy-10}`,'#8a6072',2);
+   case 'sleep': return `<path d="M${L-3},${cy} q3,3.5 6,0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><path d="M${R-3},${cy} q3,3.5 6,0" fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/>`;
+   default: return d(L,cy)+d(R,cy);
+  }
+ }
+ function mouthM(m,cx,cy,w=11){
+  const s=w/11;
+  switch(m){
+   case 'talk': return `<ellipse cx="${cx}" cy="${cy}" rx="${3.4*s}" ry="${4.4*s}" fill="#b2556f"/>`;
+   case 'joy': return `<path d="M${cx-6*s},${cy-1} q${6*s},${7*s} ${12*s},0Z" fill="#b2556f" stroke="${INK}" stroke-width="1.4" stroke-linejoin="round"/>`;
+   case 'sad': return `<path d="M${cx-4*s},${cy+2} q${4*s},${-4.5*s} ${8*s},0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+   case 'angry': return `<path d="M${cx-4*s},${cy+2} q${4*s},${-3.5*s} ${8*s},0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+   case 'surprised': return `<ellipse cx="${cx}" cy="${cy}" rx="${2.4*s}" ry="${3*s}" fill="#b2556f"/>`;
+   case 'think': return line(`M${cx-3},${cy} h6`,INK,2.2);
+   default: return `<path d="M${cx-4.5*s},${cy-1} q${4.5*s},${4.5*s} ${9*s},0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+  }
+ }
+
+ /* ---------- 사람 ---------- */
+ function kid(x,m='happy',o={}){
+  const s=o.s||1, y=o.y||128, shirt=o.shirt||'#f7a8c4', hairc=o.hair||HAIRC;
+  const A = o.arm==='out' ? [[-27,-47],[27,-47]]
+   : o.arm==='up' ? [[-21,-58],[22,-66]]
+   : o.arm==='hold' ? [[-25,-38],[25,-38]]
+   : [[-21,-30],[21,-30]];
+  const arms = line(`M-13,-45 L${A[0][0]},${A[0][1]}`,SKIN,6)+line(`M13,-45 L${A[1][0]},${A[1][1]}`,SKIN,6)
+   +`<circle cx="${A[0][0]}" cy="${A[0][1]}" r="3.1" fill="${SKIN}"/><circle cx="${A[1][0]}" cy="${A[1][1]}" r="3.1" fill="${SKIN}"/>`;
+  const tail = o.tail===false ? '' : `<circle cx="-19" cy="-56" r="7" fill="${hairc}"/><circle cx="19" cy="-56" r="7" fill="${hairc}"/><circle cx="-19" cy="-58" r="2.4" fill="#ff9ec0"/><circle cx="19" cy="-58" r="2.4" fill="#ff9ec0"/>`;
+  return G(x,y,s,`<ellipse cx="0" cy="2" rx="19" ry="4" fill="#000" opacity=".08"/>
+   <rect x="-8" y="-14" width="7" height="14" rx="3.4" fill="${SKIN}"/><rect x="1" y="-14" width="7" height="14" rx="3.4" fill="${SKIN}"/>
+   <ellipse cx="-4.5" cy="-2" rx="6" ry="3.2" fill="#b96382"/><ellipse cx="4.5" cy="-2" rx="6" ry="3.2" fill="#b96382"/>
+   <path d="M-14,-46 L14,-46 L21,-12 Q0,-6 -21,-12 Z" fill="${shirt}"/>
+   ${arms}
+   <path d="M-14,-46 Q0,-40 14,-46" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6"/>
+   <circle cx="0" cy="-62" r="17" fill="${SKIN}"/>
+   <path d="M-17,-64 A17,17 0 0 1 17,-64 Q9,-67 4,-70 Q-2,-64 -8,-70 Q-14,-67 -17,-64Z" fill="${hairc}"/>
+   ${o.crown?'':tail}
+   <circle cx="-9" cy="-56" r="3.4" fill="${CHEEK}" opacity=".85"/><circle cx="9" cy="-56" r="3.4" fill="${CHEEK}" opacity=".85"/>
+   ${eyesM(m,0,-64)}${mouthM(m,0,-54)}
+   ${o.extra||''}`);
+ }
+ function grown(x,v='mom',m='happy',o={}){
+  const s=o.s||1.18;
+  const conf={mom:{shirt:'#d9b8e8',hair:'#5a3b30'},dad:{shirt:'#9fc3e8',hair:'#3f2a24'},grandma:{shirt:'#c9b8a8',hair:'#cfc9c4'},king:{shirt:'#c9b8ee',hair:'#3f2a24'}}[v]||{shirt:'#d9b8e8',hair:'#5a3b30'};
+  const extra = (v==='grandma'?glasses(0,-62,1.1):'') + (v==='king'?`<path d="M-14,-76 L-10,-86 L-4,-78 L0,-90 L4,-78 L10,-86 L14,-76Z" fill="#ffd66e" stroke="#d9a94a" stroke-width="1.6"/>`+(o.axe?hammer(26,-40,1.4):''):'');
+  return kid(x,m,{s,shirt:conf.shirt,hair:conf.hair,tail:(v==='mom'||v==='grandma'),extra:extra+(v==='dad'?'':'')});
+ }
+ function bear(x,m='happy',o={}){return pal(x,'bear',m,o)}
+ function pal(x,kind,m='happy',o={}){
+  const s=o.s||1, y=o.y||128;
+  const C={bear:['#c39270','#f0d3bb'],rabbit:['#fdfbfb','#ffffff'],cat:['#f2b06a','#ffe8c9'],dog:['#d9a566','#f7e3c9'],frog:['#a9d98d','#e6f6d8'],bird:['#9fd4ea','#dff2fb'],tiger:['#f4a94f','#fff2dc'],monkey:['#b98a63','#f2dcc6'],mouse:['#cfc6d8','#f3eef7'],cow:['#fbfbf7','#ffffff'],owl:['#c9a37a','#f6e3cb'],shrimp:['#ffb08a','#ffd3bd']}[kind]||['#c39270','#f0d3bb'];
+  const [c,b]=C;
+  const ear = {
+   bear:`<circle cx="-13" cy="-76" r="7.5" fill="${c}"/><circle cx="13" cy="-76" r="7.5" fill="${c}"/><circle cx="-13" cy="-76" r="3.6" fill="${b}"/><circle cx="13" cy="-76" r="3.6" fill="${b}"/>`,
+   rabbit:`<ellipse cx="-8" cy="-92" rx="5" ry="15" fill="${c}" transform="rotate(-10 -8 -92)"/><ellipse cx="8" cy="-92" rx="5" ry="15" fill="${c}" transform="rotate(10 8 -92)"/><ellipse cx="-8" cy="-92" rx="2.2" ry="10" fill="#ffd7e2" transform="rotate(-10 -8 -92)"/><ellipse cx="8" cy="-92" rx="2.2" ry="10" fill="#ffd7e2" transform="rotate(10 8 -92)"/>`,
+   cat:`<path d="M-18,-72 L-14,-88 L-3,-78Z" fill="${c}"/><path d="M18,-72 L14,-88 L3,-78Z" fill="${c}"/><path d="M-16,-75 L-14,-84 L-7,-78Z" fill="#ffd7e2"/><path d="M16,-75 L14,-84 L7,-78Z" fill="#ffd7e2"/>`,
+   flop:`<ellipse cx="-18" cy="-62" rx="6" ry="10" fill="${c}"/><ellipse cx="18" cy="-62" rx="6" ry="10" fill="${c}"/>`,
+   frog:`<circle cx="-10" cy="-78" r="7" fill="${c}"/><circle cx="10" cy="-78" r="7" fill="${c}"/><circle cx="-10" cy="-79" r="4.4" fill="#fff"/><circle cx="10" cy="-79" r="4.4" fill="#fff"/><circle cx="-10" cy="-79" r="2.2" fill="${INK}"/><circle cx="10" cy="-79" r="2.2" fill="${INK}"/>`,
+   side:`<circle cx="-18" cy="-58" r="7" fill="${c}"/><circle cx="18" cy="-58" r="7" fill="${c}"/><circle cx="-18" cy="-58" r="3.4" fill="${b}"/><circle cx="18" cy="-58" r="3.4" fill="${b}"/>`,
+   tuft:`<path d="M-14,-76 L-9,-88 L-3,-78Z" fill="${c}"/><path d="M14,-76 L9,-88 L3,-78Z" fill="${c}"/>`,
+   none:''
+  }[{bear:'bear',rabbit:'rabbit',cat:'cat',dog:'flop',frog:'frog',bird:'none',tiger:'bear',monkey:'side',mouse:'bear',cow:'flop',owl:'tuft'}[kind]||'bear']; 
+  const spots = kind==='tiger'?`<path d="M-9,-72 h6 M-3,-68 h6 M3,-72 h6" stroke="#c97a35" stroke-width="2.4" stroke-linecap="round"/>`:''+
+   (kind==='cow'?`<ellipse cx="-8" cy="-32" rx="8" ry="6" fill="#c9b8a8"/><ellipse cx="10" cy="-14" rx="6" ry="5" fill="#c9b8a8"/>`:'');
+  const horn = kind==='cow'?`<path d="M-14,-78 q-6,-6 -2,-10 q6,2 6,8Z" fill="#e8ddcf"/><path d="M14,-78 q6,-6 2,-10 q-6,2 -6,8Z" fill="#e8ddcf"/>`:'';
+  const tailPatch = (kind==='rabbit')?`<circle cx="17" cy="-16" r="5" fill="#fff"/>`:(kind==='cat'||kind==='mouse')?`<path d="M17,-16 q14,2 8,16" stroke="${c}" stroke-width="3.4" fill="none" stroke-linecap="round"/>`:'';
+  const beak = kind==='bird'?`<path d="M-4,-58 L4,-58 L0,-51Z" fill="#ffb347"/>`:'';
+  const muzzle = (kind==='frog'||kind==='bird'||kind==='owl')?'' : `<ellipse cx="0" cy="-55" rx="9.5" ry="7" fill="${b}"/>`+(kind==='cat'||kind==='tiger'?`<path d="M-2,-58 L2,-58 L0,-55Z" fill="#d97a8a"/>`:`<ellipse cx="0" cy="-58" rx="3.2" ry="2.4" fill="#8b5d4c"/>`);
+  const whisk = (kind==='cat'||kind==='tiger')?`<path d="M-13,-56 h-9 M-13,-52 h-9 M13,-56 h9 M13,-52 h9" stroke="#a5718a" stroke-width="1.5"/>`:'';
+  const arm=o.arm==='up'?`<ellipse cx="-15" cy="-46" rx="6" ry="10" fill="${c}" transform="rotate(-25 -15 -46)"/>`:`<ellipse cx="-15" cy="-34" rx="5.5" ry="8" fill="${c}"/><ellipse cx="15" cy="-34" rx="5.5" ry="8" fill="${c}"/>`;
+  return G(x,y,s,`<ellipse cx="0" cy="2" rx="20" ry="4" fill="#000" opacity=".08"/>
+   ${tailPatch}
+   <ellipse cx="0" cy="-26" rx="17" ry="21" fill="${c}"/>
+   <ellipse cx="0" cy="-24" rx="10.5" ry="14" fill="${b}" opacity=".9"/>
+   <ellipse cx="-9" cy="-3" rx="7" ry="4" fill="${c}"/><ellipse cx="9" cy="-3" rx="7" ry="4" fill="${c}"/>
+   ${arm}${ear}${horn}
+   <circle cx="0" cy="-62" r="18" fill="${c}"/>
+   ${spots}${muzzle}${beak}${whisk}
+   <circle cx="-10" cy="-53" r="3.2" fill="${CHEEK}" opacity=".8"/><circle cx="10" cy="-53" r="3.2" fill="${CHEEK}" opacity=".8"/>
+   ${eyesM(m,0,-66)}${muzzle?mouthM(m,0,-52,10):''}
+   ${o.extra||''}`);
+ }
+ function shrimp(x,m='happy',o={}){
+  const s=o.s||1, y=o.y||128;
+  return G(x,y,s,`<path d="M10,-2 q-26,0 -22,-24 q3,-20 22,-22 q-12,10 -12,22 q0,14 12,18Z" fill="#ffb08a" stroke="#e88f6a" stroke-width="1.6"/>
+   <path d="M-10,-24 h10 M-12,-16 h9 M-8,-8 h8" stroke="#ffd3bd" stroke-width="2.4"/>
+   <circle cx="2" cy="-42" r="2" fill="${INK}" stroke="none"/>
+   <path d="M6,-46 q12,-6 18,-2 M6,-40 q14,2 18,-3" stroke="#e88f6a" stroke-width="2" fill="none"/>
+   ${o.extra||''}`);
+ }
+ function whale(x,y,s=1,m='angry',flip=false){
+  return G(x,y,s,`<ellipse cx="0" cy="0" rx="46" ry="26" fill="#8fb8e0"/><path d="M40,0 l20,-14 v28Z" fill="#8fb8e0"/><ellipse cx="0" cy="10" rx="34" ry="12" fill="#dcebf8"/><circle cx="-20" cy="-6" r="4" fill="#fff"/><circle cx="-20" cy="-6" r="2" fill="${INK}"/><path d="M-30,4 q10,8 20,0" stroke="${INK}" stroke-width="2.4" fill="none"/><path d="M-6,-26 q0,-12 -8,-16 M-6,-26 q2,-11 10,-14" stroke="#9fcfe4" stroke-width="3.4" fill="none" stroke-linecap="round"/>`,flip);
+ }
+ function tiger(x,m='happy',o={}){return pal(x,'tiger',m,o)}
+ function monkeyP(x,m='happy',o={}){return pal(x,'monkey',m,o)}
+ function cowP(x,m='happy',o={}){return pal(x,'cow',m,o)}
+ function dogP(x,m='happy',o={}){return pal(x,'dog',m,o)}
+ function catP(x,m='happy',o={}){return pal(x,'cat',m,o)}
+ function rabbitP(x,m='happy',o={}){return pal(x,'rabbit',m,o)}
+ function bearP(x,m='happy',o={}){return pal(x,'bear',m,o)}
+ function birdP(x,m='happy',o={}){return pal(x,'bird',m,{...o,s:(o.s||1)*0.72})}
+ function mouseP(x,m='happy',o={}){return pal(x,'mouse',m,{...o,s:(o.s||1)*0.7})}
+
+ /* ---------- 말풍선 ---------- */
+ function wrapText(s,n){
+  const out=[];let cur='';
+  for(const ch of String(s)){
+   if(ch==='\n'){out.push(cur);cur='';continue}
+   if(cur.length>=n){out.push(cur);cur=''}
+   cur+=ch;
+  }
+  if(cur)out.push(cur);
+  return out.length?out:[''];
+ }
+ function bubble(text,o={}){
+  const fs=o.fs||12, per=o.per||8;
+  const lines=wrapText(text,per);
+  const w=Math.min(188,Math.max(...lines.map(l=>l.length))*fs*1.02+16);
+  const h=lines.length*fs*1.3+9;
+  let x=o.x==null?6:o.x, y=o.y==null?5:o.y;
+  if(x+w>194)x=194-w; if(x<5)x=5;
+  const side=o.side||'l';
+  const tail=side==='r'
+   ? `<path d="M${x+w-26},${y+h-3} l8,13 l-16,-11Z" fill="#fff" stroke="${BE}" stroke-width="2" stroke-linejoin="round"/>`
+   : `<path d="M${x+26},${y+h-3} l-8,13 l16,-11Z" fill="#fff" stroke="${BE}" stroke-width="2" stroke-linejoin="round"/>`;
+  const body=`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${BE}" stroke-width="2"/>`;
+  const t=lines.map((l,i)=>`<text x="${x+w/2}" y="${y+fs*1.05+i*fs*1.3}" text-anchor="middle" font-family="Jua,'Malgun Gothic',sans-serif" font-size="${fs}" font-weight="800" fill="${INK}">${esc(l)}</text>`).join('');
+  return `<g class="bub">${tail}${body}${t}</g>`;
+ }
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+ /* ---------- 장면 ---------- */
+ function scene(o){
+  const bg=o.bg||'day', c=BG[bg]||BG.day, horizon=o.horizon||128;
+  const night=bg==='night';
+  const top = night?STARS.map(([x,y,r])=>star(x,y,r*.6,'#fff3b0')).join('')+moon(o.moonX||170,o.moonY||26,10,c[0]):'';
+  const ground = o.ground===false ? '' : `<path d="M0,${horizon} q25,-6 50,-1 t50,1 t50,-1 t50,1 V150 H0Z" fill="${c[1]}"/>`;
+  const room = bg==='room' ? `<rect x="0" y="${horizon}" width="200" height="${150-horizon}" fill="#eccdb4"/><path d="M0,${horizon} H200" stroke="#dcb99e" stroke-width="2"/>`+`<rect x="150" y="34" width="34" height="26" rx="3" fill="#fff" stroke="#e0b79b" stroke-width="2"/><path d="M154,52 l8,-10 l6,7 l5,-5 l6,8Z" fill="#cfe3b8"/>`: '';
+  return `<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.alt||'')}" class="cut-svg">`+
+   `<rect width="200" height="150" fill="${c[0]}"/>${top}${room}${ground}${o.back||''}${o.fig||''}${o.front||''}${o.n?`<g><circle cx="185" cy="136" r="9.5" fill="#ffffffd9" stroke="${BE}" stroke-width="1.6"/><text x="185" y="140" text-anchor="middle" font-family="Jua,sans-serif" font-size="12" font-weight="900" fill="${INK}">${o.n}</text></g>`:''}${o.say?bubble(o.say.text,o.say):''}</svg>`;
+ }
+
+ /* ---------- 속담 30개 ---------- */
  const PROVERBS=[
-  {t:'가는 말이 고와야 오는 말이 곱다',m:'내가 예쁘게 말하면 친구도 예쁘게 말해요.'},
-  {t:'티끌 모아 태산',m:'작은 것도 하나씩 모으면 아주 커져요.'},
-  {t:'백지장도 맞들면 낫다',m:'혼자 하는 것보다 같이 하면 더 쉬워요.'},
-  {t:'천 리 길도 한 걸음부터',m:'멀리 가는 길도 한 걸음부터 시작해요.'},
-  {t:'웃는 얼굴에 침 못 뱉는다',m:'웃으면 모두가 나에게 다정해져요.'},
-  {t:'시작이 반이다',m:'용기 내서 시작하면 벌써 반은 한 거예요.'},
-  {t:'원숭이도 나무에서 떨어진다',m:'잘하는 사람도 가끔은 실수해요.'},
-  {t:'낮말은 새가 듣고 밤말은 쥐가 듣는다',m:'나쁜 말은 꼭 어딘가에서 들켜요.'},
-  {t:'세 살 버릇 여든까지 간다',m:'어릴 때 만든 좋은 습관은 오래오래 남아요.'},
-  {t:'우물 안 개구리',m:'넓은 세상을 모르고 자기 생각만 하는 사람이에요.'},
-  {t:'고생 끝에 낙이 온다',m:'힘든 일이 지나가면 즐거운 일이 와요.'},
-  {t:'하나를 보면 열을 안다',m:'하나만 봐도 많은 걸 알 수 있어요.'},
-  {t:'발 없는 말이 천 리 간다',m:'말은 아주 빠르게 퍼져요. 그래서 말을 조심해요.'},
-  {t:'열 번 찍어 안 넘어가는 나무 없다',m:'여러 번 해 보면 꼭 할 수 있어요.'},
-  {t:'소 잃고 외양간 고친다',m:'일이 잘못된 다음에야 준비해요.'},
-  {t:'등잔 밑이 어둡다',m:'가까이 있는 걸 오히려 못 찾을 때가 있어요.'},
-  {t:'개구리 올챙이 적 생각 못 한다',m:'자기가 어렸을 때를 잊고 잘난 척하면 안 돼요.'},
-  {t:'말 한마디에 천 냥 빚 갚는다',m:'좋은 말 한마디가 큰 힘이 돼요.'},
-  {t:'호랑이도 제 말 하면 온다',m:'그 사람 이야기를 하면 정말 그 사람이 와요.'},
-  {t:'서당 개 삼 년이면 풍월을 읊는다',m:'옆에서 오래 보면 저절로 배워요.'},
-  {t:'빈 수레가 요란하다',m:'잘 모르는 사람이 더 크게 떠들어요.'},
-  {t:'그림의 떡',m:'보기만 하고 먹거나 가질 수는 없는 거예요.'},
-  {t:'누워서 떡 먹기',m:'아주아주 쉬운 일이에요.'},
-  {t:'하늘의 별 따기',m:'정말 하기 어려운 일이에요.'},
-  {t:'콩 심은 데 콩 나고 팥 심은 데 팥 난다',m:'좋은 일을 하면 좋은 일이 생겨요.'},
-  {t:'돌다리도 두들겨 보고 건너라',m:'쉬운 일도 한 번 더 살펴보면 좋아요.'},
-  {t:'고래 싸움에 새우 등 터진다',m:'큰 사람들이 싸우면 작은 사람이 다쳐요.'},
-  {t:'아는 길도 물어 가라',m:'잘 알아도 한 번 더 물으면 실수하지 않아요.'},
-  {t:'엎질러진 물은 다시 담기 어렵다',m:'한 번 지나간 일은 되돌릴 수 없어요.'},
-  {t:'세월이 약이다',m:'힘든 일도 시간이 지나면 조금씩 나아져요.'}
+  {t:'가는 말이 고와야 오는 말이 곱다',m:'내가 예쁘게 말하면 친구도 예쁘게 말해요.',
+   say:['같이 놀자!','좋아!','사이좋게!'],
+   p:[{bg:'day',back:sun(172,26)+flower(26,128)+grass(48,128),fig:kid(58,'talk',{arm:'up'})+rabbitP(140,'happy'),say:{text:'같이 놀자!',x:6,y:6}},
+      {bg:'day',back:sun(172,26)+flower(26,128),fig:kid(60,'happy')+rabbitP(138,'talk',{extra:heart(0,-96,.55)}),say:{text:'좋아!',x:120,y:8,side:'r'}},
+      {bg:'day',back:sun(172,26)+heart(100,42,.7)+heart(74,30,.45),fig:kid(72,'joy')+rabbitP(130,'joy'),say:{text:'사이좋게!',x:8,y:4}}]},
+  {t:'티끌 모아 태산',m:'작은 것도 하나씩 모으면 아주 커져요.',
+   say:['하나!','많아졌어!','태산!'],
+   p:[{bg:'day',back:sun(170,28),fig:kid(62,'happy',{arm:'out'})+marble(96,96,'#f7a8c4',5),say:{text:'하나!',x:104,y:10}},
+      {bg:'day',back:sun(170,28),fig:kid(54,'surprised')+jar(126,128,1.75,0)+pile(126,84,5)+sparkle(160,54,.7),say:{text:'많아졌어!',x:8,y:6}},
+      {bg:'day',back:sun(170,28),fig:kid(48,'joy',{arm:'up'})+mound(132,126)+sparkle(166,44,.8),say:{text:'태산!',x:8,y:6}}]},
+  {t:'백지장도 맞들면 낫다',m:'혼자 하는 것보다 같이 하면 더 쉬워요.',
+   say:['으랏차!','같이!','쉽다!'],
+   p:[{bg:'room',fig:kid(64,'think',{arm:'down'})+box(100,128,1.1)+sweat(84,52),say:{text:'으랏차!',x:100,y:8}},
+      {bg:'room',fig:kid(56,'talk',{arm:'out'})+bearP(146,'happy',{arm:'up'})+box(100,124,.9),say:{text:'같이!',x:100,y:6,side:'r'}},
+      {bg:'room',fig:kid(70,'joy',{arm:'up'})+bearP(136,'joy',{arm:'up'})+box(102,100,.8),say:{text:'쉽다!',x:8,y:4}}]},
+  {t:'천 리 길도 한 걸음부터',m:'멀리 가는 길도 한 걸음부터 시작해요.',
+   say:['멀다~','한 걸음','갔당!'],
+   p:[{bg:'day',back:mountains(128)+sun(40,26),fig:kid(150,'think'),say:{text:'멀다~',x:6,y:8}},
+      {bg:'day',back:mountains(128)+sun(40,26),fig:kid(96,'happy',{arm:'out'})+`<ellipse cx="118" cy="132" rx="5" ry="3" fill="#a8c99a"/>`,say:{text:'한 걸음',x:8,y:6}},
+      {bg:'day',back:mountains(128)+sun(40,26)+`<ellipse cx="70" cy="132" rx="4" ry="2.4" fill="#a8c99a"/><ellipse cx="84" cy="136" rx="4" ry="2.4" fill="#a8c99a"/>`,fig:kid(140,'joy',{arm:'up'}),say:{text:'갔당!',x:8,y:6}}]},
+  {t:'웃는 얼굴에 침 못 뱉는다',m:'웃으면 모두가 나에게 다정해져요.',
+   say:['흥!','안녕!','같이 놀자!'],
+   p:[{bg:'day',back:grass(30,128),fig:kid(70,'think')+catP(136,'angry'),say:{text:'흥!',x:118,y:8,side:'r'}},
+      {bg:'day',back:sun(172,26)+sparkle(96,44,.7),fig:kid(100,'joy',{arm:'out'}),say:{text:'안녕!',x:8,y:6}},
+      {bg:'day',back:sun(172,26)+heart(104,40,.8),fig:kid(66,'joy')+catP(138,'joy'),say:{text:'같이 놀자!',x:8,y:4}}]},
+  {t:'시작이 반이다',m:'용기 내서 시작하면 벌써 반은 한 거예요.',
+   say:['어려워…','시작!','반 했어!'],
+   p:[{bg:'room',back:paper(100,96,1.3),fig:kid(60,'sad')+sweat(74,50),say:{text:'어려워…',x:8,y:6}},
+      {bg:'room',back:paper(100,96,1.3)+pencil(78,88,1.4)+sparkle(132,52,.8),fig:kid(60,'happy',{arm:'out'}),say:{text:'시작!',x:8,y:6}},
+      {bg:'room',back:paper(100,96,1.3)+`<path d="M86,84 h28 M86,90 h20" stroke="#b96382" stroke-width="2.4"/>`+sparkle(140,50,.9),fig:kid(58,'joy',{arm:'up'}),say:{text:'반 했어!',x:8,y:4}}]},
+  {t:'원숭이도 나무에서 떨어진다',m:'잘하는 사람도 가끔은 실수해요.',
+   say:['난 최고!','앗!','괜찮아!'],
+   p:[{bg:'day',back:tree(132,128,1.3)+sun(36,26),fig:monkeyP(126,'joy',{y:88,s:1.05}),say:{text:'난 최고!',x:8,y:8}},
+      {bg:'day',back:tree(132,128,1.3),fig:monkeyP(110,'surprised',{y:112,s:1.05})+`<path d="M92,56 q10,8 4,18" stroke="#c9a0b4" stroke-width="2.6" fill="none" stroke-dasharray="3 4"/>`,say:{text:'앗!',x:20,y:10}},
+      {bg:'day',back:tree(140,128,1)+grass(30,128),fig:kid(58,'happy',{arm:'out'})+monkeyP(128,'sad',{arm:'down',s:1.1}),say:{text:'괜찮아!',x:8,y:6}}]},
+  {t:'낮말은 새가 듣고 밤말은 쥐가 듣는다',m:'나쁜 말은 꼭 어딘가에서 들켜요.',
+   say:['비밀~','쥐가 들어!','조심!'],
+   p:[{bg:'day',back:sun(170,26)+birdP(150,52,'happy',{s:1}),fig:kid(58,'talk')+rabbitP(96,'happy'),say:{text:'비밀~',x:6,y:6}},
+      {bg:'night',back:grass(150,128),fig:kid(66,'talk')+rabbitP(104,'surprised')+mouseP(150,128,'happy'),say:{text:'쥐가 들어!',x:6,y:6}},
+      {bg:'night',back:grass(150,128)+mouseP(154,128,'happy'),fig:kid(96,'surprised',{extra:`<g transform="translate(11,-44) rotate(-18)"><rect x="-8" y="-4" width="16" height="9" rx="4.5" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/></g>`}),say:{text:'조심!',x:8,y:6}}]},
+  {t:'세 살 버릇 여든까지 간다',m:'어릴 때 만든 좋은 습관은 오래오래 남아요.',
+   say:['이 닦기!','나는 혼자!','할머니도!'],
+   p:[{bg:'room',fig:kid(70,'happy',{s:.85,y:126})+toothbrush(77,80,-18)+foam(62,76),say:{text:'이 닦기!',x:8,y:8}},
+      {bg:'room',fig:kid(84,'joy')+toothbrush(91,74,-18)+foam(76,68)+sparkle(132,52,.9),say:{text:'나는 혼자!',x:8,y:6}},
+      {bg:'room',fig:grown(54,'grandma','joy')+toothbrush(62,64,-18)+foam(46,58)+kid(128,'joy')+toothbrush(135,74,-18)+foam(120,68),say:{text:'할머니도!',x:8,y:4}}]},
+  {t:'우물 안 개구리',m:'넓은 세상을 모르고 자기 생각만 하는 사람이에요.',
+   say:['여기가 세상!','밖도 넓어!','와~ 넓다!'],
+   p:[{bg:'day',back:sun(178,24),fig:well(100,128,1.15,true),say:{text:'여기가 세상!',x:6,y:6}},
+      {bg:'day',back:sun(30,24)+birdP(156,88,'talk',{s:1.3}),fig:well(96,128,1.15,true),say:{text:'밖도 넓어!',x:104,y:6,side:'r'}},
+      {bg:'day',back:sun(170,26)+mountains(128)+flower(30,128)+grass(50,128),fig:frogBody(100,116,2,'joy'),say:{text:'와~ 넓다!',x:8,y:6}}]},
+  {t:'고생 끝에 낙이 온다',m:'힘든 일이 지나가면 즐거운 일이 와요.',
+   say:['힘들어…','해가 나온다!','와! 무지개!'],
+   p:[{bg:'rain',back:rain(150,26,1.2)+rain(40,20,.9),fig:kid(96,'sad')+sweat(112,56)+`<path d="M120,34 q14,-14 28,0Z" fill="#b96382" opacity=".85"/>`,say:{text:'힘들어…',x:8,y:6}},
+      {bg:'day',back:sun(150,34)+cloud(34,26,.8),fig:kid(100,'surprised'),say:{text:'해가 나온다!',x:8,y:6}},
+      {bg:'day',back:rainbow(100,146,96)+grass(26,128),fig:kid(100,'joy',{arm:'up'}),say:{text:'와! 무지개!',x:8,y:4}}]},
+  {t:'하나를 보면 열을 안다',m:'하나만 봐도 많은 걸 알 수 있어요.',
+   say:['사과 하나!','열 개면…','열 개!'],
+   p:[{bg:'day',back:sun(170,26)+grass(30,128),fig:kid(62,'think')+apple(126,112,1.5),say:{text:'사과 하나!',x:8,y:6}},
+      {bg:'day',back:sun(170,26),fig:kid(60,'think')+`<ellipse cx="130" cy="66" rx="52" ry="34" fill="#fff" stroke="${BE}" stroke-width="2"/>`+[[100,52],[122,46],[144,52],[160,62],[104,70],[126,66],[148,70],[160,80],[112,84],[136,84]].map(([x,y])=>apple(x,y,.42)).join(''),say:{text:'열 개면…',x:8,y:6}},
+      {bg:'day',back:sun(170,26),fig:kid(56,'joy',{arm:'up'})+basket(138,132),say:{text:'열 개!',x:8,y:4}}]},
+  {t:'발 없는 말이 천 리 간다',m:'말은 아주 빠르게 퍼져요. 그래서 말을 조심해요.',
+   say:['비밀~','쓩~','들었어?'],
+   p:[{bg:'day',back:sun(170,26)+grass(30,128),fig:kid(60,'talk')+rabbitP(96,'happy'),say:{text:'비밀~',x:6,y:6}},
+      {bg:'day',back:sun(30,26)+cloud(146,34,.9)+`<path d="M60,60 q40,-14 70,-4" stroke="#c9a0b4" stroke-width="2.6" fill="none" stroke-dasharray="4 5"/>`,fig:`<g><rect x="96" y="56" width="46" height="24" rx="8" fill="#fff" stroke="${BE}" stroke-width="2"/><path d="M118,80 l4,8 l8,-8Z" fill="#fff" stroke="${BE}" stroke-width="2"/><path d="M104,66 h30 M104,72 h20" stroke="#d8a9bf" stroke-width="2.4"/><path d="M86,62 q-10,-8 -16,-2 q6,6 16,4Z" fill="#fff" stroke="${BE}" stroke-width="2"/><path d="M152,62 q10,-8 16,-2 q-6,6 -16,4Z" fill="#fff" stroke="${BE}" stroke-width="2"/></g>`,say:{text:'쓩~',x:6,y:6}},
+      {bg:'day',back:sun(170,26)+mountains(128),fig:kid(60,'surprised')+`<ellipse cx="140" cy="132" rx="4" ry="2.4" fill="#a8c99a"/>`,say:{text:'들었어?',x:8,y:6}}]},
+  {t:'열 번 찍어 안 넘어가는 나무 없다',m:'여러 번 해 보면 꼭 할 수 있어요.',
+   say:['톡!','하나, 둘, 셋…','쓰러졌다!'],
+   p:[{bg:'day',back:sun(34,26)+tree(138,128,1.2),fig:kid(66,'talk',{arm:'out'})+hammer(88,96,1.2),say:{text:'톡!',x:8,y:8}},
+      {bg:'day',back:sun(34,26)+tree(138,128,1.2),fig:kid(66,'angry',{arm:'out'})+hammer(88,96,1.2)+`<path d="M120,74 l6,-6 M124,86 l7,-3 M120,98 l6,4" stroke="#c9a0b4" stroke-width="2.2"/>`,say:{text:'하나, 둘, 셋…',x:6,y:6}},
+      {bg:'day',back:sun(34,26)+treeStump(138,128)+grass(30,128),fig:kid(62,'joy',{arm:'up'})+`<g transform="translate(118,120) rotate(68)"><rect x="-4" y="-52" width="9" height="52" rx="4" fill="#b07a52"/><circle cx="0" cy="-60" r="15" fill="#8ecb8a"/></g>`,say:{text:'쓰러졌다!',x:8,y:4}}]},
+  {t:'소 잃고 외양간 고친다',m:'일이 잘못된 다음에야 준비해요.',
+   say:['소가 나가!','어? 없어!','이제 고쳐…'],
+   p:[{bg:'day',back:sun(28,26)+grass(150,128),fig:barn(96,128,1.1,true)+cowP(158,128,'happy'),say:{text:'소가 나가!',x:8,y:6}},
+      {bg:'day',back:sun(28,26),fig:barn(96,128,1.1,true)+kid(60,'surprised'),say:{text:'어? 없어!',x:8,y:6}},
+      {bg:'sunset',back:sun(170,34),fig:barn(104,128,1.1)+kid(56,'sad',{arm:'out'})+hammer(78,98,1.1),say:{text:'이제 고쳐…',x:8,y:6}}]},
+  {t:'등잔 밑이 어둡다',m:'가까이 있는 걸 오히려 못 찾을 때가 있어요.',
+   say:['안경 어디?','없어!','거기 있어!'],
+   p:[{bg:'room',back:`<g>${line('M138,128 V98','#b07a52',5)}<circle cx="138" cy="92" r="22" fill="#ffe6a8" opacity=".55"/><ellipse cx="138" cy="96" rx="13" ry="9" fill="#ffe6a8" opacity=".9"/><path d="M128,92 q10,-12 20,0 q-10,9 -20,0Z" fill="#fff3c9" stroke="#c9a06a" stroke-width="1.8"/></g>`,fig:kid(62,'think'),say:{text:'안경 어디?',x:8,y:6}},
+      {bg:'room',fig:kid(120,'think',{y:126,s:.9})+`<circle cx="70" cy="84" r="9" fill="#eaf7ff" stroke="${INK}" stroke-width="2"/><path d="M77,91 l10,12" stroke="${INK}" stroke-width="3"/>`,say:{text:'없어!',x:8,y:6}},
+      {bg:'room',fig:kid(70,'surprised')+glasses(70,-84,1.15)+rabbitP(146,'happy',{arm:'up'}),say:{text:'거기 있어!',x:104,y:6,side:'r'}}]},
+  {t:'개구리 올챙이 적 생각 못 한다',m:'자기가 어렸을 때를 잊고 잘난 척하면 안 돼요.',
+   say:['올챙이 시절','난 멋져!','너도 꼬리 있었어'],
+   p:[{bg:'day',back:`<ellipse cx="100" cy="120" rx="80" ry="16" fill="#9fcfe4"/>`+grass(24,110),fig:tadpole(100,108,2.2),say:{text:'올챙이 시절',x:8,y:6}},
+      {bg:'day',back:`<ellipse cx="100" cy="120" rx="80" ry="16" fill="#9fcfe4"/>`+lily(100,112)+sun(170,24),fig:frogBody(100,108,2.1,'joy'),say:{text:'난 멋져!',x:8,y:6}},
+      {bg:'day',back:`<ellipse cx="100" cy="124" rx="80" ry="14" fill="#9fcfe4"/>`,fig:frogBody(62,112,1.9,'surprised')+tadpole(146,116,1.6)+sweat(84,52),say:{text:'너도 꼬리 있었어',x:8,y:4}}]},
+  {t:'말 한마디에 천 냥 빚 갚는다',m:'좋은 말 한마디가 큰 힘이 돼요.',
+   say:['나 슬퍼…','괜찮아, 잘할 거야!','힘이 나!'],
+   p:[{bg:'rain',back:rain(96,22,1.1),fig:rabbitP(100,'sad'),say:{text:'나 슬퍼…',x:8,y:6}},
+      {bg:'rain',back:rain(150,22,.9),fig:kid(66,'happy',{arm:'out'})+rabbitP(130,'sad'),say:{text:'괜찮아,\n잘할 거야!',x:6,y:4}},
+      {bg:'day',back:sun(168,26)+heart(104,42,.8)+sparkle(70,34,.7),fig:rabbitP(100,'joy',{arm:'up'}),say:{text:'힘이 나!',x:8,y:4}}]},
+  {t:'호랑이도 제 말 하면 온다',m:'그 사람 이야기를 하면 정말 그 사람이 와요.',
+   say:['호랑이 얘기!','어? 나?','깜짝이야!'],
+   p:[{bg:'day',back:grass(30,128)+tree(170,128,.9),fig:kid(56,'talk')+rabbitP(96,'happy'),say:{text:'호랑이 얘기!',x:6,y:6}},
+      {bg:'day',back:grass(30,128),fig:kid(50,'surprised')+rabbitP(86,'surprised')+tiger(146,'happy'),say:{text:'어? 나?',x:112,y:6,side:'r'}},
+      {bg:'day',back:grass(30,128)+sparkle(70,26,.7)+sparkle(120,30,.5),fig:kid(46,'surprised')+rabbitP(82,'surprised')+tiger(142,'joy'),say:{text:'깜짝이야!',x:8,y:4}}]},
+  {t:'서당 개 삼 년이면 풍월을 읊는다',m:'옆에서 오래 보면 저절로 배워요.',
+   say:['글 읽는 소리','멍멍!','왈왈~♬'],
+   p:[{bg:'day',back:house(148,128,1.2)+sun(30,26),fig:dogP(66,'happy'),say:{text:'글 읽는 소리',x:8,y:6}},
+      {bg:'day',back:house(148,128,1.2),fig:dogP(80,'think',{arm:'up'})+book(142,120,1.1),say:{text:'멍멍!',x:8,y:6}},
+      {bg:'day',back:house(148,128,1.2)+note(104,44,1.3),fig:dogP(80,'joy',{extra:note(0,-96,1.1)}),say:{text:'왈왈~♬',x:8,y:4}}]},
+  {t:'빈 수레가 요란하다',m:'잘 모르는 사람이 더 크게 떠들어요.',
+   say:['덜컹덜컹!','조용…','시끄러!'],
+   p:[{bg:'day',back:sun(30,26)+noise(96,84,1.2),fig:cart(112,128,1.45,false),say:{text:'덜컹덜컹!',x:8,y:6}},
+      {bg:'day',back:sun(30,26)+grass(160,128),fig:cart(112,128,1.45,true),say:{text:'조용…',x:100,y:6,side:'r'}},
+      {bg:'day',back:sun(30,26)+noise(120,70,1.4),fig:kid(56,'angry')+cart(134,128,1.3,false),say:{text:'시끄러!',x:8,y:6}}]},
+  {t:'그림의 떡',m:'보기만 하고 먹거나 가질 수는 없는 거예요.',
+   say:['맛있겠다!','어? 벽이야','못 먹네…'],
+   p:[{bg:'room',back:`<rect x="104" y="40" width="66" height="52" rx="4" fill="#fff" stroke="#c9a06a" stroke-width="3"/>`+ricecake(137,80,1.2),fig:kid(58,'happy'),say:{text:'맛있겠다!',x:8,y:6}},
+      {bg:'room',back:`<rect x="104" y="40" width="66" height="52" rx="4" fill="#fff" stroke="#c9a06a" stroke-width="3"/>`+ricecake(137,80,1.2),fig:kid(96,'surprised',{arm:'out'}),say:{text:'어? 벽이야',x:8,y:6}},
+      {bg:'room',back:`<rect x="104" y="40" width="66" height="52" rx="4" fill="#fff" stroke="#c9a06a" stroke-width="3"/>`+ricecake(137,80,1.2),fig:kid(58,'sad'),say:{text:'못 먹네…',x:8,y:6}}]},
+  {t:'누워서 떡 먹기',m:'아주아주 쉬운 일이에요.',
+   say:['냠냠','떡이 여기!','쉬워요!'],
+   p:[{bg:'room',back:`<rect x="18" y="100" width="120" height="18" rx="9" fill="#f7c9d8" stroke="#e3a9bf" stroke-width="2"/>`+ricecake(94,90,1.15),fig:lying(62,106,'joy'),say:{text:'냠냠',x:8,y:8}},
+      {bg:'room',back:`<rect x="18" y="100" width="120" height="18" rx="9" fill="#f7c9d8" stroke="#e3a9bf" stroke-width="2"/>`+plate(136,112)+ricecake(136,104,1.5),fig:lying(58,106,'happy'),say:{text:'떡이 여기!',x:96,y:8,side:'r'}},
+      {bg:'room',back:plate(140,110)+ricecake(140,102,1.2),fig:kid(70,'joy',{arm:'up'})+`<g transform="translate(90,76)"><circle cx="0" cy="0" r="8" fill="${SKIN}" stroke="${INK}" stroke-width="1.6"/><path d="M-3,-2 l3,5 l4,-7" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="-3" y="7" width="6" height="6" rx="2" fill="${SKIN}" stroke="${INK}" stroke-width="1.4"/></g>`,say:{text:'쉬워요!',x:8,y:4}}]},
+  {t:'하늘의 별 따기',m:'정말 하기 어려운 일이에요.',
+   say:['갖고 싶어!','닿을 듯…','어려워~'],
+   p:[{bg:'night',back:grass(30,128),fig:kid(90,'think',{arm:'up'}),say:{text:'갖고 싶어!',x:8,y:6}},
+      {bg:'night',fig:ladder(100,128,1.2)+kid(100,'happy',{y:60,s:.8,arm:'up'})+star(152,26,7),say:{text:'닿을 듯…',x:8,y:6}},
+      {bg:'night',back:grass(30,128),fig:kid(100,'sad')+qmark(140,44,1),say:{text:'어려워~',x:8,y:6}}]},
+  {t:'콩 심은 데 콩 나고 팥 심은 데 팥 난다',m:'좋은 일을 하면 좋은 일이 생겨요.',
+   say:['콩 심자!','쑥쑥!','콩! 팥!'],
+   p:[{bg:'day',back:sun(30,26),fig:kid(66,'happy')+`<ellipse cx="120" cy="128" rx="26" ry="6" fill="#c9a06a"/>`+seed(112,122)+seed(128,122),say:{text:'콩 심자!',x:8,y:6}},
+      {bg:'day',back:sun(30,26)+`<ellipse cx="120" cy="128" rx="26" ry="6" fill="#c9a06a"/>`,fig:kid(60,'happy',{arm:'out'})+sprout(112,122)+sprout(130,122),say:{text:'쑥쑥!',x:8,y:6}},
+      {bg:'day',back:sun(30,26),fig:kid(50,'joy',{arm:'up'})+[[104,116],[124,110],[144,116],[114,102],[134,102]].map(([x,y],i)=>bean(x,y,i%2?'#d9a06f':'#c96a6a')).join('')+`<path d="M96,120 q40,6 62,-14" stroke="#8ecb8a" stroke-width="3" fill="none"/>`,say:{text:'콩! 팥!',x:8,y:6}}]},
+  {t:'돌다리도 두들겨 보고 건너라',m:'쉬운 일도 한 번 더 살펴보면 좋아요.',
+   say:['톡톡','조심조심','안전!'],
+   p:[{bg:'day',back:mountains(128)+bridge(100,120,1.1),fig:kid(56,'think',{arm:'out'})+`<rect x="76" y="86" width="4" height="30" rx="2" fill="#c89a72" transform="rotate(28 78 100)"/>`,say:{text:'톡톡',x:8,y:6}},
+      {bg:'day',back:mountains(128)+bridge(100,120,1.1),fig:kid(96,'think'),say:{text:'조심조심',x:8,y:6}},
+      {bg:'day',back:mountains(128),fig:kid(150,'joy',{arm:'up'}),say:{text:'안전!',x:8,y:6}}]},
+  {t:'고래 싸움에 새우 등 터진다',m:'큰 사람들이 싸우면 작은 사람이 다쳐요.',
+   say:['으르렁!','으악!','아야…'],
+   p:[{bg:'day',back:`<rect x="0" y="96" width="200" height="54" fill="#9fcfe4"/><path d="M0,100 q25,-5 50,0 t50,0 t50,0 t50,0" stroke="#bfe3f5" stroke-width="4" fill="none"/>`,fig:whale(62,84,.72,'angry',false)+whale(146,84,.72,'angry',true),say:{text:'으르렁!',x:8,y:6}},
+      {bg:'day',back:`<rect x="0" y="96" width="200" height="54" fill="#9fcfe4"/>`,fig:whale(54,84,.66,'angry')+whale(150,84,.66,'angry',true)+shrimp(102,112,.9,'surprised'),say:{text:'으악!',x:72,y:8}},
+      {bg:'day',back:`<rect x="0" y="116" width="200" height="34" fill="#9fcfe4"/>`,fig:shrimp(100,124,1.5,'sad',{extra:bandage(2,-24,1)})+sweat(114,66),say:{text:'아야…',x:8,y:6}}]},
+  {t:'아는 길도 물어 가라',m:'잘 알아도 한 번 더 물으면 실수하지 않아요.',
+   say:['이 길 맞나?','이쪽 맞아요?','고마워요!'],
+   p:[{bg:'day',back:sun(34,26)+sign(140,128,1.2),fig:kid(80,'think'),say:{text:'이 길 맞나?',x:8,y:6}},
+      {bg:'day',back:sun(34,26)+sign(150,128,1),fig:kid(56,'talk')+bearP(114,'happy'),say:{text:'이쪽 맞아요?',x:8,y:6}},
+      {bg:'day',back:sun(34,26)+sign(160,128,1),fig:kid(64,'joy')+bearP(120,'happy',{arm:'up'}),say:{text:'고마워요!',x:8,y:4}}]},
+  {t:'엎질러진 물은 다시 담기 어렵다',m:'한 번 지나간 일은 되돌릴 수 없어요.',
+   say:['조심조심','앗!','못 담아…'],
+   p:[{bg:'room',fig:kid(70,'think',{arm:'out'})+cup(96,96,1.6,0)+`<path d="M96,80 q2,-4 0,-6" stroke="#9fdcf0" stroke-width="2"/>`,say:{text:'조심조심',x:8,y:6}},
+      {bg:'room',fig:kid(64,'surprised')+cup(104,104,1.6,52)+spill(110,124,.8),say:{text:'앗!',x:8,y:6}},
+      {bg:'room',fig:kid(56,'sad')+cup(84,110,1.4,0)+spill(122,124,1.4),say:{text:'못 담아…',x:8,y:6}}]},
+  {t:'세월이 약이다',m:'힘든 일도 시간이 지나면 조금씩 나아져요.',
+   say:['아야…','며칠 뒤…','다 나았어!'],
+   p:[{bg:'room',fig:kid(100,'sad',{extra:bandage(6,-8,1)})+`<path d="M84,60 q-4,6 -1,9" stroke="#9fcfe4" stroke-width="3" fill="none" stroke-linecap="round"/>`,say:{text:'아야…',x:8,y:6}},
+      {bg:'room',back:clockF(150,44,16,-60,90)+`<path d="M108,44 h12 M114,38 l6,6 l-6,6" stroke="#c9a0b4" stroke-width="2.4" fill="none"/>`,fig:kid(76,'think'),say:{text:'며칠 뒤…',x:8,y:6}},
+      {bg:'day',back:sun(168,26)+flower(30,128)+grass(52,128)+sparkle(70,40,.7),fig:kid(100,'joy',{arm:'up'}),say:{text:'다 나았어!',x:8,y:4}}]}
  ];
- /* 기초 한자 30자: 8급 상형·기초 한자를 그림처럼 설명 */
+
+ /* ---------- 한자 30자 ---------- */
+ const inkT=(x,y,s,inner)=>`<g transform="translate(${x},${y}) scale(${s})">${inner}</g>`;
+ const S1=(body,alt)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(alt||'')}" class="cut-svg"><rect width="200" height="150" rx="0" fill="#eef7ff"/><path d="M0,120 q25,-6 50,-1 t50,1 t50,-1 t50,1 V150 H0Z" fill="#ccebc0"/>${body}</svg>`;
+ const S2=(body,alt)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(alt||'')}" class="cut-svg"><rect width="200" height="150" fill="#fffaf2"/>${body}</svg>`;
+ const S3=(ch)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한자 ${ch}" class="cut-svg hanja-final"><rect width="200" height="150" fill="#fff6f1"/><g class="hanja-halo"><circle cx="100" cy="72" r="42" fill="#ffe0eb"/></g><text x="100" y="110" text-anchor="middle" font-family="Jua,'Malgun Gothic',sans-serif" font-size="112" fill="#7b3f60">${ch}</text></svg>`;
+
  const HANJA=[
-  {c:'日',r:'날 일',d:'동그란 해가 반짝 떠오른 모양을 본뜬 글자예요!',w:'일요일, 생일'},
-  {c:'月',r:'달 월',d:'휘어지는 달 모양을 본뜬 글자예요!',w:'월요일, 정월'},
-  {c:'火',r:'불 화',d:'불꽃이 활활 타오르는 모양을 본뜬 글자예요!',w:'화요일, 화산'},
-  {c:'水',r:'물 수',d:'물이 졸졸 흐르는 모양에 물방울을 더한 글자예요!',w:'수요일, 수영'},
-  {c:'木',r:'나무 목',d:'가지와 뿌리가 있는 나무 모양을 본뜬 글자예요!',w:'목요일, 목수'},
-  {c:'金',r:'쇠 금',d:'반짝반짝 빛나는 쇠와 금을 나타내는 글자예요!',w:'금요일, 금색'},
-  {c:'土',r:'흙 토',d:'땅 위에 흙이 도톰하게 쌓인 모양이에요!',w:'토요일, 토양'},
-  {c:'山',r:'뫼 산',d:'뾰족뾰족 봉우리가 솟아 있는 산 모양이에요!',w:'산, 등산'},
-  {c:'川',r:'내 천',d:'물이 세 갈래로 흐르는 내 모양이에요!',w:'개천, 하천'},
-  {c:'人',r:'사람 인',d:'사람이 두 발로 서 있는 모양을 본뜬 글자예요!',w:'인사, 인형'},
-  {c:'大',r:'큰 대',d:'팔을 활짝 벌린 사람이라 아주 커 보여요!',w:'대문, 대통령'},
-  {c:'小',r:'작을 소',d:'아주 작은 것을 톡 그려 놓은 글자예요!',w:'작은, 소형'},
-  {c:'中',r:'가운데 중',d:'긴 막대기 한가운데를 뚫은 모양이에요!',w:'중심, 중간'},
-  {c:'上',r:'위 상',d:'아래 선 위에 점을 찍어 위쪽을 나타내요!',w:'위, 지상'},
-  {c:'下',r:'아래 하',d:'선 아래에 점을 찍어 아래쪽을 나타내요!',w:'아래, 지하'},
-  {c:'門',r:'문 문',d:'두 짝으로 된 대문 모양을 본뜬 글자예요!',w:'문, 대문'},
-  {c:'口',r:'입 구',d:'동그란 입 모양을 본뜬 글자예요!',w:'입, 출구'},
-  {c:'目',r:'눈 목',d:'눈을 옆으로 눕혀 그린 모양이에요!',w:'눈, 목표'},
-  {c:'耳',r:'귀 이',d:'귀 모양을 그대로 본뜬 글자예요!',w:'귀, 이비인후과'},
-  {c:'手',r:'손 수',d:'손가락 다섯 개가 펼쳐진 손 모양이에요!',w:'손, 세수'},
-  {c:'足',r:'발 족',d:'발과 발가락 모양을 본뜬 글자예요!',w:'발, 축구'},
-  {c:'心',r:'마음 심',d:'쿵쿵 뛰는 심장 모양을 본뜬 글자예요!',w:'마음, 중심'},
-  {c:'母',r:'어머니 모',d:'아기를 돌보는 어머니 모양을 본뜬 글자예요!',w:'어머니, 고모'},
-  {c:'父',r:'아버지 부',d:'도끼를 든 아버지 모양을 본뜬 글자예요!',w:'아버지, 부모'},
-  {c:'子',r:'아들 자',d:'팔을 벌리고 있는 아기 모양이에요!',w:'아들, 아기'},
-  {c:'王',r:'임금 왕',d:'하늘과 땅과 사람을 꿰뚫는 임금님이에요!',w:'왕, 왕관'},
-  {c:'雨',r:'비 우',d:'하늘에서 물방울이 뚝뚝 떨어지는 모양이에요!',w:'비, 우산'},
-  {c:'花',r:'꽃 화',d:'풀과 꽃이 피어나는 모양을 그린 글자예요!',w:'꽃, 화분'},
-  {c:'一',r:'한 일',d:'막대기 하나를 쭉 그은 모양이에요!',w:'하나, 일등'},
-  {c:'二',r:'두 이',d:'막대기 두 개를 나란히 그었어요!',w:'둘, 이층'}
+  {c:'日',r:'날 일',d:'동그란 해가 반짝 떠오른 모양을 본뜬 글자예요!',w:'일요일, 생일',a:'반짝이는 해',b:'동그란 해를 그리면',s1:'해',s2:'동그라미 안에 선을 하나',
+   pic:S1(`<circle cx="100" cy="66" r="34" fill="#ffdf8f"/>${[0,45,90,135,180,225,270,315].map(a=>{const t=a*Math.PI/180;return line(`M${100+Math.cos(t)*41},${66+Math.sin(t)*41} L${100+Math.cos(t)*54},${66+Math.sin(t)*54}`,'#ffc35c',4)}).join('')}<circle cx="90" cy="62" r="3" fill="${INK}"/><circle cx="110" cy="62" r="3" fill="${INK}"/><path d="M92,74 q8,7 16,0" stroke="${INK}" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="84" cy="72" r="4" fill="#ffb3c4"/>`, '반짝이는 해'),
+   line:S2(`<rect x="76" y="34" width="48" height="76" rx="7" fill="none" stroke="${INK}" stroke-width="7"/><path d="M76,72 H124" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`)},
+  {c:'月',r:'달 월',d:'휘어지는 달 모양을 본뜬 글자예요!',w:'월요일, 정월',a:'초승달',b:'휘어진 달',s1:'달',s2:'초승달 모양 그대로',
+   pic:S1(`<defs><clipPath id="hjm"><circle cx="96" cy="64" r="38"/></clipPath></defs><circle cx="96" cy="64" r="38" fill="#fff3c9"/><circle cx="116" cy="50" r="33" fill="#4e4d7d"/><circle cx="118" cy="52" r="33" fill="#dff1ff"/><circle cx="78" cy="60" r="2.6" fill="${INK}"/><circle cx="88" cy="76" r="2.6" fill="${INK}"/><path d="M80,72 q7,5 14,1" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>${star(150,36,5)}${star(40,30,4)}`,'초승달'),
+   line:S2(`<path d="M120,30 C82,40 82,100 120,110 C96,96 96,44 120,30Z" fill="none" stroke="${INK}" stroke-width="7" stroke-linejoin="round"/><path d="M104,58 h8 M104,76 h8" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`)},
+  {c:'火',r:'불 화',d:'불꽃이 활활 타오르는 모양을 본뜬 글자예요!',w:'화요일, 화산',a:'타오르는 불',b:'불꽃을 선으로',s1:'불',s2:'불꽃 세 갈래',
+   pic:S1(`<path d="M100,110 q-26,-8 -8,-38 q6,10 8,-8 q10,14 14,26 q6,16 -14,20Z" fill="#ff9b54"/><path d="M100,106 q-14,-6 -3,-24 q4,8 6,-4 q8,12 6,22 q-3,8 -9,6Z" fill="#ffd66e"/><path d="M64,112 h72" stroke="#b07a52" stroke-width="7" stroke-linecap="round"/><path d="M74,118 h52" stroke="#c89a72" stroke-width="6" stroke-linecap="round"/>`,'타오르는 불'),
+   line:S2(`<path d="M100,26 C98,58 84,84 68,110" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M100,26 C104,58 118,84 132,110" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M80,40 L68,54 M120,40 L132,54" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'水',r:'물 수',d:'물이 졸졸 흐르는 모양에 물방울을 더한 글자예요!',w:'수요일, 수영',a:'흐르는 물',b:'물줄기와 물방울',s1:'물',s2:'물줄기와 방울',
+   pic:S1(`<path d="M52,120 q14,-22 30,-6 t30,-10 t30,4" stroke="#5fa8d8" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M40,102 q12,-16 26,-4" stroke="#7fc0e8" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M104,86 q-6,-14 0,-22 q6,8 0,22Z" fill="#8fd0ef"/><circle cx="126" cy="66" r="6" fill="#8fd0ef"/><circle cx="70" cy="62" r="4.6" fill="#a8ddf5"/>`,'흐르는 물'),
+   line:S2(`<path d="M100,30 V116" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M86,52 L70,64 M86,52 L86,66" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M114,52 L130,64 M114,52 L114,66" stroke="${INK}" stroke-width="6" stroke-linecap="round"/><path d="M100,74 L86,88 M100,74 L114,88" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`)},
+  {c:'木',r:'나무 목',d:'가지와 뿌리가 있는 나무 모양을 본뜬 글자예요!',w:'목요일, 목수',a:'나무',b:'나무를 선으로',s1:'나무',s2:'줄기와 가지',
+   pic:S1(`<rect x="94" y="52" width="12" height="70" rx="5" fill="#b07a52"/><circle cx="100" cy="42" r="26" fill="#8ecb8a"/><circle cx="74" cy="56" r="18" fill="#a5d79c"/><circle cx="126" cy="56" r="18" fill="#a5d79c"/><path d="M84,122 q16,6 32,0" stroke="#b07a52" stroke-width="6" fill="none" stroke-linecap="round"/>`,'나무'),
+   line:S2(`<path d="M100,28 V124" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M60,62 H140" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M100,82 L72,56 M100,82 L128,56" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`)},
+  {c:'金',r:'쇠 금',d:'반짝반짝 빛나는 쇠와 금을 나타내는 글자예요!',w:'금요일, 금색',a:'반짝이는 금',b:'흙 속의 금',s1:'금',s2:'흙 속에 반짝',
+   pic:S1(`<path d="M72,84 l14,-14 14,10 14,-16 16,20Z" fill="#d9b34a"/><path d="M78,84 l8,-8 8,6 8,-9 9,11Z" fill="#ffe08a"/><path d="M58,96 q42,14 84,0" stroke="#c9a06a" stroke-width="8" fill="none" stroke-linecap="round"/>${sparkle(146,58,.9)}${sparkle(60,54,.6)}`,'반짝이는 금'),
+   line:S2(`<path d="M100,26 L60,60 M100,26 L140,60" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M64,78 H136 M72,96 H128" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M100,60 V116" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><circle cx="76" cy="112" r="4.4" fill="${INK}"/><circle cx="124" cy="112" r="4.4" fill="${INK}"/>`)},
+  {c:'土',r:'흙 토',d:'땅 위에 흙이 도톰하게 쌓인 모양이에요!',w:'토요일, 토양',a:'쌓인 흙',b:'흙더미',s1:'흙',s2:'땅 위 흙더미',
+   pic:S1(`<path d="M40,120 q20,-30 34,-6 q14,-22 30,-2 q16,-16 26,8Z" fill="#c9a06a"/><path d="M40,120 q60,10 120,0" stroke="#a97f4e" stroke-width="6" fill="none"/><path d="M84,104 q6,-8 12,0" stroke="#8b6a44" stroke-width="3" fill="none"/>`,'쌓인 흙'),
+   line:S2(`<path d="M78,40 H122" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M100,40 V104" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M56,110 H144" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`)},
+  {c:'山',r:'뫼 산',d:'뾰족뾰족 봉우리가 솟아 있는 산 모양이에요!',w:'산, 등산',a:'뾰족한 산',b:'세 봉우리',s1:'산',s2:'봉우리 세 개',
+   pic:S1(`<path d="M20,120 L62,50 L86,88 L112,34 L152,100 L180,120Z" fill="#a8c9a0"/><path d="M62,50 L76,68 L62,76 L52,64Z" fill="#fff"/><path d="M112,34 L128,58 L112,64 L100,52Z" fill="#fff"/><path d="M20,120 H180" stroke="#8fb98a" stroke-width="6"/>`,'뾰족한 산'),
+   line:S2(`<path d="M30,114 L70,54 M70,54 L92,114" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M100,114 L124,38 M124,38 L148,114" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M156,114 L172,80 L188,114" stroke="${INK}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`)},
+  {c:'川',r:'내 천',d:'물이 세 갈래로 흐르는 내 모양이에요!',w:'개천, 하천',a:'세 갈래 시냇물',b:'흐르는 세 줄기',s1:'시냇물',s2:'세 줄기 물',
+   pic:S1(`<path d="M60,26 q-10,26 4,44 t-4,50" stroke="#7fc0e8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M100,26 q-10,26 4,44 t-4,50" stroke="#5fa8d8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M140,26 q-10,26 4,44 t-4,50" stroke="#7fc0e8" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M30,120 h140" stroke="#8fb98a" stroke-width="6" stroke-linecap="round"/>`,'세 갈래 시냇물'),
+   line:S2(`<path d="M66,28 q-8,30 2,50 t-2,46" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M100,28 q-8,30 2,50 t-2,46" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M134,28 q-8,30 2,50 t-2,46" stroke="${INK}" stroke-width="7" fill="none" stroke-linecap="round"/>`)},
+  {c:'人',r:'사람 인',d:'사람이 두 발로 서 있는 모양을 본뜬 글자예요!',w:'인사, 인형',a:'서 있는 사람',b:'사람 옆모습',s1:'사람',s2:'서 있는 사람',
+   pic:S1(`<circle cx="104" cy="40" r="14" fill="${SKIN}"/><path d="M104,54 q-14,4 -12,22 l-6,44" stroke="#f7a8c4" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M104,58 l-4,40" stroke="#f7a8c4" stroke-width="12" stroke-linecap="round"/><path d="M104,76 l-22,26" stroke="${SKIN}" stroke-width="8" stroke-linecap="round"/><path d="M100,98 l-8,22 M106,98 l10,22" stroke="#b96382" stroke-width="8" stroke-linecap="round"/>`,'서 있는 사람'),
+   line:S2(`<path d="M100,26 L74,118 M100,26 L126,118" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`)},
+  {c:'大',r:'큰 대',d:'팔을 활짝 벌린 사람이라 아주 커 보여요!',w:'대문, 대통령',a:'팔 벌린 사람',b:'팔을 벌리면',s1:'팔 벌린 사람',s2:'팔 벌린 모양',
+   pic:S1(`<circle cx="100" cy="38" r="13" fill="${SKIN}"/><path d="M100,52 V96" stroke="#9fc3e8" stroke-width="13" stroke-linecap="round"/><path d="M100,62 L62,50 M100,62 L138,50" stroke="${SKIN}" stroke-width="8" stroke-linecap="round"/><path d="M100,96 L82,120 M100,96 L118,120" stroke="#4f6b8a" stroke-width="8" stroke-linecap="round"/>`,'팔 벌린 사람'),
+   line:S2(`<path d="M46,58 H154" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,58 V120" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,58 L70,112 M100,58 L130,112" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'小',r:'작을 소',d:'아주 작은 것을 톡 그려 놓은 글자예요!',w:'작은, 소형',a:'작은 돌멩이',b:'작은 점 세 개',s1:'작은 것',s2:'작은 점 세 개',
+   pic:S1(`<ellipse cx="88" cy="96" rx="9" ry="6" fill="#c9b8a8"/><ellipse cx="112" cy="102" rx="7" ry="5" fill="#bda999"/><ellipse cx="104" cy="84" rx="5" ry="3.6" fill="#d8c9b8"/><path d="M70,112 h60" stroke="#a8a090" stroke-width="4" stroke-linecap="round"/>`, '작은 돌멩이'),
+   line:S2(`<path d="M100,30 V92" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,92 L88,108" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M68,58 L60,66 M132,58 L140,66" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'中',r:'가운데 중',d:'긴 막대기 한가운데를 뚫은 모양이에요!',w:'중심, 중간',a:'가운데',b:'한가운데를 꿰뚫으면',s1:'가운데',s2:'가운데를 꿰뚫어',
+   pic:S1(`<circle cx="100" cy="72" r="34" fill="none" stroke="#f7a8c4" stroke-width="9"/><circle cx="100" cy="72" r="18" fill="none" stroke="#9fcfe4" stroke-width="7"/><circle cx="100" cy="72" r="6" fill="#f07a9b"/>`,'과녁 한가운데'),
+   line:S2(`<rect x="66" y="30" width="68" height="84" rx="6" fill="none" stroke="${INK}" stroke-width="8"/><path d="M100,18 V126" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'上',r:'위 상',d:'아래 선 위에 점을 찍어 위쪽을 나타내요!',w:'위, 지상',a:'선 위의 공',b:'선 위쪽',s1:'위',s2:'선 위에 표시',
+   pic:S1(`<path d="M28,96 H172" stroke="#c9a06a" stroke-width="8" stroke-linecap="round"/><circle cx="100" cy="46" r="24" fill="#9fcfe4"/><path d="M100,46 m-8,-8 a10,10 0 1 0 14,0" fill="#dff2fb"/><path d="M78,40 q10,-8 22,-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,'선 위로 떠 있는 공'),
+   line:S2(`<path d="M40,110 H160" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,110 V58" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M74,58 H126" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'下',r:'아래 하',d:'선 아래에 점을 찍어 아래쪽을 나타내요!',w:'아래, 지하',a:'땅 아래 뿌리',b:'선 아래쪽',s1:'아래',s2:'선 아래에 표시',
+   pic:S1(`<path d="M24,84 H176" stroke="#c9a06a" stroke-width="8" stroke-linecap="round"/><path d="M100,84 v14 M100,98 q-12,10 -18,18 M100,98 q12,10 18,18" stroke="#b07a52" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M40,120 q60,10 120,0" stroke="#a97f4e" stroke-width="5" fill="none"/>`, '땅 아래로 뻗은 뿌리'),
+   line:S2(`<path d="M40,44 H160" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,44 V96" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M88,96 L78,110 M100,96 L100,112" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'門',r:'문 문',d:'두 짝으로 된 대문 모양을 본뜬 글자예요!',w:'문, 대문',a:'두 짝 대문',b:'대문 모양',s1:'대문',s2:'두 짝 문',
+   pic:S1(`<rect x="52" y="30" width="96" height="92" rx="6" fill="#c98c66"/><rect x="60" y="38" width="38" height="76" rx="4" fill="#e3b28c"/><rect x="102" y="38" width="38" height="76" rx="4" fill="#e3b28c"/><circle cx="92" cy="76" r="3.4" fill="#8b5d4c"/><circle cx="108" cy="76" r="3.4" fill="#8b5d4c"/><path d="M52,26 h96" stroke="#b07a52" stroke-width="7" stroke-linecap="round"/>`,'두 짝 대문'),
+   line:S2(`<path d="M56,26 V124 M56,26 H92 V124 M92,26 H144 V124 M144,26 V124" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)},
+  {c:'口',r:'입 구',d:'동그란 입 모양을 본뜬 글자예요!',w:'입, 출구',a:'웃는 입',b:'입 모양',s1:'입',s2:'네모난 입',
+   pic:S1(`<ellipse cx="100" cy="72" rx="40" ry="26" fill="#f07a9b"/><path d="M68,62 q32,26 64,0" fill="#fff" stroke="#c25a77" stroke-width="2"/><path d="M70,56 q30,-12 60,0" stroke="#c25a77" stroke-width="4" fill="none" stroke-linecap="round"/>`,'웃는 입'),
+   line:S2(`<rect x="60" y="34" width="80" height="80" rx="12" fill="none" stroke="${INK}" stroke-width="8"/>`)},
+  {c:'目',r:'눈 목',d:'눈을 옆으로 눕혀 그린 모양이에요!',w:'눈, 목표',a:'눈',b:'눈 모양',s1:'눈',s2:'눈을 눕히면',
+   pic:S1(`<path d="M46,76 q54,-42 108,0 q-54,40 -108,0Z" fill="#fff" stroke="#c9a9b8" stroke-width="3"/><circle cx="100" cy="74" r="18" fill="#9fcfe4"/><circle cx="100" cy="74" r="9" fill="${INK}"/><circle cx="94" cy="68" r="4" fill="#fff"/><path d="M52,58 q46,-28 96,-2" stroke="#8a6072" stroke-width="4" fill="none" stroke-linecap="round"/>`,'눈'),
+   line:S2(`<rect x="58" y="30" width="84" height="88" rx="8" fill="none" stroke="${INK}" stroke-width="8"/><path d="M58,60 H142 M58,90 H142" stroke="${INK}" stroke-width="8"/>`)},
+  {c:'耳',r:'귀 이',d:'귀 모양을 그대로 본뜬 글자예요!',w:'귀, 이비인후과',a:'귀',b:'귀 모양',s1:'귀',s2:'귀를 그리면',
+   pic:S1(`<path d="M76,44 q-22,0 -22,30 q0,26 18,26 q10,0 10,-10 q0,-8 -8,-8" fill="#ffd9c9" stroke="#d99a86" stroke-width="3"/><path d="M76,56 q-10,4 -10,18 q0,10 8,10" stroke="#d99a86" stroke-width="3" fill="none"/><path d="M76,44 q26,0 26,30 q0,30 -26,30" fill="none" stroke="#d99a86" stroke-width="3"/>`,'귀'),
+   line:S2(`<path d="M62,28 H138 M62,28 V112 M62,112 H118 M118,112 V66" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M62,66 H104 M104,66 V112" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>`)},
+  {c:'手',r:'손 수',d:'손가락 다섯 개가 펼쳐진 손 모양이에요!',w:'손, 세수',a:'펼친 손',b:'손 모양',s1:'손',s2:'손을 그리면',
+   pic:S1(`<path d="M72,112 q-8,-26 0,-40 q4,-8 9,-2 v-14 q0,-8 7,-8 q7,0 7,8 v10 q1,-8 8,-8 q7,0 7,8 v12 q1,-7 8,-7 q7,0 6,9 l-3,26 q-2,12 -14,12Z" fill="#ffd9c9" stroke="#d99a86" stroke-width="3"/><path d="M88,96 q14,6 26,0" stroke="#d99a86" stroke-width="2.6" fill="none"/>`,'펼친 손'),
+   line:S2(`<path d="M96,24 V96" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M74,50 H122 M74,74 H122 M74,98 H114" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M96,96 L78,120" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'足',r:'발 족',d:'발과 발가락 모양을 본뜬 글자예요!',w:'발, 축구',a:'발',b:'발 모양',s1:'발',s2:'발을 그리면',
+   pic:S1(`<path d="M74,116 q-10,-1 -10,-12 q0,-14 12,-20 q10,-5 12,-18 q2,-10 10,-10 q9,0 8,12 q-2,18 4,26 q7,10 0,18 q-8,8 -24,4Z" fill="#ffd9c9" stroke="#d99a86" stroke-width="3"/>${[0,1,2,3,4].map(i=>`<circle cx="${76+i*7}" cy="${44-i*2}" r="3.6" fill="#ffd9c9" stroke="#d99a86" stroke-width="2"/>`).join('')}`,'발'),
+   line:S2(`<rect x="74" y="22" width="52" height="42" rx="6" fill="none" stroke="${INK}" stroke-width="8"/><path d="M100,64 V118" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,86 H138" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,66 L82,96" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M78,118 H112" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'心',r:'마음 심',d:'쿵쿵 뛰는 심장 모양을 본뜬 글자예요!',w:'마음, 중심',a:'쿵쿵 뛰는 심장',b:'심장 모양',s1:'심장',s2:'심장을 그리면',
+   pic:S1(`${heart(100,74,3.4,'#f07a9b')}<path d="M78,84 q10,-8 18,4 q10,-12 20,-2" stroke="#c25a77" stroke-width="3" fill="none" stroke-linecap="round"/>${sparkle(150,42,.8)}`,'쿵쿵 뛰는 심장'),
+   line:S2(`<path d="M66,60 q0,-18 16,-18 q10,0 18,12 q8,-12 18,-12 q16,0 16,18 q0,22 -34,44 q-34,-22 -34,-44Z" fill="none" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/><circle cx="84" cy="60" r="4.4" fill="${INK}"/><circle cx="116" cy="60" r="4.4" fill="${INK}"/>`)},
+  {c:'母',r:'어머니 모',d:'아기를 돌보는 어머니 모양을 본뜬 글자예요!',w:'어머니, 고모',a:'아기를 안은 엄마',b:'엄마 모양',s1:'엄마',s2:'엄마를 그리면',
+   pic:S1(`${grown(92,'mom','happy',{s:1.1})}<circle cx="120" cy="86" r="9" fill="${SKIN}"/><path d="M120,86 q-2,-6 3,-8" stroke="${HAIRC}" stroke-width="3" fill="none"/>${heart(140,52,.5)}`,'아기를 안은 엄마'),
+   line:S2(`<path d="M56,32 H144 M56,32 V116 M144,32 L124,116 M56,74 H138" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="86" cy="98" r="4.6" fill="${INK}"/><circle cx="110" cy="98" r="4.6" fill="${INK}"/>`)},
+  {c:'父',r:'아버지 부',d:'도끼를 든 아버지 모양을 본뜬 글자예요!',w:'아버지, 부모',a:'도끼 든 아빠',b:'도끼 든 모양',s1:'아빠',s2:'도끼를 들면',
+   pic:S1(`${grown(92,'dad','happy',{s:1.05})}${hammer(132,86,1.6)}`,'도끼를 든 아빠'),
+   line:S2(`<path d="M100,24 L66,62 M100,24 L134,62" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M68,88 C82,74 118,74 132,88" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M100,62 V124" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'子',r:'아들 자',d:'팔을 벌리고 있는 아기 모양이에요!',w:'아들, 아기',a:'팔 벌린 아기',b:'아기 모양',s1:'아기',s2:'아기를 그리면',
+   pic:S1(`${kid(100,'joy',{s:.72})}<circle cx="100" cy="62" r="4" fill="${CHEEK}"/>`,'팔 벌린 아기'),
+   line:S2(`<path d="M58,30 H142" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,30 V88" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,88 q-22,0 -22,18" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><path d="M100,66 L142,46" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'王',r:'임금 왕',d:'하늘과 땅과 사람을 꿰뚫는 임금님이에요!',w:'왕, 왕관',a:'왕관 쓴 왕',b:'하늘·땅·사람',s1:'임금님',s2:'세 줄을 꿰뚫으면',
+   pic:S1(`${grown(100,'king','happy',{s:1.1})}${heart(148,50,.5)}${sparkle(52,44,.8)}`,'왕관 쓴 임금님'),
+   line:S2(`<path d="M46,36 H154 M46,72 H154 M46,110 H154" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,20 V126" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>`)},
+  {c:'雨',r:'비 우',d:'하늘에서 물방울이 뚝뚝 떨어지는 모양이에요!',w:'비, 우산',a:'비 오는 하늘',b:'구름과 빗방울',s1:'비',s2:'하늘 아래 물방울',
+   pic:S1(`${cloud(100,52,1.9,'#ffffff')}${[0,1,2,3].map(i=>line(`M${62+i*24},82 l-4,26`,'#7fc0e8',5)).join('')}<path d="M20,124 q40,-8 80,0 t80,0" stroke="#a8ddf5" stroke-width="5" fill="none"/>`,'비 오는 하늘'),
+   line:S2(`<path d="M46,24 H154 M54,24 V52 M100,24 V58 M146,24 V52" stroke="${INK}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M52,52 q48,-14 96,0" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="76" cy="84" r="4.6" fill="${INK}"/><circle cx="100" cy="94" r="4.6" fill="${INK}"/><circle cx="124" cy="84" r="4.6" fill="${INK}"/><circle cx="100" cy="72" r="4.6" fill="${INK}"/>`)},
+  {c:'花',r:'꽃 화',d:'풀과 꽃이 피어나는 모양을 그린 글자예요!',w:'꽃, 화분',a:'활짝 핀 꽃',b:'꽃과 풀',s1:'꽃',s2:'풀 위에 꽃',
+   pic:S1(`${flower(100,116,'#f7a8c4')}<path d="M78,116 q-12,-14 -18,-6" stroke="#7fb871" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M122,116 q12,-14 18,-6" stroke="#7fb871" stroke-width="4" fill="none" stroke-linecap="round"/>${flower(58,120,'#ffd66e')}${flower(144,120,'#c9b8ee')}`,'활짝 핀 꽃'),
+   line:S2(`<path d="M62,30 L78,46 M78,30 L62,46 M70,38 V24" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M56,52 H144" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,52 V120" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,52 V84 M100,84 L78,104 M100,84 L122,104" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`)},
+  {c:'一',r:'한 일',d:'막대기 하나를 쭉 그은 모양이에요!',w:'하나, 일등',a:'막대기 하나',b:'한 줄',s1:'하나',s2:'한 줄',
+   pic:S1(`<rect x="34" y="66" width="132" height="14" rx="7" fill="#c89a72"/><circle cx="166" cy="73" r="7" fill="#d8b08a"/><path d="M46,60 q54,-6 108,0" stroke="#e0b79b" stroke-width="3" fill="none"/>`,'막대기 하나'),
+   line:S2(`<path d="M36,76 H164" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`)},
+  {c:'二',r:'두 이',d:'막대기 두 개를 나란히 그었어요!',w:'둘, 이층',a:'막대기 둘',b:'두 줄',s1:'둘',s2:'두 줄',
+   pic:S1(`<rect x="40" y="48" width="120" height="13" rx="6" fill="#c89a72"/><rect x="40" y="82" width="120" height="13" rx="6" fill="#d8b08a"/><circle cx="164" cy="55" r="6.5" fill="#d8b08a"/><circle cx="164" cy="89" r="6.5" fill="#c89a72"/>`,'막대기 둘'),
+   line:S2(`<path d="M44,54 H156 M44,98 H156" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`)}
  ];
+
+ /* ---------- 렌더 ---------- */
  const CYCLE=30, ANCHOR='2026-11-27'; /* 이날은 속담 1번, 다음 날은 한자 1번부터 시작 */
  let current=null;
  const dialog=document.getElementById('dailyStudy'), openBtn=document.getElementById('dailyStudyOpen');
@@ -1325,15 +1761,36 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
  const kickerEl=document.getElementById('studyKicker'), glyphEl=document.getElementById('studyGlyph'),
        readEl=document.getElementById('studyReading'), titleEl=document.getElementById('studyTitle'),
        descEl=document.getElementById('studyDesc'), wordsEl=document.getElementById('studyWords'),
+       comicEl=document.getElementById('studyComic'), videoEl=document.getElementById('studyVideo'),
+       replayEl=document.getElementById('studyReplay'),
        speakEl=document.getElementById('studySpeak'), closeEl=document.getElementById('studyClose');
+
  function dayNumber(key){const p=String(key).split('-').map(Number);return Math.floor(Date.UTC(p[0],p[1]-1,p[2])/86400000)}
  function seoulKey(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day}
  function mod(n,m){return ((n%m)+m)%m}
  function todayPick(){const diff=dayNumber(seoulKey())-dayNumber(ANCHOR),i=mod(Math.floor(diff/2),CYCLE);return diff%2===0?{kind:'proverb',...PROVERBS[i]}:{kind:'hanja',...HANJA[i]}}
  function labelOf(pick){return pick.kind==='proverb'?'📖 오늘의 속담':'🈶 오늘의 한자'}
  function speechOf(pick){
-  if(pick.kind==='proverb')return '오늘의 속담! '+pick.t+'. '+pick.m;
-  return '오늘의 한자! '+pick.r+'. '+pick.d+' '+pick.w+' 같은 낱말을 함께 익혀 봐요.';
+  if(pick.kind==='proverb')return '오늘의 속담! '+pick.t+'. '+pick.m+' 만화를 보자! '+pick.p.map((x,i)=>['첫째 컷. ','둘째 컷. ','셋째 컷. '][i]+(x.say?x.say.text.replace(/\n/g,' '):'')).join(' ');
+  return '오늘의 한자! '+pick.r+'. '+pick.d+' 그림이 '+pick.s2+'. 그리고 오늘의 한자 '+pick.r+' 가 돼요. '+pick.w+' 같은 낱말을 함께 익혀 봐요.';
+ }
+ function storyOf(pick){
+  if(pick.kind==='proverb')return pick.p.map(x=>x.say?x.say.text.replace(/\n/g,' '):'').join(' → ');
+  return pick.s1+' → '+pick.s2+' → '+pick.c+'('+pick.r+')';
+ }
+ function videoURL(pick){
+  const q=pick.kind==='proverb'?pick.t+' 속담 동화':pick.r+' 한자송';
+  return 'https://www.youtube.com/results?search_query='+encodeURIComponent(q)+'&sp=EgIQAQ%3D%3D';
+ }
+ function comicHTML(pick){
+  if(pick.kind==='proverb'){
+   return '<div class="study-cuts">'+pick.p.map((x,i)=>`<figure class="cut" style="animation-delay:${i*0.16}s">${scene({...x,n:i+1,alt:x.say.text})}</figure>`).join('')+'</div>';
+  }
+  return '<div class="study-steps">'+[0,1,2].map(i=>{
+    const body=[pick.pic,pick.line,S3(pick.c)][i];
+    const label=['① 그림','② 선','③ 한자'][i];
+    return (i?'<i class="study-arw" aria-hidden="true">→</i>':'')+`<figure class="step step-${i+1}" style="animation-delay:${i*0.22}s">${body}<figcaption>${label}</figcaption></figure>`;
+  }).join('')+'</div>';
  }
  function paint(forced){
   const pick=(forced&&forced.kind)?forced:todayPick();
@@ -1341,32 +1798,37 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
   openBtn.textContent=labelOf(todayPick());
   kickerEl.textContent=labelOf(pick);
   if(pick.kind==='hanja'){
-   glyphEl.hidden=false;glyphEl.textContent=pick.c;
+   if(glyphEl){glyphEl.hidden=true;glyphEl.textContent=''}
    readEl.hidden=false;readEl.textContent=pick.r;
-   titleEl.hidden=true;
+   titleEl.hidden=true;titleEl.textContent='';
    descEl.textContent=pick.d;
    wordsEl.hidden=false;wordsEl.textContent='낱말 예시 · '+pick.w;
    dialog.setAttribute('aria-label','오늘의 한자 '+pick.c+', '+pick.r);
   }else{
-   glyphEl.hidden=true;glyphEl.textContent='';
+   if(glyphEl){glyphEl.hidden=true;glyphEl.textContent=''}
    readEl.hidden=true;readEl.textContent='';
    titleEl.hidden=false;titleEl.textContent=pick.t;
    descEl.textContent=pick.m;
    wordsEl.hidden=true;wordsEl.textContent='';
    dialog.setAttribute('aria-label','오늘의 속담 '+pick.t);
   }
+  if(comicEl)comicEl.innerHTML=comicHTML(pick);
+  if(videoEl)videoEl.href=videoURL(pick);
   return pick;
  }
  function open(forced){const pick=paint(forced);if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}try{closeEl.focus({preventScroll:true})}catch(e){try{closeEl.focus()}catch(_){}}}
  function close(){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}
+ function replay(){if(current)paint(current)}
  openBtn.addEventListener('click',()=>open());
  closeEl.addEventListener('click',close);
+ if(replayEl)replayEl.addEventListener('click',replay);
+ if(comicEl)comicEl.addEventListener('click',e=>{const c=e.target.closest('.cut-svg,.step');if(c)replay()});
  speakEl.addEventListener('click',()=>{try{window.jiaSpeak(speechOf(current||todayPick()))}catch(e){}});
  dialog.addEventListener('close',()=>{try{openBtn.focus({preventScroll:true})}catch(e){}});
  paint();
  setInterval(()=>{if(!dialog.open)paint()},30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
- window.jiaDailyStudy={pick:todayPick,open:open,close:close,speech:()=>speechOf(todayPick()),proverbs:PROVERBS,hanja:HANJA,dayNumber:dayNumber,label:p=>labelOf(p||todayPick()),speechOf:speechOf};
+ window.jiaDailyStudy={pick:todayPick,open:open,close:close,replay:replay,speech:()=>speechOf(todayPick()),story:()=>storyOf(todayPick()),video:()=>videoURL(todayPick()),proverbs:PROVERBS,hanja:HANJA,dayNumber:dayNumber,label:p=>labelOf(p||todayPick()),speechOf:speechOf};
 })();
 </script>
 </body></html>
