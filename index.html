@@ -1658,7 +1658,7 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
  const inkT=(x,y,s,inner)=>`<g transform="translate(${x},${y}) scale(${s})">${inner}</g>`;
  const S1=(body,alt)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(alt||'')}" class="cut-svg"><rect width="200" height="150" rx="0" fill="#eef7ff"/><path d="M0,120 q25,-6 50,-1 t50,1 t50,-1 t50,1 V150 H0Z" fill="#ccebc0"/>${body}</svg>`;
  const S2=(body,alt)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(alt||'')}" class="cut-svg"><rect width="200" height="150" fill="#fffaf2"/>${body}</svg>`;
- const S3=(ch)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한자 ${ch}" class="cut-svg hanja-final"><rect width="200" height="150" fill="#fff6f1"/><g class="hanja-halo"><circle cx="100" cy="72" r="42" fill="#ffe0eb"/></g><text x="100" y="110" text-anchor="middle" font-family="Jua,'Malgun Gothic',sans-serif" font-size="112" fill="#7b3f60">${ch}</text></svg>`;
+ const S3=(ch,flat)=>`<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="한자 ${ch}" class="cut-svg hanja-final"><rect width="200" height="150" fill="#fff6f1"/>${flat?'':'<g class="hanja-halo"><circle cx="100" cy="72" r="42" fill="#ffe0eb"/></g>'}<text x="100" y="110" text-anchor="middle" font-family="Jua,'Malgun Gothic',sans-serif" font-size="112" fill="#7b3f60">${ch}</text></svg>`;
 
  const HANJA=[
   {c:'日',r:'날 일',d:'동그란 해가 반짝 떠오른 모양을 본뜬 글자예요!',w:'일요일, 생일',a:'반짝이는 해',b:'동그란 해를 그리면',s1:'해',s2:'동그라미 안에 선을 하나',
@@ -1745,10 +1745,10 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
   {c:'花',r:'꽃 화',d:'풀과 꽃이 피어나는 모양을 그린 글자예요!',w:'꽃, 화분',a:'활짝 핀 꽃',b:'꽃과 풀',s1:'꽃',s2:'풀 위에 꽃',
    pic:S1(`${flower(100,116,'#f7a8c4')}<path d="M78,116 q-12,-14 -18,-6" stroke="#7fb871" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M122,116 q12,-14 18,-6" stroke="#7fb871" stroke-width="4" fill="none" stroke-linecap="round"/>${flower(58,120,'#ffd66e')}${flower(144,120,'#c9b8ee')}`,'활짝 핀 꽃'),
    line:S2(`<path d="M62,30 L78,46 M78,30 L62,46 M70,38 V24" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M56,52 H144" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,52 V120" stroke="${INK}" stroke-width="8" stroke-linecap="round"/><path d="M100,52 V84 M100,84 L78,104 M100,84 L122,104" stroke="${INK}" stroke-width="7" stroke-linecap="round"/>`)},
-  {c:'一',r:'한 일',d:'막대기 하나를 쭉 그은 모양이에요!',w:'하나, 일등',a:'막대기 하나',b:'한 줄',s1:'하나',s2:'한 줄',
+  {c:'一',r:'한 일',flat:true,d:'막대기 하나를 쭉 그은 모양이에요!',w:'하나, 일등',a:'막대기 하나',b:'한 줄',s1:'하나',s2:'한 줄',
    pic:S1(`<rect x="34" y="66" width="132" height="14" rx="7" fill="#c89a72"/><circle cx="166" cy="73" r="7" fill="#d8b08a"/><path d="M46,60 q54,-6 108,0" stroke="#e0b79b" stroke-width="3" fill="none"/>`,'막대기 하나'),
    line:S2(`<path d="M36,76 H164" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`)},
-  {c:'二',r:'두 이',d:'막대기 두 개를 나란히 그었어요!',w:'둘, 이층',a:'막대기 둘',b:'두 줄',s1:'둘',s2:'두 줄',
+  {c:'二',r:'두 이',flat:true,d:'막대기 두 개를 나란히 그었어요!',w:'둘, 이층',a:'막대기 둘',b:'두 줄',s1:'둘',s2:'두 줄',
    pic:S1(`<rect x="40" y="48" width="120" height="13" rx="6" fill="#c89a72"/><rect x="40" y="82" width="120" height="13" rx="6" fill="#d8b08a"/><circle cx="164" cy="55" r="6.5" fill="#d8b08a"/><circle cx="164" cy="89" r="6.5" fill="#c89a72"/>`,'막대기 둘'),
    line:S2(`<path d="M44,54 H156 M44,98 H156" stroke="${INK}" stroke-width="9" stroke-linecap="round"/>`)}
  ];
@@ -1787,7 +1787,7 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
    return '<div class="study-cuts">'+pick.p.map((x,i)=>`<figure class="cut" style="animation-delay:${i*0.16}s">${scene({...x,n:i+1,alt:x.say.text})}</figure>`).join('')+'</div>';
   }
   return '<div class="study-steps">'+[0,1,2].map(i=>{
-    const body=[pick.pic,pick.line,S3(pick.c)][i];
+    const body=[pick.pic,pick.line,S3(pick.c,pick.flat)][i];
     const label=['① 그림','② 선','③ 한자'][i];
     return (i?'<i class="study-arw" aria-hidden="true">→</i>':'')+`<figure class="step step-${i+1}" style="animation-delay:${i*0.22}s">${body}<figcaption>${label}</figcaption></figure>`;
   }).join('')+'</div>';
