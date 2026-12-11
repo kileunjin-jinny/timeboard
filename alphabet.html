@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFF9EE" />
+  <title>✏️ 지아의 알파벳 연습장</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+  <style>
+    :root {
+      --bg: #FFF9EE;
+      --paper: #FFFFFF;
+      --paper-alt: #FFFDF7;
+      --ink: #2C2A29;
+      --muted: #7B746C;
+      --border: #EEDEC8;
+      --accent: #FF7A59;
+      --accent-soft: #FFE7DF;
+      --gold: #F59E0B;
+      --gold-soft: #FEF3C7;
+      --green: #10B981;
+      --green-soft: #D1FAE5;
+      --line-top: #93C5FD;
+      --line-mid: #86EFAC;
+      --line-base: #FCA5A5;
+      --line-desc: #CBD5E1;
+      --guide-stroke: #D6CFC7;
+      --shadow: 0 6px 20px rgba(130, 92, 52, 0.08);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #17181E;
+        --paper: #21232C;
+        --paper-alt: #252833;
+        --ink: #F3F4F6;
+        --muted: #9CA3AF;
+        --border: #363946;
+        --accent: #FF8A6B;
+        --accent-soft: #3D2723;
+        --gold: #FBBF24;
+        --gold-soft: #3B3018;
+        --green: #34D399;
+        --green-soft: #1B382E;
+        --line-top: #3B82F6;
+        --line-mid: #10B981;
+        --line-base: #EF4444;
+        --line-desc: #4B5563;
+        --guide-stroke: #4B5563;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body {
+      padding: 12px 14px calc(24px + env(safe-area-inset-bottom));
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .font-title {
+      font-family: "Jua", "Pretendard", sans-serif;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: none;
+      text-decoration: none;
+      border: 1.5px solid var(--border);
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .back-btn:active {
+      transform: scale(0.96);
+    }
+
+    .title-wrap h1 {
+      margin: 0;
+      font-family: "Jua", "Pretendard", sans-serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--gold-soft);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Alphabet Strip */
+    .alpha-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      margin-bottom: 8px;
+      scrollbar-width: none;
+      min-width: 0;
+    }
+
+    .alpha-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .alpha-btn {
+      position: relative;
+      flex: 0 0 auto;
+      min-width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Jua", sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .alpha-btn:active {
+      transform: scale(0.94);
+    }
+
+    .alpha-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 4px 10px rgba(255, 122, 89, 0.35);
+    }
+
+    .alpha-btn.done::after {
+      content: "⭐";
+      position: absolute;
+      top: -5px;
+      right: -4px;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+    /* Main Layout */
+    .workspace {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 780px) {
+      .workspace {
+        grid-template-columns: 360px 1fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    /* Letter Banner */
+    .letter-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .letter-word {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .word-emoji {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: var(--accent-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .word-text {
+      min-width: 0;
+    }
+
+    .word-pair {
+      font-family: "Jua", sans-serif;
+      font-size: 1.5rem;
+      line-height: 1.1;
+    }
+
+    .word-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .speak-btn {
+      border: 1.5px solid var(--border);
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .speak-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Case Toggle */
+    .case-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .case-tab {
+      border: 1.5px solid var(--border);
+      background: var(--paper-alt);
+      color: var(--muted);
+      border-radius: 14px;
+      padding: 9px 10px;
+      font-family: "Jua", sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .case-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Stroke Animation Box */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-family: "Jua", sans-serif;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stroke-count-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .anim-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      max-height: 240px;
+      background: var(--paper-alt);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .anim-stage svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .anim-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pill {
+      border: 1.5px solid var(--border);
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+
+    .btn-pill.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-pill:active {
+      transform: scale(0.96);
+    }
+
+    .stroke-legend {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .stroke-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1.5px solid transparent;
+      background: var(--paper-alt);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .stroke-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Practice Canvas */
+    .canvas-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      max-height: 390px;
+      background: var(--paper-alt);
+      border: 2px dashed var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      touch-action: none;
+      margin-bottom: 10px;
+    }
+
+    .canvas-wrap canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      touch-action: none;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .colors {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .color-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2.5px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .color-btn.active {
+      border-color: var(--ink);
+      transform: scale(1.12);
+    }
+
+    .tool-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-actions {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .done-btn {
+      border: 1.5px solid var(--green);
+      background: var(--green-soft);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 11px 14px;
+      font-family: "Jua", sans-serif;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .done-btn.is-done {
+      background: var(--green);
+      color: #FFFFFF;
+    }
+
+    .nav-btn {
+      border: 1.5px solid var(--border);
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-radius: 16px;
+      padding: 11px 13px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .video-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(22px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--paper);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: "Jua", sans-serif;
+      font-size: 1rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 태블릿 가로 화면(1024×620 이하): 획순 보기와 따라쓰기 칸이 한 화면에 들어오게 */
+    @media (orientation: landscape) and (max-height: 640px) {
+      body {
+        padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+      }
+
+      .header {
+        margin-bottom: 6px;
+      }
+
+      .back-btn {
+        padding: 6px 9px;
+        font-size: 0.78rem;
+      }
+
+      .title-wrap h1 {
+        font-size: 1.1rem;
+      }
+
+      .progress-pill {
+        padding: 4px 9px;
+        font-size: 0.78rem;
+      }
+
+      .alpha-strip {
+        padding: 2px 2px 6px;
+        margin-bottom: 6px;
+      }
+
+      .alpha-btn {
+        min-width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 0.92rem;
+      }
+
+      .workspace {
+        gap: 10px;
+      }
+
+      .card {
+        padding: 10px;
+        border-radius: 18px;
+      }
+
+      .letter-banner {
+        margin-bottom: 8px;
+      }
+
+      .word-emoji {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        font-size: 1.3rem;
+      }
+
+      .word-pair {
+        font-size: 1.18rem;
+      }
+
+      .word-sub {
+        font-size: 0.78rem;
+      }
+
+      .speak-btn {
+        padding: 6px 9px;
+        font-size: 0.78rem;
+      }
+
+      .case-tabs {
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+
+      .case-tab {
+        padding: 6px 8px;
+        font-size: 0.9rem;
+      }
+
+      .section-head {
+        margin-bottom: 6px;
+      }
+
+      .section-title {
+        font-size: 0.95rem;
+      }
+
+      .anim-stage {
+        max-height: 148px;
+        margin-bottom: 6px;
+      }
+
+      .btn-pill {
+        padding: 5px 8px;
+        font-size: 0.78rem;
+      }
+
+      .stroke-legend {
+        margin-top: 4px;
+      }
+
+      .stroke-chip {
+        font-size: 0.72rem;
+        padding: 3px 7px;
+      }
+
+      .video-row {
+        margin-top: 6px;
+        padding-top: 6px;
+        font-size: 0.72rem;
+      }
+
+      .canvas-wrap {
+        width: min(100%, clamp(240px, 54vh, 360px));
+        max-height: none;
+        margin: 0 auto 6px;
+      }
+
+      .toolbar {
+        margin-bottom: 6px;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .bottom-actions {
+        gap: 6px;
+      }
+
+      .done-btn {
+        padding: 8px 10px;
+        font-size: 0.95rem;
+      }
+
+      .nav-btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .back-btn {
+        padding: 7px 9px;
+        font-size: 0.76rem;
+      }
+
+      .title-wrap h1 {
+        font-size: 0.98rem;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .back-btn {
+        padding: 6px 8px;
+        font-size: 0.72rem;
+      }
+
+      .title-wrap h1 {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="title-wrap">
+      <a class="back-btn" href="index.html" aria-label="가족 대시보드로 돌아가기">🏠 대시보드로</a>
+      <h1>✏️ 지아의 알파벳 연습장</h1>
+    </div>
+    <div class="progress-pill" id="progressPill">⭐ 0 / 26</div>
+  </header>
+
+  <nav class="alpha-strip" id="alphaStrip" aria-label="알파벳 선택"></nav>
+
+  <main class="workspace">
+    <!-- Left / Top: Stroke Order Animation -->
+    <section class="card">
+      <div class="letter-banner">
+        <div class="letter-word">
+          <div class="word-emoji" id="wordEmoji">🍎</div>
+          <div class="word-text">
+            <div class="word-pair" id="wordPair">A a</div>
+            <div class="word-sub" id="wordSub">Apple · 애플 (사과)</div>
+          </div>
+        </div>
+        <button class="speak-btn" id="speakBtn" type="button">🔊 듣기</button>
+      </div>
+
+      <div class="case-tabs">
+        <button class="case-tab active" id="tabUpper" type="button">대문자 A</button>
+        <button class="case-tab" id="tabLower" type="button">소문자 a</button>
+      </div>
+
+      <div class="section-head">
+        <div class="section-title">🎬 쓰는 방법 (획순 보기)</div>
+        <span class="stroke-count-badge" id="strokeBadge">총 3획</span>
+      </div>
+
+      <div class="anim-stage">
+        <svg id="animSvg" viewBox="0 0 120 110" aria-label="획순 애니메이션"></svg>
+      </div>
+
+      <div class="anim-controls">
+        <button class="btn-pill primary" id="replayBtn" type="button">▶ 다시 보기</button>
+        <button class="btn-pill" id="speedBtn" type="button">🐢 천천히</button>
+        <button class="btn-pill" id="guideToggleBtn" type="button">👀 가이드 켜짐</button>
+      </div>
+
+      <div class="stroke-legend" id="strokeLegend"></div>
+
+      <div class="video-row">
+        <span>노래·외부 영상도 함께 보려면</span>
+        <a class="btn-pill" id="ytLink" href="https://www.youtube.com/results?search_query=알파벳+쓰기+획순+어린이" target="_blank" rel="noopener">🎬 유튜브 찾기</a>
+      </div>
+    </section>
+
+    <!-- Right / Bottom: Tracing Practice Pad -->
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title" id="padTitle">✍️ 따라 써 보기 — 대문자 A</div>
+        <span class="stroke-count-badge" id="padTip">①번부터 천천히!</span>
+      </div>
+
+      <div class="canvas-wrap" id="canvasWrap">
+        <canvas id="guideCanvas"></canvas>
+        <canvas id="drawCanvas"></canvas>
+      </div>
+
+      <div class="toolbar">
+        <div class="colors" id="colorPalette" aria-label="펜 색깔">
+          <button class="color-btn active" data-color="#2C2A29" style="background:#2C2A29" type="button" aria-label="검정"></button>
+          <button class="color-btn" data-color="#2563EB" style="background:#2563EB" type="button" aria-label="파랑"></button>
+          <button class="color-btn" data-color="#EF4444" style="background:#EF4444" type="button" aria-label="빨강"></button>
+          <button class="color-btn" data-color="#10B981" style="background:#10B981" type="button" aria-label="초록"></button>
+          <button class="color-btn" data-color="#8B5CF6" style="background:#8B5CF6" type="button" aria-label="보라"></button>
+        </div>
+        <div class="tool-actions">
+          <button class="btn-pill" id="undoBtn" type="button">↩️ 되돌리기</button>
+          <button class="btn-pill" id="clearBtn" type="button">🧹 지우기</button>
+        </div>
+      </div>
+
+      <div class="bottom-actions">
+        <button class="nav-btn" id="prevBtn" type="button">◀ 이전</button>
+        <button class="done-btn" id="doneBtn" type="button">⭐ 다 썼어요! 도장 쾅</button>
+        <button class="nav-btn" id="nextBtn" type="button">다음 ▶</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STROKE_COLORS = ["#EF4444", "#3B82F6", "#10B981", "#F59E0B"];
+    const CIRCLED = ["①", "②", "③", "④"];
+
+    // 4-line grid in 0..100 coordinates:
+    // top = 15, mid = 45, base = 75, desc = 95
+    const LETTERS = {
+      A: {
+        word: "Apple", ko: "애플 (사과)", emoji: "🍎",
+        upper: [
+          "M 50 15 L 22 75",
+          "M 50 15 L 78 75",
+          "M 33 53 L 67 53"
+        ],
+        lower: [
+          "M 68 52 C 62 44, 48 44, 38 49 C 28 55, 28 69, 39 74 C 49 78, 63 72, 68 62 L 68 45 L 68 75"
+        ]
+      },
+      B: {
+        word: "Bear", ko: "베어 (곰)", emoji: "🐻",
+        upper: [
+          "M 30 15 L 30 75",
+          "M 30 15 L 54 15 C 72 15, 72 45, 54 45 L 30 45",
+          "M 30 45 L 56 45 C 76 45, 76 75, 56 75 L 30 75"
+        ],
+        lower: [
+          "M 32 15 L 32 75",
+          "M 32 55 C 38 43, 66 43, 69 60 C 71 76, 39 79, 32 66"
+        ]
+      },
+      C: {
+        word: "Cat", ko: "캣 (고양이)", emoji: "🐱",
+        upper: [
+          "M 72 26 C 64 13, 36 12, 27 32 C 20 48, 25 73, 49 75 C 62 76, 70 70, 74 63"
+        ],
+        lower: [
+          "M 68 52 C 60 43, 37 44, 32 58 C 28 71, 46 79, 63 73 C 66 71, 68 69, 70 67"
+        ]
+      },
+      D: {
+        word: "Dog", ko: "도그 (강아지)", emoji: "🐶",
+        upper: [
+          "M 30 15 L 30 75",
+          "M 30 15 L 48 15 C 78 15, 78 75, 48 75 L 30 75"
+        ],
+        lower: [
+          "M 68 54 C 60 43, 35 44, 31 59 C 28 73, 52 79, 68 66",
+          "M 68 15 L 68 75"
+        ]
+      },
+      E: {
+        word: "Elephant", ko: "엘리펀트 (코끼리)", emoji: "🐘",
+        upper: [
+          "M 32 15 L 32 75",
+          "M 32 15 L 72 15",
+          "M 32 45 L 64 45",
+          "M 32 75 L 72 75"
+        ],
+        lower: [
+          "M 31 60 L 70 60 C 70 43, 33 41, 31 59 C 30 74, 54 79, 68 69"
+        ]
+      },
+      F: {
+        word: "Fish", ko: "피시 (물고기)", emoji: "🐟",
+        upper: [
+          "M 32 15 L 32 75",
+          "M 32 15 L 72 15",
+          "M 32 45 L 64 45"
+        ],
+        lower: [
+          "M 66 22 C 60 13, 45 14, 45 27 L 45 75",
+          "M 31 45 L 62 45"
+        ]
+      },
+      G: {
+        word: "Grape", ko: "그레이프 (포도)", emoji: "🍇",
+        upper: [
+          "M 72 26 C 63 12, 34 13, 26 35 C 21 53, 30 75, 52 75 C 66 75, 73 66, 73 48",
+          "M 52 48 L 75 48"
+        ],
+        lower: [
+          "M 68 52 C 60 43, 35 44, 31 59 C 28 73, 52 78, 68 65",
+          "M 68 45 L 68 82 C 68 95, 42 97, 34 88"
+        ]
+      },
+      H: {
+        word: "Hat", ko: "햇 (모자)", emoji: "👒",
+        upper: [
+          "M 28 15 L 28 75",
+          "M 72 15 L 72 75",
+          "M 28 45 L 72 45"
+        ],
+        lower: [
+          "M 32 15 L 32 75",
+          "M 32 56 C 38 43, 68 43, 68 58 L 68 75"
+        ]
+      },
+      I: {
+        word: "Ice cream", ko: "아이스크림", emoji: "🍦",
+        upper: [
+          "M 50 15 L 50 75",
+          "M 32 15 L 68 15",
+          "M 32 75 L 68 75"
+        ],
+        lower: [
+          "M 50 45 L 50 75",
+          "M 50 30 L 50 32"
+        ]
+      },
+      J: {
+        word: "Juice", ko: "주스", emoji: "🧃",
+        upper: [
+          "M 60 15 L 60 58 C 60 76, 36 78, 28 64",
+          "M 36 15 L 74 15"
+        ],
+        lower: [
+          "M 56 45 L 56 82 C 56 95, 36 96, 29 88",
+          "M 56 30 L 56 32"
+        ]
+      },
+      K: {
+        word: "Kite", ko: "카이트 (연)", emoji: "🪁",
+        upper: [
+          "M 30 15 L 30 75",
+          "M 70 15 L 30 49",
+          "M 44 37 L 72 75"
+        ],
+        lower: [
+          "M 32 15 L 32 75",
+          "M 66 45 L 32 63",
+          "M 44 56 L 68 75"
+        ]
+      },
+      L: {
+        word: "Lion", ko: "라이언 (사자)", emoji: "🦁",
+        upper: [
+          "M 32 15 L 32 75",
+          "M 32 75 L 72 75"
+        ],
+        lower: [
+          "M 50 15 L 50 75"
+        ]
+      },
+      M: {
+        word: "Moon", ko: "문 (달)", emoji: "🌙",
+        upper: [
+          "M 22 15 L 22 75",
+          "M 22 15 L 50 60",
+          "M 78 15 L 50 60",
+          "M 78 15 L 78 75"
+        ],
+        lower: [
+          "M 20 45 L 20 75",
+          "M 20 55 C 25 43, 50 43, 50 56 L 50 75",
+          "M 50 55 C 55 43, 80 43, 80 56 L 80 75"
+        ]
+      },
+      N: {
+        word: "Nose", ko: "노즈 (코)", emoji: "👃",
+        upper: [
+          "M 28 15 L 28 75",
+          "M 28 15 L 72 75",
+          "M 72 15 L 72 75"
+        ],
+        lower: [
+          "M 32 45 L 32 75",
+          "M 32 55 C 38 43, 68 43, 68 57 L 68 75"
+        ]
+      },
+      O: {
+        word: "Orange", ko: "오렌지", emoji: "🍊",
+        upper: [
+          "M 50 15 C 22 15, 22 75, 50 75 C 78 75, 78 15, 50 15"
+        ],
+        lower: [
+          "M 50 45 C 28 45, 28 75, 50 75 C 72 75, 72 45, 50 45"
+        ]
+      },
+      P: {
+        word: "Pig", ko: "피그 (돼지)", emoji: "🐷",
+        upper: [
+          "M 30 15 L 30 75",
+          "M 30 15 L 54 15 C 74 15, 74 47, 54 47 L 30 47"
+        ],
+        lower: [
+          "M 32 45 L 32 95",
+          "M 32 54 C 38 43, 69 43, 69 60 C 69 77, 38 77, 32 66"
+        ]
+      },
+      Q: {
+        word: "Queen", ko: "퀸 (여왕)", emoji: "👑",
+        upper: [
+          "M 50 15 C 22 15, 22 75, 50 75 C 78 75, 78 15, 50 15",
+          "M 56 58 L 78 78"
+        ],
+        lower: [
+          "M 68 53 C 60 43, 34 44, 31 60 C 29 74, 52 78, 68 65",
+          "M 68 45 L 68 95"
+        ]
+      },
+      R: {
+        word: "Rabbit", ko: "래빗 (토끼)", emoji: "🐰",
+        upper: [
+          "M 30 15 L 30 75",
+          "M 30 15 L 54 15 C 73 15, 73 46, 54 46 L 30 46",
+          "M 46 46 L 73 75"
+        ],
+        lower: [
+          "M 36 45 L 36 75",
+          "M 36 56 C 42 44, 58 43, 66 49"
+        ]
+      },
+      S: {
+        word: "Sun", ko: "선 (해)", emoji: "☀️",
+        upper: [
+          "M 70 24 C 60 12, 31 13, 30 29 C 29 44, 72 43, 72 61 C 72 77, 38 78, 28 65"
+        ],
+        lower: [
+          "M 66 51 C 57 43, 35 44, 34 53 C 34 62, 67 60, 67 68 C 67 77, 39 77, 32 69"
+        ]
+      },
+      T: {
+        word: "Tiger", ko: "타이거 (호랑이)", emoji: "🐯",
+        upper: [
+          "M 22 15 L 78 15",
+          "M 50 15 L 50 75"
+        ],
+        lower: [
+          "M 50 23 L 50 75",
+          "M 33 45 L 67 45"
+        ]
+      },
+      U: {
+        word: "Umbrella", ko: "엄브렐라 (우산)", emoji: "☂️",
+        upper: [
+          "M 28 15 L 28 54 C 28 77, 72 77, 72 54 L 72 15"
+        ],
+        lower: [
+          "M 32 45 L 32 62 C 32 77, 62 77, 68 62",
+          "M 68 45 L 68 75"
+        ]
+      },
+      V: {
+        word: "Violin", ko: "바이올린", emoji: "🎻",
+        upper: [
+          "M 24 15 L 50 75",
+          "M 76 15 L 50 75"
+        ],
+        lower: [
+          "M 30 45 L 50 75",
+          "M 70 45 L 50 75"
+        ]
+      },
+      W: {
+        word: "Watermelon", ko: "워터멜론 (수박)", emoji: "🍉",
+        upper: [
+          "M 16 15 L 32 75",
+          "M 50 24 L 32 75",
+          "M 50 24 L 68 75",
+          "M 84 15 L 68 75"
+        ],
+        lower: [
+          "M 18 45 L 34 75",
+          "M 50 48 L 34 75",
+          "M 50 48 L 66 75",
+          "M 82 45 L 66 75"
+        ]
+      },
+      X: {
+        word: "Xylophone", ko: "실로폰", emoji: "🎶",
+        upper: [
+          "M 26 15 L 74 75",
+          "M 74 15 L 26 75"
+        ],
+        lower: [
+          "M 32 45 L 68 75",
+          "M 68 45 L 32 75"
+        ]
+      },
+      Y: {
+        word: "Yo-yo", ko: "요요", emoji: "🪀",
+        upper: [
+          "M 24 15 L 50 47",
+          "M 76 15 L 50 47",
+          "M 50 47 L 50 75"
+        ],
+        lower: [
+          "M 32 45 L 50 74",
+          "M 68 45 L 37 95"
+        ]
+      },
+      Z: {
+        word: "Zebra", ko: "지브라 (얼룩말)", emoji: "🦓",
+        upper: [
+          "M 26 15 L 74 15 L 26 75 L 74 75"
+        ],
+        lower: [
+          "M 32 45 L 68 45 L 32 75 L 68 75"
+        ]
+      }
+    };
+
+    const KEYS = Object.keys(LETTERS);
+    let currentLetter = "A";
+    let currentCase = "upper"; // "upper" | "lower"
+    let slowMode = true;
+    let showGuide = true;
+    let penColor = "#2C2A29";
+    let strokesDrawn = [];
+    let isDrawing = false;
+    let animFrame = null;
+
+    // Elements
+    const alphaStrip = document.getElementById("alphaStrip");
+    const progressPill = document.getElementById("progressPill");
+    const wordEmoji = document.getElementById("wordEmoji");
+    const wordPair = document.getElementById("wordPair");
+    const wordSub = document.getElementById("wordSub");
+    const speakBtn = document.getElementById("speakBtn");
+    const tabUpper = document.getElementById("tabUpper");
+    const tabLower = document.getElementById("tabLower");
+    const strokeBadge = document.getElementById("strokeBadge");
+    const animSvg = document.getElementById("animSvg");
+    const replayBtn = document.getElementById("replayBtn");
+    const speedBtn = document.getElementById("speedBtn");
+    const guideToggleBtn = document.getElementById("guideToggleBtn");
+    const strokeLegend = document.getElementById("strokeLegend");
+    const ytLink = document.getElementById("ytLink");
+    const padTitle = document.getElementById("padTitle");
+    const padTip = document.getElementById("padTip");
+    const canvasWrap = document.getElementById("canvasWrap");
+    const guideCanvas = document.getElementById("guideCanvas");
+    const drawCanvas = document.getElementById("drawCanvas");
+    const undoBtn = document.getElementById("undoBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const doneBtn = document.getElementById("doneBtn");
+    const toast = document.getElementById("toast");
+
+    function isLetterDone(ch) {
+      return localStorage.getItem("alpha_done_" + ch) === "1";
+    }
+
+    function setLetterDone(ch, val) {
+      if (val) {
+        localStorage.setItem("alpha_done_" + ch, "1");
+      } else {
+        localStorage.removeItem("alpha_done_" + ch);
+      }
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function renderStrip() {
+      alphaStrip.innerHTML = "";
+      let doneCount = 0;
+      KEYS.forEach((ch) => {
+        const done = isLetterDone(ch);
+        if (done) doneCount++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "alpha-btn" + (ch === currentLetter ? " active" : "") + (done ? " done" : "");
+        btn.textContent = ch + ch.toLowerCase();
+        btn.addEventListener("click", () => selectLetter(ch));
+        alphaStrip.appendChild(btn);
+      });
+      progressPill.textContent = `⭐ ${doneCount} / 26`;
+    }
+
+    function updateDoneButton() {
+      const done = isLetterDone(currentLetter);
+      doneBtn.className = "done-btn" + (done ? " is-done" : "");
+      doneBtn.textContent = done ? "⭐ 도장 완료! (다시 누르면 취소)" : "⭐ 다 썼어요! 도장 쾅";
+    }
+
+    function selectLetter(ch) {
+      currentLetter = ch;
+      strokesDrawn = [];
+      renderStrip();
+      updateUI();
+      const activeBtn = alphaStrip.querySelector(".alpha-btn.active");
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
+    }
+
+    function updateUI() {
+      const info = LETTERS[currentLetter];
+      const lower = currentLetter.toLowerCase();
+      wordEmoji.textContent = info.emoji;
+      wordPair.textContent = `${currentLetter} ${lower}`;
+      wordSub.textContent = `${info.word} · ${info.ko}`;
+      tabUpper.textContent = `대문자 ${currentLetter}`;
+      tabLower.textContent = `소문자 ${lower}`;
+      tabUpper.classList.toggle("active", currentCase === "upper");
+      tabLower.classList.toggle("active", currentCase === "lower");
+
+      const paths = info[currentCase];
+      strokeBadge.textContent = `총 ${paths.length}획`;
+      const caseLabel = currentCase === "upper" ? `대문자 ${currentLetter}` : `소문자 ${lower}`;
+      padTitle.textContent = `✍️ 따라 써 보기 — ${caseLabel}`;
+      padTip.textContent = paths.length > 1 ? `①~${CIRCLED[paths.length - 1]} 순서대로!` : "①번부터 한 번에!";
+
+      ytLink.href = `https://www.youtube.com/results?search_query=알파벳+${currentLetter}+획순+쓰기+어린이`;
+
+      renderLegend(paths);
+      updateDoneButton();
+      resizeCanvases();
+      playStrokeAnimation();
+    }
+
+    function renderLegend(paths) {
+      strokeLegend.innerHTML = "";
+      paths.forEach((_, idx) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "stroke-chip";
+        const color = STROKE_COLORS[idx % STROKE_COLORS.length];
+        chip.style.borderColor = color;
+        chip.innerHTML = `<span class="stroke-dot" style="background:${color}"></span>${idx + 1}획 보기`;
+        chip.addEventListener("click", () => playStrokeAnimation(idx));
+        strokeLegend.appendChild(chip);
+      });
+    }
+
+    function getStartPoint(d) {
+      const m = d.match(/M\s*([\d.]+)\s+([\d.]+)/);
+      return m ? { x: parseFloat(m[1]), y: parseFloat(m[2]) } : { x: 50, y: 50 };
+    }
+
+    function buildGridSvgContent() {
+      // ViewBox 0 0 120 110; offset x+10, y+5 so 0..100 maps to 10..110 x, 5..105 y
+      return `
+        <line x1="6" y1="20" x2="114" y2="20" stroke="var(--line-top)" stroke-width="1" />
+        <line x1="6" y1="50" x2="114" y2="50" stroke="var(--line-mid)" stroke-width="1" stroke-dasharray="3 2.5" />
+        <line x1="6" y1="80" x2="114" y2="80" stroke="var(--line-base)" stroke-width="1.4" />
+        <line x1="6" y1="100" x2="114" y2="100" stroke="var(--line-desc)" stroke-width="1" stroke-dasharray="2 2" />
+      `;
+    }
+
+    function playStrokeAnimation(singleIdx = null) {
+      if (animFrame) cancelAnimationFrame(animFrame);
+      const paths = LETTERS[currentLetter][currentCase];
+      const svgNS = "http://www.w3.org/2000/svg";
+
+      animSvg.innerHTML = buildGridSvgContent();
+      const g = document.createElementNS(svgNS, "g");
+      g.setAttribute("transform", "translate(10, 5)");
+      animSvg.appendChild(g);
+
+      // Faint full letter ghost
+      paths.forEach((d) => {
+        const ghost = document.createElementNS(svgNS, "path");
+        ghost.setAttribute("d", d);
+        ghost.setAttribute("fill", "none");
+        ghost.setAttribute("stroke", "var(--guide-stroke)");
+        ghost.setAttribute("stroke-width", "7");
+        ghost.setAttribute("stroke-linecap", "round");
+        ghost.setAttribute("stroke-linejoin", "round");
+        ghost.setAttribute("opacity", "0.45");
+        g.appendChild(ghost);
+      });
+
+      const STROKE_WIDTHS = [8.2, 5.4, 4.8, 4.4];
+      const strokeEls = paths.map((d, idx) => {
+        const p = document.createElementNS(svgNS, "path");
+        p.setAttribute("d", d);
+        p.setAttribute("fill", "none");
+        p.setAttribute("stroke", STROKE_COLORS[idx % STROKE_COLORS.length]);
+        p.setAttribute("stroke-width", String(STROKE_WIDTHS[idx] || 4.4));
+        p.setAttribute("stroke-opacity", "0.78");
+        p.setAttribute("stroke-linecap", "round");
+        p.setAttribute("stroke-linejoin", "round");
+        g.appendChild(p);
+        const len = Math.max(p.getTotalLength(), 1);
+        p.style.strokeDasharray = `${len}`;
+        p.style.strokeDashoffset = (singleIdx !== null && idx < singleIdx) ? "0" : `${len}`;
+        return { el: p, len, d, idx };
+      });
+
+      // Number badges at start points (offset if overlapping an earlier badge)
+      const placedBadges = [];
+      paths.forEach((d, idx) => {
+        const rawPt = getStartPoint(d);
+        let bx = rawPt.x;
+        let by = rawPt.y;
+        for (const prev of placedBadges) {
+          if (Math.hypot(bx - prev.x, by - prev.y) < 10) {
+            bx += 8.5;
+            by -= 2.5;
+          }
+        }
+        placedBadges.push({ x: bx, y: by });
+
+        const badgeG = document.createElementNS(svgNS, "g");
+        const circle = document.createElementNS(svgNS, "circle");
+        circle.setAttribute("cx", bx);
+        circle.setAttribute("cy", by);
+        circle.setAttribute("r", "5.2");
+        circle.setAttribute("fill", STROKE_COLORS[idx % STROKE_COLORS.length]);
+        circle.setAttribute("stroke", "#FFFFFF");
+        circle.setAttribute("stroke-width", "1.2");
+        const text = document.createElementNS(svgNS, "text");
+        text.setAttribute("x", bx);
+        text.setAttribute("y", by + 2);
+        text.setAttribute("text-anchor", "middle");
+        text.setAttribute("font-size", "6");
+        text.setAttribute("font-weight", "bold");
+        text.setAttribute("fill", "#FFFFFF");
+        text.textContent = String(idx + 1);
+        badgeG.appendChild(circle);
+        badgeG.appendChild(text);
+        g.appendChild(badgeG);
+      });
+
+      // Moving pencil dot
+      const penDot = document.createElementNS(svgNS, "circle");
+      penDot.setAttribute("r", "4.8");
+      penDot.setAttribute("fill", "#111827");
+      penDot.setAttribute("stroke", "#FFFFFF");
+      penDot.setAttribute("stroke-width", "1.5");
+      penDot.style.display = "none";
+      g.appendChild(penDot);
+
+      const targets = singleIdx !== null ? [strokeEls[singleIdx]] : strokeEls;
+      const msPerStroke = slowMode ? 1250 : 750;
+      const pauseMs = 260;
+      let step = 0;
+      let startTime = null;
+
+      function tick(ts) {
+        if (!startTime) startTime = ts;
+        const elapsed = ts - startTime;
+        const current = targets[step];
+        if (!current) {
+          penDot.style.display = "none";
+          return;
+        }
+        const progress = Math.min(elapsed / msPerStroke, 1);
+        current.el.style.strokeDashoffset = `${current.len * (1 - progress)}`;
+        const pt = current.el.getPointAtLength(current.len * progress);
+        penDot.style.display = "block";
+        penDot.setAttribute("cx", pt.x);
+        penDot.setAttribute("cy", pt.y);
+
+        if (progress < 1) {
+          animFrame = requestAnimationFrame(tick);
+        } else if (elapsed >= msPerStroke + pauseMs) {
+          step++;
+          startTime = ts;
+          animFrame = requestAnimationFrame(tick);
+        } else {
+          animFrame = requestAnimationFrame(tick);
+        }
+      }
+
+      animFrame = requestAnimationFrame(tick);
+    }
+
+    // Canvas drawing
+    function resizeCanvases() {
+      const rect = canvasWrap.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      [guideCanvas, drawCanvas].forEach((cv) => {
+        cv.width = Math.max(1, Math.floor(rect.width * dpr));
+        cv.height = Math.max(1, Math.floor(rect.height * dpr));
+        const ctx = cv.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+      drawGuide();
+      redrawUserStrokes();
+    }
+
+    function drawGuide() {
+      const rect = canvasWrap.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+      const ctx = guideCanvas.getContext("2d");
+      ctx.clearRect(0, 0, w, h);
+
+      const cs = getComputedStyle(document.documentElement);
+      const yTop = h * 0.15;
+      const yMid = h * 0.45;
+      const yBase = h * 0.75;
+      const yDesc = h * 0.95;
+
+      // 4-line notebook rulings
+      const lines = [
+        { y: yTop, color: cs.getPropertyValue("--line-top").trim(), dash: [], width: 1.5 },
+        { y: yMid, color: cs.getPropertyValue("--line-mid").trim(), dash: [8, 6], width: 1.5 },
+        { y: yBase, color: cs.getPropertyValue("--line-base").trim(), dash: [], width: 2.2 },
+        { y: yDesc, color: cs.getPropertyValue("--line-desc").trim(), dash: [4, 4], width: 1.2 }
+      ];
+
+      lines.forEach((ln) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.strokeStyle = ln.color;
+        ctx.lineWidth = ln.width;
+        ctx.setLineDash(ln.dash);
+        ctx.moveTo(14, ln.y);
+        ctx.lineTo(w - 14, ln.y);
+        ctx.stroke();
+        ctx.restore();
+      });
+
+      if (!showGuide) return;
+
+      const paths = LETTERS[currentLetter][currentCase];
+      const padX = (w - h) / 2;
+      const scale = h / 100;
+
+      ctx.save();
+      ctx.translate(padX, 0);
+      ctx.scale(scale, scale);
+
+      // Dotted trace path
+      paths.forEach((d) => {
+        const p2d = new Path2D(d);
+        ctx.save();
+        ctx.strokeStyle = cs.getPropertyValue("--guide-stroke").trim();
+        ctx.lineWidth = 7;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.setLineDash([2.5, 4]);
+        ctx.stroke(p2d);
+        ctx.restore();
+      });
+
+      // Numbered start dots (offset if overlapping an earlier dot)
+      const placedGuideDots = [];
+      paths.forEach((d, idx) => {
+        const rawPt = getStartPoint(d);
+        let gx = rawPt.x;
+        let gy = rawPt.y;
+        for (const prev of placedGuideDots) {
+          if (Math.hypot(gx - prev.x, gy - prev.y) < 9) {
+            gx += 7.5;
+            gy -= 2;
+          }
+        }
+        placedGuideDots.push({ x: gx, y: gy });
+
+        const color = STROKE_COLORS[idx % STROKE_COLORS.length];
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(gx, gy, 4.4, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = "#FFFFFF";
+        ctx.stroke();
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = "bold 5px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(idx + 1), gx, gy + 0.4);
+        ctx.restore();
+      });
+
+      ctx.restore();
+    }
+
+    function redrawUserStrokes() {
+      const rect = canvasWrap.getBoundingClientRect();
+      const ctx = drawCanvas.getContext("2d");
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      strokesDrawn.forEach((st) => {
+        if (st.points.length < 1) return;
+        ctx.save();
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = 11;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(st.points[0].x, st.points[0].y);
+        for (let i = 1; i < st.points.length; i++) {
+          ctx.lineTo(st.points[i].x, st.points[i].y);
+        }
+        if (st.points.length === 1) {
+          ctx.lineTo(st.points[0].x + 0.1, st.points[0].y + 0.1);
+        }
+        ctx.stroke();
+        ctx.restore();
+      });
+    }
+
+    function getCanvasPoint(e) {
+      const rect = drawCanvas.getBoundingClientRect();
+      return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+      };
+    }
+
+    drawCanvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      drawCanvas.setPointerCapture(e.pointerId);
+      isDrawing = true;
+      const pt = getCanvasPoint(e);
+      strokesDrawn.push({ color: penColor, points: [pt] });
+      redrawUserStrokes();
+    });
+
+    drawCanvas.addEventListener("pointermove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pt = getCanvasPoint(e);
+      strokesDrawn[strokesDrawn.length - 1].points.push(pt);
+      redrawUserStrokes();
+    });
+
+    function endDraw() {
+      isDrawing = false;
+    }
+
+    drawCanvas.addEventListener("pointerup", endDraw);
+    drawCanvas.addEventListener("pointercancel", endDraw);
+
+    // Controls
+    tabUpper.addEventListener("click", () => {
+      currentCase = "upper";
+      strokesDrawn = [];
+      updateUI();
+    });
+
+    tabLower.addEventListener("click", () => {
+      currentCase = "lower";
+      strokesDrawn = [];
+      updateUI();
+    });
+
+    replayBtn.addEventListener("click", () => playStrokeAnimation());
+
+    speedBtn.addEventListener("click", () => {
+      slowMode = !slowMode;
+      speedBtn.textContent = slowMode ? "🐢 천천히" : "🐇 보통 속도";
+      playStrokeAnimation();
+    });
+
+    guideToggleBtn.addEventListener("click", () => {
+      showGuide = !showGuide;
+      guideToggleBtn.textContent = showGuide ? "👀 가이드 켜짐" : "🙈 혼자 쓰기";
+      drawGuide();
+    });
+
+    document.getElementById("colorPalette").addEventListener("click", (e) => {
+      const btn = e.target.closest(".color-btn");
+      if (!btn) return;
+      penColor = btn.dataset.color;
+      document.querySelectorAll(".color-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+
+    undoBtn.addEventListener("click", () => {
+      strokesDrawn.pop();
+      redrawUserStrokes();
+    });
+
+    clearBtn.addEventListener("click", () => {
+      strokesDrawn = [];
+      redrawUserStrokes();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      const idx = KEYS.indexOf(currentLetter);
+      const nextIdx = (idx - 1 + KEYS.length) % KEYS.length;
+      selectLetter(KEYS[nextIdx]);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      const idx = KEYS.indexOf(currentLetter);
+      const nextIdx = (idx + 1) % KEYS.length;
+      selectLetter(KEYS[nextIdx]);
+    });
+
+    doneBtn.addEventListener("click", () => {
+      const next = !isLetterDone(currentLetter);
+      setLetterDone(currentLetter, next);
+      renderStrip();
+      updateDoneButton();
+      if (next) {
+        showToast(`🎉 ${currentLetter}${currentLetter.toLowerCase()} 별 도장 쾅! 잘했어요!`);
+      }
+    });
+
+    speakBtn.addEventListener("click", () => {
+      const info = LETTERS[currentLetter];
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(`${currentLetter}. ${info.word}`);
+        u.lang = "en-US";
+        u.rate = 0.85;
+        window.speechSynthesis.speak(u);
+      } else {
+        showToast(`${currentLetter}! ${info.word}`);
+      }
+    });
+
+    window.addEventListener("resize", resizeCanvases);
+
+    // Init
+    renderStrip();
+    updateUI();
+  </script>
+</body>
+</html>
