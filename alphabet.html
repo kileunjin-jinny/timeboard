@@ -1585,15 +1585,31 @@
       }
     });
 
+    let currentAudio = null;
+
     speakBtn.addEventListener("click", () => {
       const info = LETTERS[currentLetter];
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(`${currentLetter}. ${info.word}`);
-        u.lang = "en-US";
-        u.rate = 0.85;
-        window.speechSynthesis.speak(u);
-      } else {
+      try {
+        if (currentAudio) {
+          currentAudio.pause();
+          currentAudio.currentTime = 0;
+        }
+        currentAudio = new Audio(`audio/${currentLetter}.mp3`);
+        const playPromise = currentAudio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if ("speechSynthesis" in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(`${currentLetter}. ${info.word}`);
+              u.lang = "en-US";
+              u.rate = 0.85;
+              window.speechSynthesis.speak(u);
+            } else {
+              showToast(`${currentLetter}! ${info.word}`);
+            }
+          });
+        }
+      } catch (e) {
         showToast(`${currentLetter}! ${info.word}`);
       }
     });
