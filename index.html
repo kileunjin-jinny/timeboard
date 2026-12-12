@@ -1476,6 +1476,7 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
   if(!soundOn()||!text)return;
   setTimeout(()=>{
    if(token!==speakToken)return;
+   lastInfo.spoke=Date.now();
    try{if(typeof window.jiaSpeak==='function')window.jiaSpeak(text);else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';window.speechSynthesis.speak(u)}}catch(e){}
   },wait>0?wait:350);
  }
