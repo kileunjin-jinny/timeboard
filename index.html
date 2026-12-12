@@ -415,6 +415,14 @@ body.night dialog.talk-inc[open]{visibility:visible}
 #talkCallBar .cb-who{font-size:13px;white-space:nowrap;opacity:.92;max-width:38vw;overflow:hidden;text-overflow:ellipsis}
 #talkCallBar .cb-time{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap;min-width:48px;text-align:center}
 #talkCallBar button{width:44px;height:44px;border-radius:99px;font-size:17px;display:grid;place-items:center;line-height:1;flex:none}
+#talkCallBar .cb-state{font-size:11px;font-weight:900;letter-spacing:-.02em;padding:4px 9px;border-radius:99px;background:#ffffff26;color:#fff;white-space:nowrap;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+#talkCallBar .cb-state[data-state="ok"]{background:#8ecfa740;color:#e2ffef}
+#talkCallBar .cb-state[data-state="warn"]{background:#ffbe5c4d;color:#fff2d9}
+#talkCallBar .cb-state[data-state="bad"]{background:#ff8d8d4d;color:#ffe4e4}
+#talkCallBar .cb-state[data-state="wait"]{background:#9ad4ff38;color:#e6f4ff}
+#talkSpeaker[hidden]{display:none!important}
+#talkSpeaker.ringing{animation:talkSpeakerPulse 1.1s ease-in-out infinite}
+@keyframes talkSpeakerPulse{0%,100%{box-shadow:0 0 0 0 #ffd16699}50%{box-shadow:0 0 0 8px #ffd16600}}
 #talkMute{background:#5b4350;color:#fff}
 #talkMute.off{background:#c98a2e;color:#fff}
 #talkHangup{background:#d1434b;color:#fff}
@@ -645,8 +653,16 @@ body.night .talk-toast{display:none!important}
   <div class="sync-row"><label for="syncRoom">방 코드</label><input type="text" id="syncRoom" value="jia-family-home-920115" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="가족 방 코드"><button type="button" class="small-btn primary" id="syncApply">적용</button></div>
   <p class="admin-info" id="syncMsg" role="status"></p>
  </section>
+ <section class="admin-group"><h3>📞 가족 전화 연결 도움말</h3>
+  <p class="admin-info" id="callDiagInfo">전화는 같은 와이파이에 있으면 바로 이어져요. 서로 다른 네트워크(집 와이파이 ↔ LTE)에서는 중계 서버(TURN)가 필요할 수 있어요.</p>
+  <div class="sync-row"><label for="turnUrl">중계 서버</label><input type="text" id="turnUrl" placeholder="turn:예시주소:3478" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="TURN 중계 서버 주소"></div>
+  <div class="sync-row"><label for="turnUser">아이디</label><input type="text" id="turnUser" placeholder="아이디" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="TURN 아이디"></div>
+  <div class="sync-row"><label for="turnPass">비밀번호</label><input type="text" id="turnPass" placeholder="비밀번호" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="TURN 비밀번호"></div>
+  <div class="admin-btns"><button type="button" class="small-btn primary" id="turnSave">적용</button><button type="button" class="small-btn" id="turnClear">지우기</button></div>
+  <p class="admin-info" id="turnMsg" role="status"></p>
+ </section>
  <section class="admin-group"><h3>⏰ 알림 팝업 미리보기</h3>
-  <p class="admin-info">지아 화면에 뜨는 조용한 팝업 알림이에요. 소리는 나지 않아요. 실제 알림은 마감 시간(기본 8:30 · 21:00)에 어떤 화면에서든 하루 한 번 떠요.</p>
+  <p class="admin-info">지아 화면에 뜨는 팝업 알림이에요. 알림음(차임벨)이 울린 뒤 안내 문구를 소리 내어 읽어 줘요. 실제 알림은 마감 시간(기본 8:30 · 21:00)에 어떤 화면에서든 하루 한 번 떠요.</p>
   <div class="admin-btns"><button type="button" class="small-btn" id="previewTime0830">🌅 8:30 유치원 출발</button><button type="button" class="small-btn" id="previewTime2100">🌙 9:00 잘 시간</button></div>
  </section>
  <section class="admin-group"><h3>기록 백업</h3>
@@ -658,7 +674,7 @@ body.night .talk-toast{display:none!important}
  </section>
 </dialog>
 <style>
-/* ── ⏰ 조용한 중앙 팝업 알림 (소리 없음) ── */
+/* ── ⏰ 중앙 팝업 알림: 아침 유치원 출발 · 저녁 잘 시간 (알림음 + 읽어주기) ── */
 #timePopup{position:fixed;inset:0;margin:auto;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(24px,4.4vw,34px) clamp(20px,4.2vw,32px) clamp(18px,3.2vw,24px);border:none;border-radius:28px;background:radial-gradient(circle at 50% 0,#fffdf8 0,#fff0f5 48%,#f7ecfb 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;text-align:center;font-family:inherit}
 #timePopup::backdrop{background:#4b2f3e5c}
 #timePopup .time-popup-spark{display:block;font-size:clamp(20px,4.6vw,27px);line-height:1;letter-spacing:.28em;color:#e2a9c1;margin:0 0 8px;padding-left:.28em}
@@ -712,6 +728,8 @@ body.night .talk-toast{display:none!important}
 <div id="talkCallBar" hidden role="status">
  <span class="cb-who" id="talkCallWho">통화 중</span>
  <span class="cb-time" id="talkCallTime">00:00</span>
+ <span class="cb-state" id="talkCallState" data-state="wait" aria-live="polite">연결 중</span>
+ <button type="button" id="talkSpeaker" aria-label="통화 소리 켜기" title="통화 소리 켜기" hidden>🔊</button>
  <button type="button" id="talkMute" aria-label="마이크 음소거" aria-pressed="false">🎙️</button>
  <button type="button" id="talkHangup" aria-label="통화 끊기">📵</button>
 </div>
@@ -1368,10 +1386,10 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
 
 })();</script>
 <script>
-/* ---------- ⏰ 조용한 중앙 팝업 알림: 아침 유치원 출발 · 저녁 잘 시간 (소리 없음) ---------- */
+/* ---------- ⏰ 중앙 팝업 알림: 아침 유치원 출발 · 저녁 잘 시간 (알림음 + 읽어주기) ---------- */
 (()=>{
  'use strict';
- const KEY='jia-time-popup-v1', MISSION_KEY='sparkle_daily_routine_v2', WINDOW_MIN=5;
+ const KEY='jia-time-popup-v1', MISSION_KEY='sparkle_daily_routine_v2', WINDOW_MIN=5, SOUND_KEY='jia-mission-sound-v1';
  const dialog=document.getElementById('timePopup');
  if(!dialog)return;
  const titleEl=document.getElementById('timePopupTitle'), msgEl=document.getElementById('timePopupMsg'), okEl=document.getElementById('timePopupOk');
@@ -1403,9 +1421,65 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
   titleEl.textContent=c.title;msgEl.textContent=c.msg;
   if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}
   try{okEl.focus({preventScroll:true})}catch(e){try{okEl.focus()}catch(_){} }
+  announce(c);
  }
- function closePopup(){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}
- // 소리는 절대 내지 않는다: 오디오/TTS/비프 없이 화면 가운데 카드만 띄운다.
+ function closePopup(){speakToken++;try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}
+
+ /* ── 알림음: 맑은 차임벨 3음 (Web Audio) ── */
+ let chimeCtx=null,speakToken=0,lastInfo={text:'',chimeMs:0,at:0};
+ function soundOn(){try{return localStorage.getItem(SOUND_KEY)!=='off'}catch(e){return true}}
+ function ensureCtx(){
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+   if(!chimeCtx)chimeCtx=new AC();
+   if(chimeCtx.state!=='running'){try{chimeCtx.resume().catch(()=>{})}catch(e){}}
+   return chimeCtx;
+  }catch(e){chimeCtx=null;return null}
+ }
+ // 자동재생 차단을 피하려고, 화면을 한 번이라도 만지면 오디오를 미리 열어 둔다.
+ for(const ev of ['pointerdown','touchstart','keydown','click']){
+  try{document.addEventListener(ev,()=>{if(soundOn())ensureCtx()},{passive:true,once:true})}catch(e){}
+ }
+ // 차임벨을 예약하고, 소리가 끝나면 말을 시작할 수 있게 대기 시간(ms)을 돌려준다.
+ function chime(){
+  if(!soundOn())return 0;
+  const ctx=ensureCtx();if(!ctx)return 0;
+  const ring=()=>{
+   try{
+    const t0=ctx.currentTime+.05;
+    const bell=(t,f,vol,dur)=>{
+     for(const [mul,amp,dec] of [[1,vol,dur],[2.005,vol*.3,dur*.72],[3.01,vol*.12,dur*.5]]){
+      const o=ctx.createOscillator(),g=ctx.createGain();
+      o.type='sine';o.frequency.value=f*mul;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(Math.max(.0004,amp),t+.015);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dec);
+      o.connect(g);g.connect(ctx.destination);
+      o.start(t);o.stop(t+dec+.05);
+      o.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}};
+     }
+    };
+    bell(t0,783.99,.15,.55);
+    bell(t0+.18,1046.50,.14,.6);
+    bell(t0+.36,1318.51,.12,.85);
+   }catch(e){}
+  };
+  if(ctx.state==='running')ring();
+  else{try{ctx.resume().then(ring).catch(()=>{})}catch(e){}}
+  return 1150;
+ }
+ function speechOf(c){return String((c&&c.title)||'').replace(/\s+/g,' ').trim()+' '+String((c&&c.msg)||'').replace(/\s+/g,' ').trim()}
+ // 차임벨이 먼저 울리고, 이어서 기존 jiaSpeak()로 안내 문구를 읽어준다.
+ function announce(c){
+  const token=++speakToken,text=speechOf(c),wait=chime();
+  lastInfo={text:text,chimeMs:wait,at:Date.now(),sound:soundOn()};
+  if(!soundOn()||!text)return;
+  setTimeout(()=>{
+   if(token!==speakToken)return;
+   try{if(typeof window.jiaSpeak==='function')window.jiaSpeak(text);else if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(text);u.lang='ko-KR';window.speechSynthesis.speak(u)}}catch(e){}
+  },wait>0?wait:350);
+ }
+ // 마감 시간이 되면 화면 가운데 카드가 뜨고, 차임벨과 읽어주기가 함께 시작된다.
  function check(){
   const now=seoulNow(),list=targets();
   for(let g=0;g<list.length;g++){
@@ -1419,7 +1493,7 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
  const p0=document.getElementById('previewTime0830'),p1=document.getElementById('previewTime2100');
  if(p0)p0.addEventListener('click',()=>openPopup(0,'08:30'));
  if(p1)p1.addEventListener('click',()=>openPopup(1,'21:00'));
- window.jiaTimePopup={check:check,preview:g=>openPopup(g?1:0,g?'21:00':'08:30'),close:closePopup,shown:shownMap,reset:()=>{try{localStorage.removeItem(KEY)}catch(e){}}};
+ window.jiaTimePopup={check:check,preview:g=>openPopup(g?1:0,g?'21:00':'08:30'),close:closePopup,shown:shownMap,reset:()=>{try{localStorage.removeItem(KEY)}catch(e){}},debug:()=>({soundOn:soundOn(),ctxState:chimeCtx?chimeCtx.state:'none',last:lastInfo})};
  check();
  setInterval(check,1000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
@@ -2005,13 +2079,28 @@ window.jiaTalk=(function(){
  const QUICK=[['💖','사랑해요'],['👌','알겠어요'],['📞','전화해줘'],['🍚','밥 다 먹었어요']];
  const MAX_MSG=60, MAX_LEN=200, RING_MS=45000;
  const STUN=['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302'];
+ // 중계(TURN) 서버는 ⚙️ 관리 → 가족 전화 연결에 넣어 두면 같이 쓴다.
+ // (공개 무료 TURN은 2026년에 대부분 막혀서, 확인된 서버가 없으면 STUN만 쓴다.)
+ const K_TURN='jia-talk-turn-v1';
+ function turnServers(){
+  try{
+   const raw=localStorage.getItem(K_TURN);if(!raw)return [];
+   const v=JSON.parse(raw),list=Array.isArray(v)?v:(v&&v.urls?[v]:[]);
+   return list.filter(s=>s&&typeof s.urls==='string'&&/^turns?:\S+/.test(s.urls))
+    .map(s=>({urls:s.urls,username:s.username||undefined,credential:s.credential||undefined}));
+  }catch(e){return []}
+ }
+ function iceConfig(){
+  const turn=turnServers();
+  return {iceServers:[{urls:STUN}].concat(turn),iceCandidatePoolSize:2,bundlePolicy:'max-bundle'};
+ }
 
  const btn=q('talkOpen'),badge=q('talkBadge'),dlg=q('talkPanel'),listEl=q('talkList'),quickEl=q('talkQuick'),
   inputEl=q('talkInput'),sendEl=q('talkSend'),closeEl=q('talkClose'),roleEl=q('talkRole'),pickEl=q('talkRolePick'),
   roleRow=q('talkRoleRow'),noteEl=q('talkNote'),callBtn=q('talkCall'),autoBtn=q('talkAutoRead'),
   incEl=q('talkIncoming'),incTitle=q('talkIncTitle'),incSub=q('talkIncSub'),ansEl=q('talkAnswer'),decEl=q('talkDecline'),
   barEl=q('talkCallBar'),whoEl=q('talkCallWho'),timeEl=q('talkCallTime'),muteEl=q('talkMute'),hangEl=q('talkHangup'),
-  callNoteEl=q('talkCallNote'),audioEl=q('talkRemote');
+  callNoteEl=q('talkCallNote'),audioEl=q('talkRemote'),stateEl=q('talkCallState'),speakerEl=q('talkSpeaker');
  if(!btn||!dlg){return {open:function(){},close:function(){},role:function(){return''}}}
 
  let role='';try{const r=localStorage.getItem(K_ROLE);if(ROLES[r])role=r}catch(e){}
@@ -2022,7 +2111,8 @@ window.jiaTalk=(function(){
  let msgsRef=null,qryMsgs=null,callRef=null,connRef=null;
  let toastEl=null,toastTimer=null;
  let ringCtx=null,ringTimer=null,vibTimer=null,ringSig=null,pendingAnswer=false;
- const rtc={pc:null,stream:null,dir:'',id:'',peer:'',remoteSet:false,pending:[],cand:{},timer:null,startedAt:0,muted:false,answerTimer:null};
+ let silentStream=null,monitor=null;
+ const rtc={pc:null,stream:null,remoteStream:null,dir:'',id:'',peer:'',remoteSet:false,pending:[],cand:{},q:[],pub:false,timer:null,startedAt:0,muted:false,answerTimer:null,audioBlocked:false};
 
  /* ── 공통 ── */
  function roomCode(){
@@ -2334,9 +2424,21 @@ window.jiaTalk=(function(){
  function paintCallBar(mode){
   if(!barEl)return;
   barEl.hidden=false;
-  if(mode==='ring'){whoEl.textContent='가족에게 거는 중';timeEl.textContent='연결 중'}
-  else if(mode==='connecting'){whoEl.textContent=(rtc.peer?callPeerName(rtc.peer):'가족')+' 연결 중';timeEl.textContent='연결 중'}
-  else{whoEl.textContent=(rtc.peer?callPeerName(rtc.peer):'가족')+' 통화 중'}
+  if(mode==='ring'){whoEl.textContent='가족에게 거는 중';timeEl.textContent='연결 중';setCallState('거는 중','wait')}
+  else if(mode==='connecting'){whoEl.textContent=(rtc.peer?callPeerName(rtc.peer):'가족')+' 연결 중';timeEl.textContent='연결 중';setCallState(rtc.audioBlocked?'연결 중 · 소리 대기':'연결 중…',rtc.audioBlocked?'warn':'wait')}
+  else{whoEl.textContent=(rtc.peer?callPeerName(rtc.peer):'가족')+' 통화 중';setCallState(rtc.audioBlocked?'연결됨 · 소리 대기':'연결됨',Boolean(monitor)?'ok':(rtc.audioBlocked?'warn':'ok'))}
+  paintSpeaker();
+ }
+ function setCallState(text,tone){
+  if(!stateEl)return;
+  stateEl.textContent=String(text||'');
+  stateEl.dataset.state=tone||'';
+ }
+ function paintSpeaker(){
+  if(!speakerEl)return;
+  const show=Boolean(rtc.dir)&&Boolean(rtc.audioBlocked);
+  speakerEl.hidden=!show;
+  speakerEl.classList.toggle('ringing',show);
  }
  function showCallNote(title,body){
   if(dlg&&dlg.open){setNote(String(title||'')+(body?' · '+body:''),false);return}
@@ -2357,32 +2459,104 @@ window.jiaTalk=(function(){
   else if(n==='NotReadableError')showCallNote('마이크를 다른 앱이 쓰고 있어요','다른 통화·녹음 앱을 끄고 다시 걸어 주세요.');
   else showCallNote('전화를 걸 수 없어요','마이크 권한을 허용했는지, 인터넷이 되는지 확인해 주세요.');
  }
+ /* ── 소리(상대 목소리) 연결 ── */
+ // 통화 버튼을 누른 그 순간에 무음 스트림을 한 번 재생해 두면, 뒤늦게 도착하는 상대 목소리가 자동재생 정책에 막히지 않는다.
+ function silentStreamFor(){
+  try{
+   const ctx=ensureAudio();if(!ctx)return null;
+   if(!silentStream){
+    const dst=ctx.createMediaStreamDestination();
+    const g=ctx.createGain();g.gain.value=.00001;
+    const o=ctx.createOscillator();o.frequency.value=440;
+    o.connect(g);g.connect(dst);
+    try{o.start()}catch(e){}
+    silentStream=dst.stream;
+   }
+   return silentStream;
+  }catch(e){return null}
+ }
+ function unlockRemoteSound(){
+  if(!audioEl||rtc.remoteStream)return;
+  try{
+   const st=silentStreamFor();if(!st)return;
+   if(audioEl.srcObject)return;
+   audioEl.srcObject=st;
+   audioEl.muted=false;
+   audioEl.volume=.05;
+   const p=audioEl.play();
+   if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+ }
+ function stopMonitor(){
+  if(!monitor)return;
+  try{monitor.src.disconnect()}catch(e){}
+  try{monitor.g.disconnect()}catch(e){}
+  monitor=null;
+ }
+ // <audio> 재생이 막히면 Web Audio로 같은 스트림을 직접 틀어 본다(안드로이드·iOS 모두에서 잘 통한다).
+ function startMonitor(){
+  if(monitor)return;
+  const st=rtc.remoteStream;
+  if(!st||typeof st.getAudioTracks!=='function'||!st.getAudioTracks().length)return;
+  try{
+   const ctx=ensureAudio();if(!ctx||ctx.state!=='running')return;
+   const src=ctx.createMediaStreamSource(st),g=ctx.createGain();
+   g.gain.value=1;src.connect(g);g.connect(ctx.destination);
+   monitor={src:src,g:g};
+  }catch(e){monitor=null}
+ }
+ function playRemote(){
+  if(!audioEl||!audioEl.srcObject)return Promise.resolve(false);
+  try{audioEl.muted=false;audioEl.volume=1}catch(e){}
+  let p=null;
+  try{p=audioEl.play()}catch(e){}
+  const paint=()=>{paintCallBar(rtc.connected?'connected':'connecting');paintSpeaker();return true};
+  if(!p||typeof p.then!=='function'){rtc.audioBlocked=false;stopMonitor();return Promise.resolve(paint())}
+  return p.then(()=>{rtc.audioBlocked=false;stopMonitor();return paint()})
+   .catch(()=>{rtc.audioBlocked=true;startMonitor();if(!monitor)showCallNote('통화는 연결됐어요','소리가 안 들리면 화면을 한 번 누르거나 🔊를 눌러 주세요.');paint();return false});
+ }
+ function attachRemote(stream){
+  if(!stream)return;
+  rtc.remoteStream=stream;
+  try{if(audioEl){audioEl.srcObject=stream;audioEl.muted=false;audioEl.volume=1}}catch(e){}
+  playRemote();
+ }
+ // 손이 닿는 순간 오디오를 열어 두면 막혔던 소리가 이어서 난다.
+ document.addEventListener('pointerdown',()=>{try{if(rtc.dir&&rtc.audioBlocked){try{ensureAudio()}catch(e){}playRemote()}}catch(e){}},{passive:true});
+ function retrySound(){
+  try{ensureAudio()}catch(e){}
+  playRemote().then(ok=>{if(!ok){startMonitor();paintCallBar(rtc.connected?'connected':'connecting')}});
+ }
+
  function makePC(){
-  const pc=new RTCPeerConnection({iceServers:[{urls:STUN}]});
+  const pc=new RTCPeerConnection(iceConfig());
   rtc.pc=pc;
   pc.onicecandidate=e=>{
    if(!e.candidate||!callRef||!rtc.id)return;
    const cand={candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex};
    const path=rtc.dir==='caller'?'offerCand':'answerCand';
-   if(!rtc.pub){rtc.q.push({path:path,cand:cand});return}
+   if(!rtc.pub){if(!rtc.q)rtc.q=[];rtc.q.push({path:path,cand:cand});return}
    try{callRef.child(path).push(cand).catch(()=>{})}catch(err){}
   };
   pc.ontrack=e=>{
    try{
-    if(audioEl){
-     audioEl.srcObject=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
-     const p=audioEl.play();if(p&&p.catch)p.catch(()=>{});
-    }
+    const st=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
+    attachRemote(st);
    }catch(err){}
    markConnected();
   };
   pc.onconnectionstatechange=()=>{
    const s=pc.connectionState;
    if(s==='connected')markConnected();
-   else if(s==='failed')failCall('연결이 안 됐어요. 같은 와이파이가 아니거나 학교·회사 방화벽이 막고 있을 수 있어요.');
+   else if(s==='disconnected')setCallState('연결이 약해요','warn');
+   else if(s==='failed')failCall('연결이 안 됐어요. 서로 같은 와이파이에 있는지 확인해 주세요. 다른 망(집 와이파이 ↔ LTE)이면 중계 서버가 필요해요.');
   };
   pc.oniceconnectionstatechange=()=>{
-   if(pc.iceConnectionState==='failed')failCall('연결이 안 됐어요. 전화를 끊고 다시 걸어 보거나, 와이파이를 바꿔 보세요.');
+   const s=pc.iceConnectionState;
+   if(s==='checking')setCallState('연결 확인 중…','wait');
+   else if(s==='connected'||s==='completed')markConnected();
+   else if(s==='disconnected')setCallState('연결이 약해요','warn');
+   else if(s==='failed')failCall('연결이 안 됐어요. 전화를 끊고 다시 걸어 보거나, 같은 와이파이에서 해 보세요.');
   };
   if(rtc.stream)rtc.stream.getTracks().forEach(t=>{try{pc.addTrack(t,rtc.stream)}catch(e){}});
   return pc;
@@ -2403,8 +2577,7 @@ window.jiaTalk=(function(){
   clearTimeout(rtc.slowTimer);rtc.slowTimer=null;
   if(!rtc.timer)startTimer();
   paintCallBar('connected');
- }
- function syncCands(sig,path){
+ } function syncCands(sig,path){
   if(!sig||!rtc.pc)return;
   const obj=sig[path];
   if(!obj||typeof obj!=='object')return;
@@ -2446,7 +2619,7 @@ window.jiaTalk=(function(){
   let stream=null;
   try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
   catch(err){micError(err);return}
-  rtc.stream=stream;rtc.dir='caller';rtc.peer='';rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=false;rtc.q=[];rtc.connected=false;
+  rtc.stream=stream;rtc.dir='caller';rtc.peer='';rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=false;rtc.q=[];rtc.connected=false;rtc.remoteStream=null;rtc.audioBlocked=false;stopMonitor();
   rtc.id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
   const pc=makePC();
   try{
@@ -2489,7 +2662,7 @@ window.jiaTalk=(function(){
    return;
   }
   rtc.stream=stream;rtc.dir='callee';rtc.id=String(sig.id);rtc.peer=String(sig.from||'');
-  rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=true;rtc.q=[];rtc.connected=false;
+  rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=true;rtc.q=[];rtc.connected=false;rtc.remoteStream=null;rtc.audioBlocked=false;stopMonitor();
   const pc=makePC();
   try{await pc.setRemoteDescription({type:(sig.sdp.type||'offer'),sdp:sig.sdp.sdp})}
   catch(e){const id=rtc.id;endLocal();try{if(callRef&&id)callRef.update({status:'ended'})}catch(err){}showCallNote('연결에 문제가 생겼어요','다시 걸어 달라고 해 주세요.');return}
@@ -2507,7 +2680,7 @@ window.jiaTalk=(function(){
   paintCallBar(rtc.connected?'connected':'connecting');startTimer();paintCallBtn();closePanel();
   clearTimeout(rtc.slowTimer);
   rtc.slowTimer=setTimeout(()=>{
-   if(rtc.dir&&!rtc.connected)showCallNote('연결이 늦어지고 있어요','서로 같은 와이파이인지 확인해 주세요. 소리가 안 들리면 끊고 다시 걸어 보세요.');
+   if(rtc.dir&&!rtc.connected){setCallState('연결이 늦어요','warn');showCallNote('연결이 늦어지고 있어요','서로 같은 와이파이인지 확인해 주세요. 소리가 안 들리면 끊고 다시 걸어 보세요.')}
   },12000);
  }
  function decline(){
@@ -2527,15 +2700,17 @@ window.jiaTalk=(function(){
   endLocal();
  }
  function endLocal(){
-  stopTimer();stopRing();
+  stopTimer();stopRing();stopMonitor();
   clearTimeout(rtc.answerTimer);rtc.answerTimer=null;
   clearTimeout(rtc.slowTimer);rtc.slowTimer=null;
   try{if(rtc.pc){rtc.pc.onicecandidate=null;rtc.pc.ontrack=null;rtc.pc.onconnectionstatechange=null;rtc.pc.oniceconnectionstatechange=null;rtc.pc.close()}}catch(e){}
   try{if(rtc.stream)rtc.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}}) }catch(e){}
-  try{if(audioEl){audioEl.pause&&audioEl.pause();audioEl.srcObject=null}}catch(e){}
-  rtc.pc=null;rtc.stream=null;rtc.dir='';rtc.id='';rtc.peer='';rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=false;rtc.q=[];rtc.connected=false;
+  try{if(audioEl){audioEl.pause&&audioEl.pause();audioEl.srcObject=null;audioEl.muted=false;audioEl.volume=1}}catch(e){}
+  rtc.pc=null;rtc.stream=null;rtc.remoteStream=null;rtc.dir='';rtc.id='';rtc.peer='';rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=false;rtc.q=[];rtc.connected=false;rtc.audioBlocked=false;
   paintCallBtn();
   if(barEl){barEl.hidden=true;barEl.style.display=''}
+  if(speakerEl){speakerEl.hidden=true;speakerEl.classList.remove('ringing')}
+  setCallState('연결 중','wait');
   if(muteEl){muteEl.classList.remove('off');muteEl.textContent='🎙️';muteEl.setAttribute('aria-pressed','false')}
   hideIncoming();ringSig=null;
  }
@@ -2625,19 +2800,52 @@ window.jiaTalk=(function(){
  if(autoBtn)autoBtn.addEventListener('click',()=>{autoRead=autoReadOn()?'off':'on';try{localStorage.setItem(K_AUTO,autoRead)}catch(e){}paintAuto()});
  if(sendEl)sendEl.addEventListener('click',()=>send(inputEl?inputEl.value:''));
  if(inputEl)inputEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send(inputEl.value)}});
- if(callBtn)callBtn.addEventListener('click',()=>{if(rtc.dir)hangup();else startCall()});
+ if(callBtn)callBtn.addEventListener('click',()=>{
+  if(rtc.dir){hangup();return}
+  unlockRemoteSound();setCallState('마이크 확인 중','wait');
+  startCall();
+ });
  document.addEventListener('pointerdown',e=>{
   if(!dlg.open)return;
   if(dlg.contains(e.target)||btn.contains(e.target))return;
   if(incEl&&incEl.open)return;
   closePanel();
  },true);
- if(ansEl)ansEl.addEventListener('click',()=>{answer()});
+ if(ansEl)ansEl.addEventListener('click',()=>{unlockRemoteSound();answer()});
  if(decEl)decEl.addEventListener('click',()=>{decline()});
  if(hangEl)hangEl.addEventListener('click',()=>{hangup()});
  if(muteEl)muteEl.addEventListener('click',toggleMute);
+ if(speakerEl)speakerEl.addEventListener('click',retrySound);
  dlg.addEventListener('close',()=>{markRead();try{btn.focus({preventScroll:true})}catch(e){}});
  dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closePanel()}});
+
+ /* ── ⚙️ 관리: 가족 전화 연결 도움말 · 중계(TURN) 서버 ── */
+ (function initTurnAdmin(){
+  const urlEl=q('turnUrl'),userEl=q('turnUser'),passEl=q('turnPass'),msgEl=q('turnMsg'),diagEl=q('callDiagInfo'),saveBtn=q('turnSave'),clearBtn=q('turnClear');
+  const msg=(t,warn)=>{if(msgEl){msgEl.textContent=String(t||'');msgEl.classList.toggle('warn',Boolean(warn))}};
+  const saved=turnServers()[0];
+  if(saved){if(urlEl)urlEl.value=saved.urls;if(userEl)userEl.value=saved.username||'';if(passEl)passEl.value=saved.credential||''}
+  if(diagEl){
+   const n=turnServers().length;
+   diagEl.textContent=(n?'지금 중계 서버 '+n+'개를 함께 쓰고 있어요. ':'')+'전화는 같은 와이파이에 있으면 바로 이어져요. 집 와이파이 ↔ LTE처럼 서로 다른 망이면 중계 서버(TURN)가 있어야 연결돼요.';
+  }
+  if(saved)msg('중계 서버를 쓰고 있어요.');
+  if(saveBtn)saveBtn.addEventListener('click',()=>{
+   const url=String(urlEl&&urlEl.value||'').trim();
+   if(!url){try{localStorage.removeItem(K_TURN)}catch(e){}msg('중계 서버를 지웠어요.');return}
+   if(!/^turns?:\S+/.test(url)){msg('주소는 turn: 또는 turns: 로 시작해야 해요. 예) turn:주소:3478',true);return}
+   const conf={urls:url};
+   if(userEl&&userEl.value.trim())conf.username=userEl.value.trim();
+   if(passEl&&passEl.value.trim())conf.credential=passEl.value.trim();
+   try{localStorage.setItem(K_TURN,JSON.stringify([conf]))}catch(e){msg('이 브라우저는 저장을 막고 있어요.',true);return}
+   msg('저장했어요. 다음 통화부터 이 중계 서버를 함께 써요.');
+  });
+  if(clearBtn)clearBtn.addEventListener('click',()=>{
+   try{localStorage.removeItem(K_TURN)}catch(e){}
+   if(urlEl)urlEl.value='';if(userEl)userEl.value='';if(passEl)passEl.value='';
+   msg('중계 서버를 지웠어요.');
+  });
+ })();
  bind();
  return {
   open:openPanel,
@@ -2647,7 +2855,7 @@ window.jiaTalk=(function(){
   call:startCall,
   messages:()=>msgs.slice(),
   unread:unreadCount,
-  debug:()=>({dir:rtc.dir,conn:rtc.pc?rtc.pc.connectionState:'',ice:rtc.pc?rtc.pc.iceConnectionState:'',signaling:rtc.pc?rtc.pc.signalingState:'',remoteSet:rtc.remoteSet,remoteTracks:audioEl&&audioEl.srcObject?audioEl.srcObject.getTracks().length:0,muted:rtc.muted,peer:rtc.peer})
+  debug:()=>({dir:rtc.dir,conn:rtc.pc?rtc.pc.connectionState:'',ice:rtc.pc?rtc.pc.iceConnectionState:'',signaling:rtc.pc?rtc.pc.signalingState:'',remoteSet:rtc.remoteSet,remoteTracks:audioEl&&audioEl.srcObject&&audioEl.srcObject.getTracks?audioEl.srcObject.getTracks().length:0,muted:rtc.muted,peer:rtc.peer,audioBlocked:rtc.audioBlocked,monitor:Boolean(monitor),elPaused:audioEl?audioEl.paused:null,elMuted:audioEl?audioEl.muted:null,turn:turnServers().length,state:stateEl?stateEl.textContent:''})
  };
 })();
 </script>
