@@ -343,10 +343,116 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:430px){#shell>header .study-btn{font-size:11.5px;padding:6px 8px;gap:2px}}
 @media(max-width:640px){#dailyStudy{width:calc(100vw - 14px)}#dailyStudy .study-cuts{grid-template-columns:1fr}#dailyStudy .study-cuts .cut{max-height:44vh}#dailyStudy .study-cuts .cut-svg{max-height:44vh;margin:0 auto}#dailyStudy .study-steps{grid-template-columns:1fr;gap:5px}#dailyStudy .study-arw{transform:rotate(90deg);justify-self:center;line-height:1}#dailyStudy .study-steps .step{max-height:26vh}#dailyStudy .study-steps .step-svg{max-height:26vh}}
 @media(orientation:landscape) and (max-height:440px){#dailyStudy{padding:8px 14px 10px;border-radius:18px;width:min(620px,calc(100vw - 14px))}#dailyStudy .study-kicker{margin-bottom:2px;font-size:11px}#dailyStudy .study-title{font-size:17px}#dailyStudy .study-reading{font-size:17px}#dailyStudy .study-desc{font-size:13px;margin-top:5px}#dailyStudy .study-words{padding:4px 10px;margin-top:5px;font-size:11px}#dailyStudy .study-btns button{min-height:38px;font-size:14px}#dailyStudy .study-btns{margin-top:6px}#dailyStudy .study-video{min-height:28px;font-size:11px;margin-top:5px}}
+
+/* ── 💬 가족 톡 · 📞 가족 전화 ── */
+.talk-btn{position:relative;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.talk-btn .talk-badge{position:absolute;top:-6px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#d64f7a;color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;line-height:1;box-shadow:0 0 0 2px #fff8f4;font-variant-numeric:tabular-nums}
+.talk-btn.has-unread{background:#fde3ec;border-color:#e6a9bf;color:#a13d5f}
+#talkPanel{position:fixed;inset:0;margin:auto;width:min(640px,calc(100vw - 14px));height:min(672px,calc(100dvh - 12px));max-height:calc(100dvh - 12px);padding:0;border:none;border-radius:26px;background:linear-gradient(180deg,#fffafc 0%,#fff2f7 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;overflow:hidden;font-family:inherit}
+#talkPanel[open]{display:flex;flex-direction:column}
+#talkPanel::backdrop{background:#4b2f3e5c}
+#talkPanel .talk-head{display:flex;align-items:center;gap:7px;padding:9px 11px;background:#fde8ef;border-bottom:1.5px solid #f6d6e2;flex:none}
+#talkPanel .talk-title{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:clamp(15px,2.2vw,19px);font-weight:900;color:#8a4463;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#talkPanel .talk-role{min-height:34px;max-width:46%;border-radius:99px;border:1.5px solid #e9bccd;background:#fff;color:#8a4463;font-size:13px;font-weight:900;padding:5px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#talkPanel .talk-icon{flex:none;width:34px;height:34px;border-radius:99px;background:#fff;border:1.5px solid #e9bccd;color:#8a4463;font-size:15px;font-weight:900;display:grid;place-items:center;line-height:1}
+#talkPanel .talk-icon.call{background:#b96382;border-color:#b96382;color:#fff}
+#talkPanel .talk-icon.on{background:#f6d3e0;border-color:#e3a7be}
+#talkPanel .talk-icon.end{background:#d1434b;border-color:#d1434b;color:#fff}
+#talkNote{flex:none;margin:0;padding:0 12px;font-size:12.5px;font-weight:800;color:#9a6a7e;line-height:1.4;min-height:0}
+#talkNote:not(:empty){padding:7px 12px;background:#fdf1f5;border-bottom:1px dashed #f2d6e1}
+#talkNote.warn{color:#a8442f;background:#fdeee9}
+#talkRolePick{flex:none;display:grid;gap:7px;padding:10px 12px;background:#fff6fa;border-bottom:1.5px dashed #f3d7e2}
+#talkRolePick p{margin:0;font-size:13px;font-weight:850;color:#8a4463;text-align:center}
+#talkRolePick .role-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#talkRolePick button{min-height:54px;border-radius:16px;border:2px solid #efc6d6;background:#fff;color:#8a4463;font-size:15px;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.1}
+#talkRolePick button b{font-size:22px;font-weight:400}
+#talkRolePick button:active{background:#fce5ed}
+#talkList{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:11px 12px 6px;display:flex;flex-direction:column;gap:8px;background:radial-gradient(circle at 50% 0,#fffdfe 0,#fff7fa 60%,#fdf2f7 100%)}
+#talkList .talk-empty{margin:auto;text-align:center;color:#a57f8f;font-size:14px;font-weight:800;line-height:1.6;padding:20px 10px;white-space:pre-line}
+.msg{display:flex;flex-direction:column;gap:2px;max-width:80%;align-items:flex-start}
+.msg.mine{align-self:flex-end;align-items:flex-end}
+.msg .who{font-size:11px;font-weight:850;color:#a1808e;padding:0 5px}
+.msg .bubble{margin:0;padding:9px 13px;border-radius:18px;background:#fff;border:1.5px solid #f2dde5;font-size:clamp(15px,1.9vw,17px);font-weight:750;line-height:1.38;color:#53303f;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;box-shadow:0 2px 0 #f6e6ec}
+.msg.mine .bubble{background:#fbd9e5;border-color:#efb9cd;box-shadow:0 2px 0 #f0d0dc}
+.msg .meta{display:flex;align-items:center;gap:5px;padding:0 5px;font-size:10.5px;font-weight:750;color:#b0909c;font-variant-numeric:tabular-nums}
+.msg .say-btn{border:0;background:none;padding:0 3px;font-size:13px;line-height:1;opacity:.8}
+.msg .say-btn:active{opacity:1}
+#talkQuick{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 10px;border-top:1.5px dashed #f3d7e2;background:#fff8fb}
+.qreply{min-height:44px;border-radius:15px;border:1.5px solid #eec4d4;background:#fff;color:#8a4463;font-size:clamp(13.5px,1.7vw,16px);font-weight:900;padding:6px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.02em}
+.qreply:active{background:#fce5ed}
+#talkInputRow{flex:none;display:flex;gap:7px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));border-top:1.5px solid #f6d6e2;background:#fff}
+#talkInput{flex:1;min-width:0;border:1.5px solid #efcdda;border-radius:15px;padding:11px 13px;font-size:16px;font-weight:700;background:#fffafc;color:#5d374b;font-family:inherit}
+#talkInput:focus-visible{outline:3px solid #ab6a91;outline-offset:1px}
+#talkSend{flex:none;min-width:62px;border-radius:15px;background:#b96382;color:#fff;font-size:16px;font-weight:900;padding:0 14px;box-shadow:0 3px 0 #9c4b69}
+#talkSend:active{transform:translateY(2px);box-shadow:0 1px 0 #9c4b69}
+/* 메시지 알림 토스트 */
+.talk-toast{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:9600;display:flex;align-items:flex-start;gap:9px;width:min(340px,calc(100vw - 20px));padding:11px 12px;border-radius:20px;background:#fffdfe;border:2px solid #f0bfd2;box-shadow:0 12px 34px #6b3d5533;animation:talkSlideIn .3s cubic-bezier(.2,.9,.3,1.2) both;color:#53303f;font-weight:800}
+.talk-toast .tt-emoji{flex:none;font-size:24px;line-height:1.1}
+.talk-toast .tt-body{flex:1;min-width:0}
+.talk-toast .tt-who{font-size:12px;font-weight:900;color:#a1486a}
+.talk-toast .tt-text{font-size:15px;line-height:1.35;word-break:break-word;overflow-wrap:anywhere;white-space:pre-wrap;margin-top:1px;max-height:4.2em;overflow:hidden}
+.talk-toast .tt-open{flex:none;align-self:center;min-height:34px;border-radius:12px;background:#b96382;color:#fff;font-size:13px;font-weight:900;padding:0 11px;box-shadow:0 2px 0 #9c4b69}
+@keyframes talkSlideIn{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+/* 전화 수신 팝업 */
+#talkIncoming{position:fixed;inset:0;margin:0;z-index:100050;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border:0;padding:16px;background:#3a2230a8;overflow:hidden;color:#7b3f60}
+#talkIncoming[open]{display:grid;place-items:center}
+#talkIncoming::backdrop{background:transparent}
+body.night dialog.talk-inc[open]{visibility:visible}
+#talkIncoming .inc-card{width:min(430px,94vw);padding:22px 20px 18px;border-radius:30px;background:linear-gradient(180deg,#fffafc 0%,#ffe6ef 100%);border:3px solid #fff;box-shadow:0 20px 60px #00000066;text-align:center;color:#7b3f60;font-weight:800;animation:talkRingPop .4s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes talkRingPop{from{opacity:0;transform:scale(.86)}to{opacity:1;transform:none}}
+#talkIncoming .inc-emoji{font-size:clamp(46px,7vw,62px);line-height:1.05;display:block;animation:talkingWobble 1.05s ease-in-out infinite}
+@keyframes talkingWobble{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}
+#talkIncoming h2{margin:8px 0 2px;font-size:clamp(20px,2.6vw,25px);color:#8a3f61;letter-spacing:-.03em}
+#talkIncoming .inc-sub{margin:0 0 14px;font-size:clamp(13px,1.6vw,15px);color:#946b7c;font-weight:800}
+#talkIncoming .inc-btns{display:flex;gap:9px}
+#talkIncoming .inc-btns button{flex:1;min-height:58px;border-radius:19px;font-size:clamp(16px,2vw,19px);font-weight:900;letter-spacing:-.02em}
+#talkAnswer{background:#3f8f63;color:#fff;box-shadow:0 4px 0 #2f704d}
+#talkDecline{background:#fce8e4;color:#96382c;border:2px solid #f0c3bb;box-shadow:0 4px 0 #f2d7d2}
+#talkAnswer:active,#talkDecline:active{transform:translateY(2px);box-shadow:none}
+/* 통화 중 바 */
+#talkCallBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:100100;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;border-radius:99px;background:#3f2733;color:#fff;box-shadow:0 12px 34px #3f273366;font-weight:900}
+#talkCallBar[hidden]{display:none!important}
+#talkCallBar .cb-who{font-size:13px;white-space:nowrap;opacity:.92;max-width:38vw;overflow:hidden;text-overflow:ellipsis}
+#talkCallBar .cb-time{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:nowrap;min-width:48px;text-align:center}
+#talkCallBar button{width:44px;height:44px;border-radius:99px;font-size:17px;display:grid;place-items:center;line-height:1;flex:none}
+#talkMute{background:#5b4350;color:#fff}
+#talkMute.off{background:#c98a2e;color:#fff}
+#talkHangup{background:#d1434b;color:#fff}
+/* 통화 안내 */
+#talkCallNote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(72px + env(safe-area-inset-bottom));z-index:100100;width:min(430px,calc(100vw - 24px));padding:12px 14px;border-radius:18px;background:#fffdf6;border:2px solid #f0c9a8;box-shadow:0 10px 30px #6b3d5533;color:#7a4a33;font-size:13.5px;font-weight:850;line-height:1.5}
+#talkCallNote[hidden]{display:none!important}
+#talkCallNote b{display:block;font-size:14.5px;margin-bottom:3px;color:#8f3f2c}
+body.night .talk-toast{display:none!important}
+@media(prefers-reduced-motion:reduce){.talk-toast,#talkIncoming .inc-card,#talkIncoming .inc-emoji{animation:none!important}}
+@media(orientation:landscape) and (max-height:520px){
+ #talkPanel{width:min(680px,calc(100vw - 12px));height:calc(100dvh - 8px);border-radius:18px}
+ #talkPanel .talk-head{padding:6px 9px}
+ #talkPanel .talk-title{font-size:15px}
+ #talkPanel .talk-icon{width:30px;height:30px;font-size:14px}
+ #talkList{padding:7px 10px 4px;gap:5px}
+ .msg .bubble{padding:6px 10px;font-size:14px}
+ #talkQuick{padding:5px 8px;gap:5px}
+ .qreply{min-height:34px;font-size:13px}
+ #talkInputRow{padding:5px 8px 6px;gap:6px}
+ #talkInput{padding:7px 11px;font-size:15px}
+ #talkSend{min-height:38px;font-size:15px}
+ #talkRolePick{padding:6px 9px;gap:5px}
+ #talkRolePick button{min-height:42px;font-size:13px}
+ #talkRolePick button b{font-size:17px}
+ #talkIncoming .inc-card{padding:14px 16px 12px;border-radius:22px}
+ #talkIncoming .inc-emoji{font-size:38px}
+ #talkIncoming h2{margin:4px 0 2px;font-size:19px}
+ #talkIncoming .inc-sub{margin-bottom:9px;font-size:12.5px}
+ #talkIncoming .inc-btns button{min-height:46px;font-size:16px}
+}
+@media(max-width:430px){
+ .talk-btn .talk-long{display:none}
+ #talkPanel{width:calc(100vw - 8px);height:calc(100dvh - 8px);border-radius:18px}
+}
 </style>
 </head>
 <body>
-<div id="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 29 32 10 54 29v24a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#fff5e8" stroke="#ba8193" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 31 32 7 59 31" fill="none" stroke="#c77f98" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 47c-3-3-13-8-10-14 2-4 8-4 10 1 2-5 8-5 10-1 3 6-7 11-10 14z" fill="#df94ae"/></svg></div><div><div class="brand-name">우리 집 ♡</div><div class="brand-sub">매일매일, 사랑을 한 스푼 ♡</div></div></div><nav class="main-tabs" aria-label="화면 선택"><button type="button" class="tab active" data-view="home" aria-pressed="true">🏠 <span>우리 집</span></button><button type="button" class="tab" data-view="mission" aria-pressed="false"><span id="missionNavTitle">☀️ 아침 미션</span><small id="missionNavCount">0/4</small></button><button type="button" class="tab" data-view="album" aria-pressed="false">🎀 <span>스티커북</span><small id="albumNavCount">0장</small></button></nav><div class="tools"><button class="small-btn study-btn" id="dailyStudyOpen" aria-haspopup="dialog" aria-label="오늘의 속담 또는 한자 보기">📖 오늘의 속담</button><button class="small-btn admin-btn" id="adminOpen" aria-haspopup="dialog" aria-label="관리 메뉴 열기">⚙️ 관리</button></div></header><section id="missionWeather" aria-label="현재 시각과 춘천 우두동 날씨" class="mission-weather" hidden>
+<div id="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 29 32 10 54 29v24a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#fff5e8" stroke="#ba8193" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 31 32 7 59 31" fill="none" stroke="#c77f98" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 47c-3-3-13-8-10-14 2-4 8-4 10 1 2-5 8-5 10-1 3 6-7 11-10 14z" fill="#df94ae"/></svg></div><div><div class="brand-name">우리 집 ♡</div><div class="brand-sub">매일매일, 사랑을 한 스푼 ♡</div></div></div><nav class="main-tabs" aria-label="화면 선택"><button type="button" class="tab active" data-view="home" aria-pressed="true">🏠 <span>우리 집</span></button><button type="button" class="tab" data-view="mission" aria-pressed="false"><span id="missionNavTitle">☀️ 아침 미션</span><small id="missionNavCount">0/4</small></button><button type="button" class="tab" data-view="album" aria-pressed="false">🎀 <span>스티커북</span><small id="albumNavCount">0장</small></button></nav><div class="tools"><button class="small-btn talk-btn" id="talkOpen" aria-haspopup="dialog" aria-label="가족 톡과 가족 전화 열기">💬 <span class="talk-long">가족 </span>톡·전화<span class="talk-badge" id="talkBadge" hidden>0</span></button><button class="small-btn study-btn" id="dailyStudyOpen" aria-haspopup="dialog" aria-label="오늘의 속담 또는 한자 보기">📖 오늘의 속담</button><button class="small-btn admin-btn" id="adminOpen" aria-haspopup="dialog" aria-label="관리 메뉴 열기">⚙️ 관리</button></div></header><section id="missionWeather" aria-label="현재 시각과 춘천 우두동 날씨" class="mission-weather" hidden>
 <div class="strip-clock"><div id="stripDate">날짜 확인 중</div><div id="stripTime">--:--</div></div>
 <div class="strip-day strip-today"><div class="strip-day-head"><strong>오늘</strong><span id="stripD0"></span><span>춘천 우두동</span></div><div class="strip-main"><span class="strip-icon" id="stripI0">☁️</span><div><div class="strip-condition" id="stripW0">정보 없음</div><div class="strip-current" id="stripC0">현재 --°</div></div></div><div class="strip-stats"><span class="strip-high">최고 <b id="stripHi0">--°</b></span><span class="strip-low">최저 <b id="stripLo0">--°</b></span><span id="stripR0">강수 --%</span></div></div>
 <div class="strip-day strip-tomorrow"><div class="strip-day-head"><strong>내일</strong><span id="stripD1"></span></div><div class="strip-main"><span class="strip-icon" id="stripI1">☁️</span><div class="strip-condition" id="stripW1">정보 없음</div></div><div class="strip-stats"><span class="strip-high">최고 <b id="stripHi1">--°</b></span><span class="strip-low">최저 <b id="stripLo1">--°</b></span><span id="stripR1">강수 --%</span></div></div>
@@ -577,6 +683,40 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 <div class="study-btns"><button type="button" class="study-speak" id="studySpeak">🔊 읽어주기</button><button type="button" class="study-replay" id="studyReplay">↻ 다시 보기</button><button type="button" class="study-close" id="studyClose" autofocus>닫기</button></div>
 <a class="study-video" id="studyVideo" href="https://www.youtube.com/" target="_blank" rel="noopener">🎬 짧은 영상 더 보기</a>
 </dialog>
+
+<dialog id="talkPanel" aria-label="가족 톡과 가족 전화">
+ <div class="talk-head">
+  <span class="talk-title">💬 가족 톡</span>
+  <button type="button" class="talk-role" id="talkRole" aria-label="내 역할 고르기">내 역할 고르기</button>
+  <button type="button" class="talk-icon" id="talkAutoRead" aria-pressed="false" aria-label="새 톡 자동으로 읽어주기">🔇</button>
+  <button type="button" class="talk-icon call" id="talkCall" aria-label="가족에게 전화 걸기" title="가족에게 전화">📞</button>
+  <button type="button" class="talk-icon" id="talkClose" aria-label="가족 톡 닫기">✕</button>
+ </div>
+ <div id="talkRolePick" hidden>
+  <p>이 기기는 누가 쓰나요? 한 번만 고르면 돼요.</p>
+  <div class="role-row" id="talkRoleRow"></div>
+ </div>
+ <p id="talkNote" role="status"></p>
+ <div id="talkList" aria-live="polite"></div>
+ <div id="talkQuick"></div>
+ <div id="talkInputRow"><input id="talkInput" type="text" maxlength="200" placeholder="할 말을 적어 주세요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" aria-label="가족 톡 내용"><button type="button" id="talkSend">보내기</button></div>
+</dialog>
+<dialog id="talkIncoming" class="talk-inc" aria-label="가족 전화" aria-labelledby="talkIncTitle">
+ <div class="inc-card">
+  <span class="inc-emoji" aria-hidden="true">📞</span>
+  <h2 id="talkIncTitle">📞 가족 전화 왔어요!</h2>
+  <p class="inc-sub" id="talkIncSub">받기를 누르면 마이크를 써도 되는지 물어봐요.</p>
+  <div class="inc-btns"><button type="button" id="talkDecline">거절</button><button type="button" id="talkAnswer">받기</button></div>
+ </div>
+</dialog>
+<div id="talkCallBar" hidden role="status">
+ <span class="cb-who" id="talkCallWho">통화 중</span>
+ <span class="cb-time" id="talkCallTime">00:00</span>
+ <button type="button" id="talkMute" aria-label="마이크 음소거" aria-pressed="false">🎙️</button>
+ <button type="button" id="talkHangup" aria-label="통화 끊기">📵</button>
+</div>
+<div id="talkCallNote" hidden role="status"></div>
+<audio id="talkRemote" autoplay playsinline></audio>
 <button id="night" type="button" aria-label="화면을 터치하여 1분 동안 대시보드 보기"></button>
 <dialog id="editor"><form id="editForm"><h2>우리 가족 할 일 바꾸기</h2><p>이모지와 할 일을 입력하세요. 매일 반복할 목록이에요. 최대 10개까지 추가할 수 있어요.</p><div id="editRows"></div><button class="secondary" type="button" id="addTask">＋ 할 일 추가</button><div id="editError" role="alert"></div><div class="dialog-actions"><button type="button" class="secondary" id="cancel">취소</button><button type="submit" class="primary">저장하기</button></div></form></dialog>
 <script>
@@ -1849,6 +1989,666 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
  setInterval(()=>{if(!dialog.open)paint()},30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
  window.jiaDailyStudy={pick:todayPick,open:open,close:close,replay:replay,speech:()=>speechOf(todayPick()),story:()=>storyOf(todayPick()),video:()=>videoURL(todayPick()),proverbs:PROVERBS,hanja:HANJA,dayNumber:dayNumber,label:p=>labelOf(p||todayPick()),speechOf:speechOf};
+})();
+</script>
+<script>
+/* ---------- 💬 가족 톡 · 📞 가족 전화 (Firebase 시그널링 + WebRTC 1:1) ---------- */
+window.jiaTalk=(function(){
+ 'use strict';
+ const q=id=>document.getElementById(id);
+ const DB='https://jia-timeboard-default-rtdb.asia-southeast1.firebasedatabase.app';
+ const SDK='https://www.gstatic.com/firebasejs/10.12.2/';
+ const K_ROLE='jia-talk-role-v1',K_READ='jia-talk-read-v1',K_AUTO='jia-talk-autoread-v1',K_ROOM='jia-family-room-v1';
+ const DEF_ROOM='jia-family-home-920115';
+ const ROLES={mom:{e:'👩',name:'엄마'},dad:{e:'👨',name:'아빠'},jia:{e:'👧',name:'지아'}};
+ const ROLE_ORDER=['mom','dad','jia'];
+ const QUICK=[['💖','사랑해요'],['👌','알겠어요'],['📞','전화해줘'],['🍚','밥 다 먹었어요']];
+ const MAX_MSG=60, MAX_LEN=200, RING_MS=45000;
+ const STUN=['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302'];
+
+ const btn=q('talkOpen'),badge=q('talkBadge'),dlg=q('talkPanel'),listEl=q('talkList'),quickEl=q('talkQuick'),
+  inputEl=q('talkInput'),sendEl=q('talkSend'),closeEl=q('talkClose'),roleEl=q('talkRole'),pickEl=q('talkRolePick'),
+  roleRow=q('talkRoleRow'),noteEl=q('talkNote'),callBtn=q('talkCall'),autoBtn=q('talkAutoRead'),
+  incEl=q('talkIncoming'),incTitle=q('talkIncTitle'),incSub=q('talkIncSub'),ansEl=q('talkAnswer'),decEl=q('talkDecline'),
+  barEl=q('talkCallBar'),whoEl=q('talkCallWho'),timeEl=q('talkCallTime'),muteEl=q('talkMute'),hangEl=q('talkHangup'),
+  callNoteEl=q('talkCallNote'),audioEl=q('talkRemote');
+ if(!btn||!dlg){return {open:function(){},close:function(){},role:function(){return''}}}
+
+ let role='';try{const r=localStorage.getItem(K_ROLE);if(ROLES[r])role=r}catch(e){}
+ let autoRead='';try{autoRead=String(localStorage.getItem(K_AUTO)||'')}catch(e){}
+ let readMark=0;try{readMark=Number(localStorage.getItem(K_READ))||0}catch(e){}
+
+ let msgs=[],loaded=false,boundRoom='',bound=false,sdkBroken=false;
+ let msgsRef=null,qryMsgs=null,callRef=null,connRef=null;
+ let toastEl=null,toastTimer=null;
+ let ringCtx=null,ringTimer=null,vibTimer=null,ringSig=null,pendingAnswer=false;
+ const rtc={pc:null,stream:null,dir:'',id:'',peer:'',remoteSet:false,pending:[],cand:{},timer:null,startedAt:0,muted:false,answerTimer:null};
+
+ /* ── 공통 ── */
+ function roomCode(){
+  try{if(window.jiaSync&&typeof window.jiaSync.room==='function'){const r=window.jiaSync.room();if(r)return r}}catch(e){}
+  try{const s=localStorage.getItem(K_ROOM);if(s&&/^[A-Za-z0-9_-]{10,64}$/.test(s))return s}catch(e){}
+  return DEF_ROOM;
+ }
+ function setNote(text,warn){
+  if(!noteEl)return;
+  noteEl.textContent=String(text||'');
+  noteEl.classList.toggle('warn',Boolean(warn));
+ }
+ function timeText(at){
+  try{return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(Number(at)||Date.now()))}catch(e){return''}
+ }
+ function speak(text){try{if(window.jiaSpeak){window.jiaSpeak(text);return}if(window.speechSynthesis){const u=new SpeechSynthesisUtterance(String(text||''));u.lang='ko-KR';window.speechSynthesis.speak(u)}}catch(e){}}
+
+ /* ── Firebase ── */
+ function loadScript(src){return new Promise((res,rej)=>{const el=document.createElement('script');el.src=src;el.async=true;el.onload=()=>res();el.onerror=()=>rej(new Error('sdk'));document.head.append(el)})}
+ let sdkPromise=null;
+ function waitMs(ms){return new Promise(r=>setTimeout(r,ms))}
+ function ensureSdk(){
+  if(window.firebase&&window.firebase.database)return Promise.resolve();
+  if(!sdkPromise)sdkPromise=waitMs(350).then(()=>{
+   if(window.firebase&&window.firebase.database)return null;
+   const first=(window.firebase&&window.firebase.initializeApp)?Promise.resolve():loadScript(SDK+'firebase-app-compat.js');
+   return first.then(()=>loadScript(SDK+'firebase-database-compat.js'));
+  }).then(()=>{if(!window.firebase||!window.firebase.database)throw new Error('sdk')}).catch(e=>{sdkPromise=null;throw e});
+  return sdkPromise;
+ }
+ function bind(){
+  const r=roomCode();
+  if(bound&&r===boundRoom)return;
+  unbind();
+  boundRoom=r;bound=true;
+  ensureSdk().then(()=>{
+   if(boundRoom!==r||!bound)return;
+   try{if(!window.firebase.apps||!window.firebase.apps.length)window.firebase.initializeApp({databaseURL:DB})}catch(e){}
+   const db=window.firebase.database();
+   msgsRef=db.ref('rooms/'+r+'/talk/messages');
+   qryMsgs=msgsRef.limitToLast(MAX_MSG);
+   callRef=db.ref('rooms/'+r+'/talk/call');
+   connRef=db.ref('.info/connected');
+   qryMsgs.on('value',snap=>{onMessages(snap.val())},()=>{setNote('톡을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.',true)});
+   callRef.on('value',snap=>{onCall(snap.val())});
+   try{connRef.on('value',s=>{if(!s.val())setNote('실시간 연결이 잠깐 끊겼어요. 다시 연결되는 중이에요.',true);else if(noteEl&&/끊겼/.test(noteEl.textContent))setNote('')})}catch(e){}
+   setNote('');
+  }).catch(()=>{sdkBroken=true;setNote('실시간 연결을 못 했어요. 인터넷을 확인한 뒤 새로고침해 주세요.',true)});
+ }
+ function unbind(){
+  try{if(qryMsgs)qryMsgs.off()}catch(e){}
+  try{if(callRef)callRef.off()}catch(e){}
+  try{if(connRef)connRef.off()}catch(e){}
+  qryMsgs=null;msgsRef=null;callRef=null;connRef=null;
+  msgs=[];loaded=false;renderList();updateBadge();
+ }
+ setInterval(()=>{try{if(roomCode()!==boundRoom)bind()}catch(e){}},5000);
+ // 오래된 벨(끊긴 채 남은 전화)은 스스로 정리한다
+ setInterval(()=>{
+  try{
+   if(ringSig&&!rtc.dir&&Date.now()-(Number(ringSig.at)||0)>RING_MS+15000){
+    hideIncoming();ringSig=null;
+    if(callRef)callRef.remove().catch(()=>{});
+   }
+  }catch(e){}
+ },5000);
+
+ /* ── 톡 ── */
+ function onMessages(val){
+  const arr=[];
+  if(val&&typeof val==='object'){
+   for(const key of Object.keys(val)){
+    const m=val[key];
+    if(!m||typeof m!=='object')continue;
+    const text=String(m.text==null?'':m.text).slice(0,MAX_LEN);
+    if(!text)continue;
+    arr.push({id:key,from:String(m.from||''),text:text,at:Number(m.at)||0});
+   }
+  }
+  arr.sort((a,b)=>(a.at-b.at)||(a.id<b.id?-1:a.id>b.id?1:0));
+  const before=new Set();
+  for(const m of msgs)before.add(m.id);
+  const first=!loaded;
+  msgs=arr;loaded=true;
+  if(first&&!readMark&&arr.length){readMark=Date.now();try{localStorage.setItem(K_READ,String(readMark))}catch(e){}}
+  renderList();updateBadge();
+  if(first)return;
+  for(const m of arr){
+   if(before.has(m.id))continue;
+   if(m.from===role)continue;
+   if(dlg.open){markRead();continue}
+   onIncomingMessage(m);
+  }
+ }
+ function unreadCount(){let n=0;for(const m of msgs){if(m.at>readMark&&m.from!==role)n++}return n}
+ function updateBadge(){
+  const n=unreadCount();
+  if(badge){
+   if(n>0){badge.hidden=false;badge.textContent=n>99?'99+':String(n)}else{badge.hidden=true;badge.textContent='0'}
+  }
+  btn.classList.toggle('has-unread',n>0);
+  btn.setAttribute('aria-label',n>0?'가족 톡과 가족 전화 열기, 읽지 않은 톡 '+n+'개':'가족 톡과 가족 전화 열기');
+ }
+ function markRead(){
+  readMark=Date.now();
+  try{localStorage.setItem(K_READ,String(readMark))}catch(e){}
+  updateBadge();
+ }
+ function renderList(){
+  if(!listEl)return;
+  const near=listEl.scrollHeight-listEl.scrollTop-listEl.clientHeight<90;
+  listEl.replaceChildren();
+  if(!msgs.length){
+   const p=document.createElement('div');
+   p.className='talk-empty';
+   p.textContent='아직 톡이 없어요.\n아래 버튼을 눌러 첫 톡을 보내 보세요 💌';
+   listEl.append(p);
+   return;
+  }
+  for(const m of msgs){
+   const who=ROLES[m.from]||{e:'💬',name:'가족'};
+   const wrap=document.createElement('div');
+   wrap.className='msg'+(m.from===role?' mine':'');
+   const w=document.createElement('div');w.className='who';w.textContent=who.e+' '+who.name;
+   const b=document.createElement('p');b.className='bubble';b.textContent=m.text;
+   const meta=document.createElement('div');meta.className='meta';
+   const t=document.createElement('span');t.textContent=timeText(m.at);
+   const sp=document.createElement('button');sp.type='button';sp.className='say-btn';sp.textContent='🔊';
+   sp.setAttribute('aria-label',who.name+' 톡 읽어주기');
+   sp.addEventListener('click',()=>speak(who.name+' 왔어요. '+m.text));
+   meta.append(t,sp);
+   wrap.append(w,b,meta);
+   listEl.append(wrap);
+  }
+  if(near)listEl.scrollTop=listEl.scrollHeight;
+ }
+ function send(text){
+  const t=String(text==null?'':text).replace(/\s+/g,' ').trim().slice(0,MAX_LEN);
+  if(!t)return;
+  if(!role){openPanel();showPick(true);setNote('이 기기를 쓰는 사람을 먼저 골라 주세요.');return}
+  if(!msgsRef){setNote('아직 연결 중이에요. 잠시 뒤 다시 보내 주세요.',true);bind();return}
+  setNote('');
+  try{
+   const p=msgsRef.push({from:role,text:t,at:Date.now()});
+   if(p&&p.catch)p.catch(()=>setNote('톡을 보내지 못했어요. 인터넷 연결을 확인해 주세요.',true));
+  }catch(e){setNote('톡을 보내지 못했어요.',true)}
+  try{trimOld()}catch(e){}
+  if(inputEl)inputEl.value='';
+ }
+ function trimOld(){
+  if(!msgsRef)return;
+  msgsRef.limitToLast(MAX_MSG).once('value').then(s=>{
+   const keys=[];s.forEach(c=>{keys.push(c.key)});
+   const extra=keys.length-MAX_MSG;
+   if(extra<=0)return;
+   const upd={};
+   for(let i=0;i<extra;i++)upd[keys[i]]=null;
+   msgsRef.update(upd).catch(()=>{});
+  }).catch(()=>{});
+ }
+ function onIncomingMessage(m){
+  const who=ROLES[m.from]||{e:'💬',name:'가족'};
+  showToast(who,m);
+  if(autoReadOn())speak(who.name+'가 보냈어요. '+m.text);
+ }
+ function showToast(who,m){
+  if(!toastEl){
+   toastEl=document.createElement('div');
+   toastEl.className='talk-toast';
+   toastEl.setAttribute('role','status');
+   const em=document.createElement('span');em.className='tt-emoji';
+   const body=document.createElement('div');body.className='tt-body';
+   const w=document.createElement('div');w.className='tt-who';
+   const tx=document.createElement('div');tx.className='tt-text';
+   body.append(w,tx);
+   const go=document.createElement('button');go.type='button';go.className='tt-open';go.textContent='보기';
+   go.addEventListener('click',()=>{hideToast();openPanel()});
+   toastEl.append(em,body,go);
+   document.body.append(toastEl);
+  }
+  toastEl.querySelector('.tt-emoji').textContent=who.e;
+  toastEl.querySelector('.tt-who').textContent=who.name+' 톡';
+  toastEl.querySelector('.tt-text').textContent=m.text;
+  toastEl.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,8000);
+ }
+ function hideToast(){if(toastEl)toastEl.hidden=true;clearTimeout(toastTimer)}
+
+ /* ── 역할 · 읽어주기 ── */
+ function paintRole(){
+  if(roleEl)roleEl.textContent=role?(ROLES[role].e+' '+ROLES[role].name+' · 바꾸기'):'내 역할 고르기';
+  if(roleEl)roleEl.setAttribute('aria-label',role?ROLES[role].name+' 역할, 눌러서 바꾸기':'내 역할 고르기');
+  if(pickEl&&role)pickEl.hidden=true;
+  paintAuto();
+ }
+ function showPick(show){if(pickEl)pickEl.hidden=!show}
+ function buildRoleRow(){
+  if(!roleRow)return;
+  roleRow.replaceChildren();
+  for(const r of ROLE_ORDER){
+   const b=document.createElement('button');b.type='button';
+   b.setAttribute('data-role',r);
+   const e=document.createElement('b');e.textContent=ROLES[r].e;
+   b.append(e,document.createTextNode(ROLES[r].name));
+   b.addEventListener('click',()=>setRole(r));
+   roleRow.append(b);
+  }
+ }
+ function setRole(r){
+  if(!ROLES[r])return;
+  role=r;
+  try{localStorage.setItem(K_ROLE,r)}catch(e){}
+  paintRole();showPick(false);renderList();updateBadge();setNote('');
+  if(pendingAnswer){
+   pendingAnswer=false;
+   if(ringSig&&Date.now()-(Number(ringSig.at)||0)<RING_MS)answer();
+   else setNote('전화가 이미 끝났어요.',true);
+  }
+ }
+ function autoReadOn(){
+  if(autoRead==='on')return true;
+  if(autoRead==='off')return false;
+  return role==='jia';
+ }
+ function paintAuto(){
+  if(!autoBtn)return;
+  const on=autoReadOn();
+  autoBtn.textContent=on?'🔊':'🔇';
+  autoBtn.classList.toggle('on',on);
+  autoBtn.setAttribute('aria-pressed',on?'true':'false');
+  autoBtn.setAttribute('aria-label',on?'새 톡 자동으로 읽어주기 켜짐, 눌러서 끄기':'새 톡 자동으로 읽어주기 꺼짐, 눌러서 켜기');
+  autoBtn.title=on?'자동 읽어주기 켜짐':'자동 읽어주기 꺼짐';
+ }
+
+ /* ── 패널 열기/닫기 ── */
+ function openPanel(){
+  if(!dlg.open){
+   try{if(typeof dlg.show==='function')dlg.show();else dlg.setAttribute('open','')}catch(e){try{dlg.showModal()}catch(_){dlg.setAttribute('open','')}}
+  }
+  if(!role)showPick(true);
+  markRead();
+  try{listEl.scrollTop=listEl.scrollHeight}catch(e){}
+ }
+ function closePanel(){try{dlg.close()}catch(e){dlg.removeAttribute('open')}}
+
+ /* ── 벨소리 · 진동 ── */
+ function ensureAudio(){
+  try{
+   if(!ringCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ringCtx=new AC()}
+   if(ringCtx.state==='suspended')ringCtx.resume().catch(()=>{});
+   return ringCtx;
+  }catch(e){ringCtx=null;return null}
+ }
+ document.addEventListener('pointerdown',()=>{try{ensureAudio()}catch(e){}},{passive:true});
+ function startRing(){
+  if(ringTimer)return;
+  const ctx=ensureAudio();
+  if(ctx){
+   const tone=(t,f,dur,vol)=>{
+    const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sine';o.frequency.value=f;o.connect(g);g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.0001,t);
+    g.gain.exponentialRampToValueAtTime(vol,t+0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.start(t);o.stop(t+dur+0.04);
+   };
+   const chime=()=>{try{const t=ctx.currentTime+0.03;tone(t,784,0.44,0.14);tone(t+0.18,1046,0.52,0.11)}catch(e){}};
+   chime();
+   ringTimer=setInterval(chime,2100);
+  }
+  try{if(navigator.vibrate)navigator.vibrate([380,260,380,1100])}catch(e){}
+  vibTimer=setInterval(()=>{try{if(navigator.vibrate)navigator.vibrate([380,260,380,1100])}catch(e){}},2100);
+ }
+ function stopRing(){
+  const had=Boolean(ringTimer||vibTimer);
+  if(ringTimer){clearInterval(ringTimer);ringTimer=null}
+  if(vibTimer){clearInterval(vibTimer);vibTimer=null}
+  if(had){try{if(navigator.vibrate)navigator.vibrate(0)}catch(e){}}
+ }
+
+ /* ── 수신 ── */
+ function showIncoming(from){
+  const who=ROLES[from]||{e:'📞',name:'가족'};
+  if(incTitle)incTitle.textContent='📞 '+who.name+' 전화 왔어요!';
+  if(incSub)incSub.textContent=role?'받기를 누르면 마이크를 써도 되는지 물어봐요.':'이 기기의 역할을 먼저 고르면 받을 수 있어요.';
+  if(incEl&&!incEl.open){
+   try{if(typeof incEl.showModal==='function')incEl.showModal();else incEl.setAttribute('open','')}catch(e){try{incEl.setAttribute('open','')}catch(_){}}
+   try{(ansEl||incEl).focus({preventScroll:true})}catch(e){}
+  }
+  startRing();
+ }
+ function hideIncoming(){
+  if(incEl&&incEl.open){try{incEl.close()}catch(e){try{incEl.removeAttribute('open')}catch(_){}}}
+  stopRing();
+ }
+
+ /* ── 전화 걸기 ── */
+ function callPeerName(r){return ROLES[r]?ROLES[r].name:'가족'}
+ function paintCallBtn(){
+  if(!callBtn)return;
+  const on=Boolean(rtc.dir);
+  callBtn.textContent=on?'📵':'📞';
+  callBtn.classList.toggle('end',on);
+  callBtn.classList.toggle('call',!on);
+  callBtn.setAttribute('aria-label',on?'통화 끊기':'가족에게 전화 걸기');
+  callBtn.title=on?'통화 끊기':'가족에게 전화';
+ }
+ function paintCallBar(mode){
+  if(!barEl)return;
+  barEl.hidden=false;
+  if(mode==='ring'){whoEl.textContent='가족에게 거는 중';timeEl.textContent='연결 중'}
+  else if(mode==='connecting'){whoEl.textContent=(rtc.peer?callPeerName(rtc.peer):'가족')+' 연결 중';timeEl.textContent='연결 중'}
+  else{whoEl.textContent=(rtc.peer?callPeerName(rtc.peer):'가족')+' 통화 중'}
+ }
+ function showCallNote(title,body){
+  if(dlg&&dlg.open){setNote(String(title||'')+(body?' · '+body:''),false);return}
+  if(!callNoteEl)return;
+  callNoteEl.replaceChildren();
+  const b=document.createElement('b');b.textContent=String(title||'안내');
+  const s=document.createElement('span');s.textContent=String(body||'');
+  callNoteEl.append(b,s);
+  callNoteEl.hidden=false;
+  clearTimeout(callNoteEl._t);
+  callNoteEl._t=setTimeout(()=>{callNoteEl.hidden=true},10000);
+ }
+ function hideCallNote(){if(callNoteEl){callNoteEl.hidden=true;clearTimeout(callNoteEl._t)}}
+ function micError(err){
+  const n=(err&&err.name)||'';
+  if(n==='NotAllowedError'||n==='SecurityError')showCallNote('마이크를 쓸 수 없어요','주소창 옆 자물쇠(또는 ⓘ)를 눌러 마이크를 "허용"으로 바꾼 뒤 다시 걸어 주세요.');
+  else if(n==='NotFoundError'||n==='DevicesNotFoundError')showCallNote('마이크를 찾지 못했어요','이 기기에 마이크가 있는지 확인해 주세요.');
+  else if(n==='NotReadableError')showCallNote('마이크를 다른 앱이 쓰고 있어요','다른 통화·녹음 앱을 끄고 다시 걸어 주세요.');
+  else showCallNote('전화를 걸 수 없어요','마이크 권한을 허용했는지, 인터넷이 되는지 확인해 주세요.');
+ }
+ function makePC(){
+  const pc=new RTCPeerConnection({iceServers:[{urls:STUN}]});
+  rtc.pc=pc;
+  pc.onicecandidate=e=>{
+   if(!e.candidate||!callRef||!rtc.id)return;
+   const cand={candidate:e.candidate.candidate,sdpMid:e.candidate.sdpMid,sdpMLineIndex:e.candidate.sdpMLineIndex};
+   const path=rtc.dir==='caller'?'offerCand':'answerCand';
+   if(!rtc.pub){rtc.q.push({path:path,cand:cand});return}
+   try{callRef.child(path).push(cand).catch(()=>{})}catch(err){}
+  };
+  pc.ontrack=e=>{
+   try{
+    if(audioEl){
+     audioEl.srcObject=e.streams&&e.streams[0]?e.streams[0]:new MediaStream([e.track]);
+     const p=audioEl.play();if(p&&p.catch)p.catch(()=>{});
+    }
+   }catch(err){}
+   markConnected();
+  };
+  pc.onconnectionstatechange=()=>{
+   const s=pc.connectionState;
+   if(s==='connected')markConnected();
+   else if(s==='failed')failCall('연결이 안 됐어요. 같은 와이파이가 아니거나 학교·회사 방화벽이 막고 있을 수 있어요.');
+  };
+  pc.oniceconnectionstatechange=()=>{
+   if(pc.iceConnectionState==='failed')failCall('연결이 안 됐어요. 전화를 끊고 다시 걸어 보거나, 와이파이를 바꿔 보세요.');
+  };
+  if(rtc.stream)rtc.stream.getTracks().forEach(t=>{try{pc.addTrack(t,rtc.stream)}catch(e){}});
+  return pc;
+ }
+ function startTimer(){
+  stopTimer();
+  rtc.startedAt=rtc.startedAt||Date.now();
+  if(timeEl)timeEl.textContent='00:00';
+  rtc.timer=setInterval(()=>{
+   const s=Math.max(0,Math.floor((Date.now()-rtc.startedAt)/1000));
+   if(timeEl)timeEl.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  },500);
+ }
+ function stopTimer(){if(rtc.timer){clearInterval(rtc.timer);rtc.timer=null}}
+ function markConnected(){
+  if(!rtc.dir)return;
+  rtc.connected=true;
+  clearTimeout(rtc.slowTimer);rtc.slowTimer=null;
+  if(!rtc.timer)startTimer();
+  paintCallBar('connected');
+ }
+ function syncCands(sig,path){
+  if(!sig||!rtc.pc)return;
+  const obj=sig[path];
+  if(!obj||typeof obj!=='object')return;
+  for(const key of Object.keys(obj)){
+   const tag=path+':'+key;
+   if(rtc.cand[tag])continue;
+   const c=obj[key];
+   if(!c||!c.candidate)continue;
+   rtc.cand[tag]=true;
+   const cand={candidate:c.candidate,sdpMid:c.sdpMid,sdpMLineIndex:c.sdpMLineIndex};
+   if(rtc.pc.remoteDescription){try{rtc.pc.addIceCandidate(cand).catch(()=>{})}catch(e){}}
+   else rtc.pending.push(cand);
+  }
+ }
+ function flushCands(){
+  if(!rtc.pc||!rtc.pc.remoteDescription)return;
+  const q2=rtc.pending;rtc.pending=[];
+  for(const c of q2){try{rtc.pc.addIceCandidate(c).catch(()=>{})}catch(e){}}
+ }
+ async function applyAnswer(sig){
+  if(!rtc.pc||rtc.dir!=='caller'||rtc.remoteSet)return;
+  if(!sig||!sig.answer||!sig.answer.sdp)return;
+  try{await rtc.pc.setRemoteDescription({type:sig.answer.type||'answer',sdp:sig.answer.sdp})}
+  catch(e){failCall('연결에 문제가 생겼어요. 전화를 끊고 다시 걸어 주세요.');return}
+  rtc.remoteSet=true;
+  if(sig.by)rtc.peer=String(sig.by);
+  clearTimeout(rtc.answerTimer);rtc.answerTimer=null;
+  paintCallBar('connecting');
+  syncCands(sig,'answerCand');flushCands();
+ }
+ async function startCall(){
+  if(rtc.dir){setNote('이미 통화 중이에요.',true);return}
+  if(!role){openPanel();showPick(true);setNote('이 기기를 쓰는 사람을 먼저 골라 주세요.');return}
+  if(!callRef){setNote('아직 연결 중이에요. 잠시 뒤 다시 걸어 주세요.',true);bind();return}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   showCallNote('이 브라우저에서는 전화가 안 돼요','크롬(Chrome)이나 사파리(Safari) 최신 버전에서 열어 주세요.');return;
+  }
+  hideCallNote();
+  let stream=null;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+  catch(err){micError(err);return}
+  rtc.stream=stream;rtc.dir='caller';rtc.peer='';rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=false;rtc.q=[];rtc.connected=false;
+  rtc.id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+  const pc=makePC();
+  try{
+   const offer=await pc.createOffer({offerToReceiveAudio:true});
+   await pc.setLocalDescription(offer);
+  }catch(e){endLocal();showCallNote('전화를 걸지 못했어요','잠시 뒤 다시 시도해 주세요.');return}
+  const sdp={type:pc.localDescription.type,sdp:pc.localDescription.sdp};
+  try{
+   await callRef.set({id:rtc.id,from:role,status:'ringing',at:Date.now(),sdp:sdp,answer:null,by:null});
+  }catch(e){endLocal();showCallNote('전화를 걸지 못했어요','인터넷 연결을 확인해 주세요.');return}
+  rtc.pub=true;
+  try{for(const it of rtc.q){callRef.child(it.path).push(it.cand).catch(()=>{})}rtc.q=[]}catch(e){}
+  paintCallBar('ring');paintCallBtn();closePanel();
+  clearTimeout(rtc.answerTimer);
+  rtc.answerTimer=setTimeout(()=>{
+   if(rtc.dir==='caller'&&!rtc.remoteSet){
+    try{if(callRef)callRef.update({status:'ended'})}catch(e){}
+    const wasId=rtc.id;
+    endLocal();
+    showCallNote('전화를 받지 않았어요','상대 기기에서 대시보드가 켜져 있는지, 인터넷이 되는지 확인해 주세요.');
+    setTimeout(()=>{try{if(callRef&&wasId)callRef.remove()}catch(e){}},1500);
+   }
+  },RING_MS);
+ }
+ async function answer(){
+  if(rtc.dir){hideIncoming();return}
+  if(!role){pendingAnswer=true;hideIncoming();openPanel();showPick(true);setNote('이 기기를 쓰는 사람을 먼저 골라 주세요. 고르면 전화를 이어서 받아요.');return}
+  const sig=ringSig;
+  if(!sig||!sig.sdp){hideIncoming();ringSig=null;setNote('이미 끝난 전화예요.',true);return}
+  hideIncoming();stopRing();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+   try{callRef.update({status:'declined',by:role})}catch(e){}
+   showCallNote('이 브라우저에서는 전화가 안 돼요','크롬이나 사파리 최신 버전에서 열어 주세요.');return;
+  }
+  let stream=null;
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true},video:false})}
+  catch(err){
+   micError(err);
+   try{callRef.update({status:'declined',by:role})}catch(e){}
+   return;
+  }
+  rtc.stream=stream;rtc.dir='callee';rtc.id=String(sig.id);rtc.peer=String(sig.from||'');
+  rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=true;rtc.q=[];rtc.connected=false;
+  const pc=makePC();
+  try{await pc.setRemoteDescription({type:(sig.sdp.type||'offer'),sdp:sig.sdp.sdp})}
+  catch(e){const id=rtc.id;endLocal();try{if(callRef&&id)callRef.update({status:'ended'})}catch(err){}showCallNote('연결에 문제가 생겼어요','다시 걸어 달라고 해 주세요.');return}
+  rtc.remoteSet=true;
+  syncCands(sig,'offerCand');flushCands();
+  try{
+   const ans=await pc.createAnswer();
+   await pc.setLocalDescription(ans);
+  }catch(e){const id=rtc.id;endLocal();try{if(callRef&&id)callRef.update({status:'ended'})}catch(err){}showCallNote('전화를 받지 못했어요','다시 시도해 주세요.');return}
+  try{
+   await callRef.update({status:'accepted',by:role,answer:{type:pc.localDescription.type,sdp:pc.localDescription.sdp},answeredAt:Date.now()});
+  }catch(e){const id=rtc.id;endLocal();try{if(callRef&&id)callRef.update({status:'ended'})}catch(err){}showCallNote('연결을 이어 가지 못했어요','인터넷 연결을 확인해 주세요.');return}
+  ringSig=null;
+  rtc.startedAt=Date.now();
+  paintCallBar(rtc.connected?'connected':'connecting');startTimer();paintCallBtn();closePanel();
+  clearTimeout(rtc.slowTimer);
+  rtc.slowTimer=setTimeout(()=>{
+   if(rtc.dir&&!rtc.connected)showCallNote('연결이 늦어지고 있어요','서로 같은 와이파이인지 확인해 주세요. 소리가 안 들리면 끊고 다시 걸어 보세요.');
+  },12000);
+ }
+ function decline(){
+  const sig=ringSig;ringSig=null;
+  hideIncoming();stopRing();
+  if(!callRef)return;
+  try{
+   callRef.update({status:'declined',by:role||null}).then(()=>{setTimeout(()=>{try{if(callRef)callRef.remove()}catch(e){}},1500)}).catch(()=>{});
+  }catch(e){}
+ }
+ function hangup(){
+  const id=rtc.id||(ringSig&&ringSig.id);
+  if(!callRef||!id){endLocal();return}
+  try{
+   callRef.update({status:'ended',endedBy:role||null}).then(()=>{setTimeout(()=>{try{if(callRef)callRef.remove()}catch(e){}},1500)}).catch(()=>{});
+  }catch(e){}
+  endLocal();
+ }
+ function endLocal(){
+  stopTimer();stopRing();
+  clearTimeout(rtc.answerTimer);rtc.answerTimer=null;
+  clearTimeout(rtc.slowTimer);rtc.slowTimer=null;
+  try{if(rtc.pc){rtc.pc.onicecandidate=null;rtc.pc.ontrack=null;rtc.pc.onconnectionstatechange=null;rtc.pc.oniceconnectionstatechange=null;rtc.pc.close()}}catch(e){}
+  try{if(rtc.stream)rtc.stream.getTracks().forEach(t=>{try{t.stop()}catch(e){}}) }catch(e){}
+  try{if(audioEl){audioEl.pause&&audioEl.pause();audioEl.srcObject=null}}catch(e){}
+  rtc.pc=null;rtc.stream=null;rtc.dir='';rtc.id='';rtc.peer='';rtc.remoteSet=false;rtc.pending=[];rtc.cand={};rtc.muted=false;rtc.startedAt=0;rtc.pub=false;rtc.q=[];rtc.connected=false;
+  paintCallBtn();
+  if(barEl){barEl.hidden=true;barEl.style.display=''}
+  if(muteEl){muteEl.classList.remove('off');muteEl.textContent='🎙️';muteEl.setAttribute('aria-pressed','false')}
+  hideIncoming();ringSig=null;
+ }
+ function failCall(msg){
+  const id=rtc.id;
+  try{if(callRef&&id)callRef.update({status:'ended'})}catch(e){}
+  endLocal();
+  showCallNote('통화가 연결되지 않았어요',msg);
+}
+ function onCall(val){
+  const sig=(val&&typeof val==='object')?val:null;
+  if(!sig||!sig.id){
+   if(rtc.dir)endLocal();
+   else hideIncoming();
+   ringSig=null;
+   return;
+  }
+  const sid=String(sig.id),status=String(sig.status||''),from=String(sig.from||'');
+  const mine=Boolean(rtc.id&&sid===rtc.id);
+  if(mine&&rtc.pc){
+   if(rtc.dir==='caller')syncCands(sig,'answerCand');
+   else if(rtc.dir==='callee')syncCands(sig,'offerCand');
+  }
+  if(status==='ringing'){
+   if(rtc.dir)return;
+   if(from===role)return;
+   const at=Number(sig.at)||0;
+   if(!at||Date.now()-at>RING_MS+20000){
+    try{if(callRef)callRef.remove()}catch(e){}
+    hideIncoming();ringSig=null;return;
+   }
+   if(ringSig&&String(ringSig.id)===sid)return;
+   ringSig=sig;
+   showIncoming(from);
+   return;
+  }
+  if(status==='accepted'){
+   hideIncoming();
+   if(mine&&rtc.dir==='caller'&&!rtc.remoteSet)applyAnswer(sig);
+   return;
+  }
+  if(status==='declined'){
+   if(mine&&rtc.dir==='caller'){
+    cancelOutgoing(ROLES[sig.by]?ROLES[sig.by].name+'가 전화를 받지 않았어요.':'상대방이 전화를 받지 않았어요.');
+   }else hideIncoming();
+   return;
+  }
+  if(status==='ended'){
+   if(rtc.dir){endLocal();showCallNote('통화가 끝났어요','')}
+   hideIncoming();ringSig=null;return;
+  }
+ }
+ function cancelOutgoing(msg){
+  const id=rtc.id;
+  try{if(callRef&&id)callRef.update({status:'ended'})}catch(e){}
+  endLocal();
+  showCallNote('전화를 받지 않았어요',msg||'');
+  setTimeout(()=>{try{if(callRef&&id)callRef.remove()}catch(e){}},1500);
+ }
+ function toggleMute(){
+  if(!rtc.stream)return;
+  rtc.muted=!rtc.muted;
+  try{rtc.stream.getAudioTracks().forEach(t=>{t.enabled=!rtc.muted})}catch(e){}
+  if(muteEl){
+   muteEl.classList.toggle('off',rtc.muted);
+   muteEl.textContent=rtc.muted?'🔇':'🎙️';
+   muteEl.setAttribute('aria-pressed',rtc.muted?'true':'false');
+   muteEl.setAttribute('aria-label',rtc.muted?'마이크 음소거 켜짐, 눌러서 풀기':'마이크 음소거, 눌러서 끄기');
+  }
+ }
+
+ /* ── 연결 ── */
+ if(quickEl)QUICK.forEach(([e,t])=>{
+  const b=document.createElement('button');b.type='button';b.className='qreply';b.textContent=e+' '+t;
+  b.addEventListener('click',()=>send(e+' '+t));
+  quickEl.append(b);
+ });
+ if(incEl)incEl.addEventListener('cancel',e=>{e.preventDefault()});
+ buildRoleRow();
+ paintRole();
+ paintCallBtn();
+ renderList();
+ updateBadge();
+ btn.addEventListener('click',()=>{if(dlg.open)closePanel();else openPanel()});
+ if(closeEl)closeEl.addEventListener('click',closePanel);
+ if(roleEl)roleEl.addEventListener('click',()=>{showPick(pickEl?pickEl.hidden:true);setNote('')});
+ if(autoBtn)autoBtn.addEventListener('click',()=>{autoRead=autoReadOn()?'off':'on';try{localStorage.setItem(K_AUTO,autoRead)}catch(e){}paintAuto()});
+ if(sendEl)sendEl.addEventListener('click',()=>send(inputEl?inputEl.value:''));
+ if(inputEl)inputEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();send(inputEl.value)}});
+ if(callBtn)callBtn.addEventListener('click',()=>{if(rtc.dir)hangup();else startCall()});
+ document.addEventListener('pointerdown',e=>{
+  if(!dlg.open)return;
+  if(dlg.contains(e.target)||btn.contains(e.target))return;
+  if(incEl&&incEl.open)return;
+  closePanel();
+ },true);
+ if(ansEl)ansEl.addEventListener('click',()=>{answer()});
+ if(decEl)decEl.addEventListener('click',()=>{decline()});
+ if(hangEl)hangEl.addEventListener('click',()=>{hangup()});
+ if(muteEl)muteEl.addEventListener('click',toggleMute);
+ dlg.addEventListener('close',()=>{markRead();try{btn.focus({preventScroll:true})}catch(e){}});
+ dlg.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closePanel()}});
+ bind();
+ return {
+  open:openPanel,
+  close:closePanel,
+  role:()=>role,
+  send:send,
+  call:startCall,
+  messages:()=>msgs.slice(),
+  unread:unreadCount,
+  debug:()=>({dir:rtc.dir,conn:rtc.pc?rtc.pc.connectionState:'',ice:rtc.pc?rtc.pc.iceConnectionState:'',signaling:rtc.pc?rtc.pc.signalingState:'',remoteSet:rtc.remoteSet,remoteTracks:audioEl&&audioEl.srcObject?audioEl.srcObject.getTracks().length:0,muted:rtc.muted,peer:rtc.peer})
+ };
 })();
 </script>
 </body></html>
