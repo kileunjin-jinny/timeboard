@@ -460,7 +460,7 @@ body.night .talk-toast{display:none!important}
 </style>
 </head>
 <body>
-<div id="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 29 32 10 54 29v24a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#fff5e8" stroke="#ba8193" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 31 32 7 59 31" fill="none" stroke="#c77f98" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 47c-3-3-13-8-10-14 2-4 8-4 10 1 2-5 8-5 10-1 3 6-7 11-10 14z" fill="#df94ae"/></svg></div><div><div class="brand-name">우리 집 ♡</div><div class="brand-sub">매일매일, 사랑을 한 스푼 ♡</div></div></div><nav class="main-tabs" aria-label="화면 선택"><button type="button" class="tab active" data-view="home" aria-pressed="true">🏠 <span>우리 집</span></button><button type="button" class="tab" data-view="mission" aria-pressed="false"><span id="missionNavTitle">☀️ 아침 미션</span><small id="missionNavCount">0/4</small></button><button type="button" class="tab" data-view="album" aria-pressed="false">🎀 <span>스티커북</span><small id="albumNavCount">0장</small></button></nav><div class="tools"><button class="small-btn talk-btn" id="talkOpen" aria-haspopup="dialog" aria-label="가족 톡과 가족 전화 열기">💬 <span class="talk-long">가족 </span>톡·전화<span class="talk-badge" id="talkBadge" hidden>0</span></button><button class="small-btn study-btn" id="dailyStudyOpen" aria-haspopup="dialog" aria-label="오늘의 속담 또는 한자 보기">📖 오늘의 속담</button><button class="small-btn admin-btn" id="adminOpen" aria-haspopup="dialog" aria-label="관리 메뉴 열기">⚙️ 관리</button></div></header><section id="missionWeather" aria-label="현재 시각과 춘천 우두동 날씨" class="mission-weather" hidden>
+<div id="shell"><header><div class="brand"><div class="brand-icon" aria-hidden="true"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 29 32 10 54 29v24a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="#fff5e8" stroke="#ba8193" stroke-width="2.4" stroke-linejoin="round"/><path d="M5 31 32 7 59 31" fill="none" stroke="#c77f98" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 47c-3-3-13-8-10-14 2-4 8-4 10 1 2-5 8-5 10-1 3 6-7 11-10 14z" fill="#df94ae"/></svg></div><div><div class="brand-name">우리 집 ♡</div><div class="brand-sub">매일매일, 사랑을 한 스푼 ♡</div></div></div><nav class="main-tabs" aria-label="화면 선택"><button type="button" class="tab active" data-view="home" aria-pressed="true">🏠 <span>우리 집</span></button><button type="button" class="tab" data-view="mission" aria-pressed="false"><span id="missionNavTitle">☀️ 아침 미션</span><small id="missionNavCount">0/4</small></button><button type="button" class="tab" data-view="album" aria-pressed="false">🎀 <span>스티커북</span><small id="albumNavCount">0장</small></button></nav><div class="tools"><button class="small-btn talk-btn" id="talkOpen" aria-haspopup="dialog" aria-label="가족 톡과 가족 전화 열기">💬 <span class="talk-long">가족 </span>톡·전화<span class="talk-badge" id="talkBadge" hidden>0</span></button><button class="small-btn pick-btn" id="playPickOpen" aria-haspopup="dialog" aria-label="심심할 때 뽑기 열기"><span class="pick-die" aria-hidden="true">🎲</span><span class="pick-long">심심할 때 </span>뽑기</button><button class="small-btn study-btn" id="dailyStudyOpen" aria-haspopup="dialog" aria-label="오늘의 속담 또는 한자 보기">📖 오늘의 속담</button><button class="small-btn admin-btn" id="adminOpen" aria-haspopup="dialog" aria-label="관리 메뉴 열기">⚙️ 관리</button></div></header><section id="missionWeather" aria-label="현재 시각과 춘천 우두동 날씨" class="mission-weather" hidden>
 <div class="strip-clock"><div id="stripDate">날짜 확인 중</div><div id="stripTime">--:--</div></div>
 <div class="strip-day strip-today"><div class="strip-day-head"><strong>오늘</strong><span id="stripD0"></span><span>춘천 우두동</span></div><div class="strip-main"><span class="strip-icon" id="stripI0">☁️</span><div><div class="strip-condition" id="stripW0">정보 없음</div><div class="strip-current" id="stripC0">현재 --°</div></div></div><div class="strip-stats"><span class="strip-high">최고 <b id="stripHi0">--°</b></span><span class="strip-low">최저 <b id="stripLo0">--°</b></span><span id="stripR0">강수 --%</span></div></div>
 <div class="strip-day strip-tomorrow"><div class="strip-day-head"><strong>내일</strong><span id="stripD1"></span></div><div class="strip-main"><span class="strip-icon" id="stripI1">☁️</span><div class="strip-condition" id="stripW1">정보 없음</div></div><div class="strip-stats"><span class="strip-high">최고 <b id="stripHi1">--°</b></span><span class="strip-low">최저 <b id="stripLo1">--°</b></span><span id="stripR1">강수 --%</span></div></div>
@@ -687,6 +687,40 @@ body.night .talk-toast{display:none!important}
 @keyframes time-popup-in{from{opacity:0;transform:translateY(16px) scale(.93)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#timePopup[open]{animation:none}}
 @media(orientation:landscape) and (max-height:440px){#timePopup{padding:14px 20px 16px;border-radius:20px}#timePopup .time-popup-spark{display:none}#timePopup h2{font-size:21px;margin-bottom:6px}#timePopup p{font-size:15px;margin-bottom:12px}#timePopup .time-popup-ok{min-height:44px;font-size:16px}}
+
+/* ── 🎲 심심할 때 뽑기 ── */
+.pick-btn{display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;background:#fff8e8;border-color:#efd5ae;color:#8a5a2e;box-shadow:0 2px 0 #f2e3cb}
+.pick-btn:active{background:#ffefd4}
+.pick-btn .pick-die{display:inline-block;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;animation:pick-die-wiggle 3.2s ease-in-out infinite}
+@keyframes pick-die-wiggle{0%,86%,100%{transform:none}90%{transform:rotate(-16deg) scale(1.06)}94%{transform:rotate(14deg) scale(1.06)}}
+#playPick{position:fixed;inset:0;margin:auto;width:min(620px,calc(100vw - 20px));max-height:calc(100dvh - 16px);overflow:auto;overscroll-behavior:contain;padding:clamp(12px,2.2vw,19px) clamp(13px,2.2vw,22px) clamp(11px,1.8vw,16px);border:none;border-radius:26px;background:radial-gradient(circle at 50% 0,#fffdf8 0,#fff1f6 46%,#f6ecfb 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;text-align:center;font-family:inherit}
+#playPick::backdrop{background:#4b2f3e5c}
+#playPick[open]{animation:time-popup-in .3s cubic-bezier(.2,.9,.3,1.18) both}
+#playPick .pick-kicker{display:block;font-size:clamp(12px,2.2vw,15px);font-weight:900;letter-spacing:.02em;color:#b4638a;margin:0 0 6px}
+#playPick .pick-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 9px}
+#playPick .pick-chip{min-height:30px;border:1.5px solid #ecd3e0;border-radius:99px;background:#fffdfb;color:#95637c;font-family:inherit;font-weight:850;font-size:clamp(11.5px,1.85vw,14px);line-height:1.12;letter-spacing:-.01em;padding:4px 10px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#playPick .pick-chip[aria-pressed="true"]{background:#f9dce7;border-color:#d38ba5;color:#66364c;box-shadow:0 2px 0 #eed3de}
+#playPick .pick-card{margin:0;padding:clamp(11px,2.4vh,18px) clamp(11px,2vw,17px) clamp(12px,2.6vh,19px);border-radius:22px;background:#fffdfb;border:2px dashed #e7c4d4;box-shadow:0 4px 0 #f4e3ea,inset 0 0 0 5px #fffdfd}
+#playPick .pick-badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#fff0d9;border:1.5px solid #f0d0a0;color:#8a5c22;font-size:clamp(12px,2vw,15px);font-weight:900;letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
+#playPick .pick-card[data-area="make"] .pick-badge{background:#fff0d9;border-color:#f0d0a0;color:#8a5c22}
+#playPick .pick-card[data-area="think"] .pick-badge{background:#e8f2fd;border-color:#b9d3ee;color:#3f6a92}
+#playPick .pick-card[data-area="imagine"] .pick-badge{background:#f1e8fd;border-color:#d4c0ee;color:#6f4f9c}
+#playPick .pick-card[data-area="observe"] .pick-badge{background:#e6f6ec;border-color:#b3ddc3;color:#3d7852}
+#playPick .pick-card[data-area="body"] .pick-badge{background:#fde8f1;border-color:#f0bcd2;color:#a3476c}
+#playPick .pick-text{margin:9px 0 0;font-size:clamp(21px,4.2vw,33px);line-height:1.34;font-weight:900;color:#7b3f60;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;animation:pick-text-in .42s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes pick-text-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+#playPick .pick-btns{display:flex;gap:7px;margin-top:10px}
+#playPick .pick-btns button{flex:1;min-height:48px;border:none;border-radius:15px;font-family:inherit;font-weight:900;font-size:clamp(13px,2.3vw,17px);letter-spacing:-.02em;cursor:pointer;padding:0 6px;white-space:nowrap}
+#playPick .pick-speak{background:#fff;border:2px solid #e7b7c9;color:#9a4767;box-shadow:0 3px 0 #f0dae2}
+#playPick .pick-speak:active{transform:translateY(2px);box-shadow:0 1px 0 #f0dae2}
+#playPick .pick-again{flex:1.12;background:#ffe9c9;border:2px solid #f0c894;color:#8a5a1e;box-shadow:0 3px 0 #f6e1c4}
+#playPick .pick-again:active{transform:translateY(2px);box-shadow:0 1px 0 #f6e1c4}
+#playPick .pick-close{flex:.72;background:#b96382;color:#fff;box-shadow:0 4px 0 #9c4b69}
+#playPick .pick-close:active{transform:translateY(2px);box-shadow:0 2px 0 #9c4b69}
+#playPick button:focus-visible{outline:3px solid #7b3f60;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){#playPick[open],#playPick .pick-text,.pick-btn .pick-die{animation:none}}
+@media(orientation:landscape) and (max-width:1000px){#shell>header .pick-btn .pick-long{display:none}}
+
 </style>
 <dialog id="timePopup" class="time-popup" aria-labelledby="timePopupTitle" aria-describedby="timePopupMsg"><span class="time-popup-spark" aria-hidden="true">✦ ✿ ✦</span><h2 id="timePopupTitle">🎒 8시 30분이에요!</h2><p id="timePopupMsg">지아야, 이제 유치원 출발할 시간이에요 ✨</p><button type="button" class="time-popup-ok" id="timePopupOk" autofocus>확인</button></dialog>
 <dialog id="dailyStudy" class="study-popup" aria-label="오늘의 속담">
@@ -698,6 +732,16 @@ body.night .talk-toast{display:none!important}
 <p class="study-words" id="studyWords" hidden></p>
 <div class="study-btns"><button type="button" class="study-speak" id="studySpeak">🔊 읽어주기</button><button type="button" class="study-replay" id="studyReplay">↻ 다시 보기</button><button type="button" class="study-close" id="studyClose" autofocus>닫기</button></div>
 <a class="study-video" id="studyVideo" href="https://www.youtube.com/" target="_blank" rel="noopener">🎬 짧은 영상 더 보기</a>
+</dialog>
+
+<dialog id="playPick" aria-label="심심할 때 뽑기">
+<span class="pick-kicker" id="pickKicker">🎲 심심할 때 뽑기</span>
+<div class="pick-chips" id="pickChips" role="group" aria-label="놀이 영역 고르기"></div>
+<div class="pick-card" id="pickCard" data-area="make">
+<span class="pick-badge" id="pickBadge">🎨 만들기 · 꾸미기</span>
+<p class="pick-text" id="pickText" aria-live="polite">🎲 무엇을 해 볼까?</p>
+</div>
+<div class="pick-btns"><button type="button" class="pick-speak" id="pickSpeak">🔊 읽어 주기</button><button type="button" class="pick-again" id="pickAgain" autofocus>🎲 다른 놀이 뽑기</button><button type="button" class="pick-close" id="pickClose">닫기</button></div>
 </dialog>
 
 <dialog id="talkPanel" aria-label="가족 톡과 가족 전화">
@@ -2064,6 +2108,189 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
  setInterval(()=>{if(!dialog.open)paint()},30000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)paint()});
  window.jiaDailyStudy={pick:todayPick,open:open,close:close,replay:replay,speech:()=>speechOf(todayPick()),story:()=>storyOf(todayPick()),video:()=>videoURL(todayPick()),proverbs:PROVERBS,hanja:HANJA,dayNumber:dayNumber,label:p=>labelOf(p||todayPick()),speechOf:speechOf};
+})();
+</script>
+<script>
+/* ---------- 🎲 심심할 때 뽑기 ---------- */
+window.jiaPlayPick=(function(){
+ 'use strict';
+ const q=id=>document.getElementById(id);
+ const AREAS=[
+  {key:'make',label:'🎨 만들기 · 꾸미기',chip:'🎨 만들기',say:'만들기 꾸미기'},
+  {key:'think',label:'💡 생각 · 수수께끼',chip:'💡 생각',say:'생각 수수께끼'},
+  {key:'imagine',label:'🎭 상상 · 역할놀이',chip:'🎭 상상',say:'상상 역할놀이'},
+  {key:'observe',label:'👀 관찰 · 탐구',chip:'👀 관찰',say:'관찰 탐구'},
+  {key:'body',label:'🤸 몸 · 마음 · 일상',chip:'🤸 몸·마음',say:'몸과 마음'}
+ ];
+ const PLAYS={
+  make:[
+   "휴지심·빈 상자로 인형 침대나 미니 집 만들기",
+   "종이컵 쌓아 성 만들고 인형 왕국 꾸미기",
+   "색종이로 작은 미니북(8칸 책) 접어 나만의 동화책 만들기",
+   "이면지 구겨서 테이프로 공·왕관·마법봉 만들기",
+   "엄마 몰래 문 앞에 숨겨 둘 비밀 응원 편지·선물 만들기",
+   "양말이나 손수건으로 인형 이불·옷 만들어 입히기",
+   "빨대·클레이로 튼튼한 다리나 탑 세우기",
+   "빈 페트병에 단추·쌀알 넣어 마라카스 악기 만들기",
+   "단추·스티커·색종이로 내 이름 첫 글자 액자 꾸미기",
+   "색연필로 종이 인형과 갈아입힐 옷 3벌 그려 오리기",
+   "테이프로 책상이나 바닥에 미니 자동차·인형 길 만들기",
+   "포스트잇 한 장마다 다른 표정 그려 감정 카드 만들기",
+   "과자 상자로 내 보물 비밀 금고 만들기",
+   "동그라미·세모·네모 도형만 오려 붙여서 로봇·동물 만들기",
+   "동그란 종이에 오늘 저녁 먹고 싶은 피자 토핑 그리기",
+   "털실이나 끈으로 지그재그 거미줄 만들어 인형 구출 놀이",
+   "종이비행기 3종류 접어서 어느 게 제일 잘 나나 비교하기",
+   "손바닥 본떠서 공룡·공작새·나무로 변신시켜 꾸미기",
+   "빈 통 뚜껑에 사인펜 칠해 도장처럼 찍어 패턴 그림 그리기",
+   "우리 가족 한 명씩 닮은 종이 줄 장식 만들어 걸기"
+  ],
+  think:[
+   "방 안에서 '동그란 것 10개' 찾아서 한자리에 모아 보기",
+   "방 안에서 '빨강·노랑·초록' 무지개 색깔 물건 하나씩 찾기",
+   "장난감이나 책 크기 순서대로(작은 것→큰 것) 줄 세우기",
+   "인형들을 비슷한 종류(동물/사람/탈것)끼리 3팀으로 나누기",
+   "엄마한테 낼 3글자 수수께끼 3개 공책에 적어 두기",
+   "끝말잇기 혼자 10개 이어 쓰기 (그림으로 그려도 OK)",
+   "주사위 두 개 던져서 나온 숫자 더하기 5번 도전",
+   "시계 바늘 보고 지금 몇 시 몇 분인지 공책에 그려 보기",
+   "집에 있는 물건 5개 손으로 들어 보고 무거운 순서대로 줄 세우기",
+   "어제랑 오늘 달라진 점 3가지 찾아 적기",
+   "블록이나 바둑돌로 '빨강-파랑-빨강-파랑' 규칙 줄 만들기",
+   "거울 보고 오른손·왼손 안 헷갈리게 대칭 그림 그리기",
+   "물건 하나(예: 숟가락)의 색다른 쓰임새 3가지 상상해 적기",
+   "내가 좋아하는 음식 5가지 고르고 1~5등 이유 적어 보기",
+   "거실이나 내 방 지도 그려서 '보물 숨긴 곳 X 표시' 하기",
+   "자음 ㄱ, ㄴ, ㄷ으로 시작하는 단어 각각 3개씩 찾아 적기",
+   "숫자 1부터 20까지 숨은그림찾기처럼 그려서 엄마한테 내기",
+   "'만약 내가 하루 동안 개미가 된다면?' 할 일 3가지 적기",
+   "블록 몇 개로 똑같은 모양 2개 만들어 '거울 쌍둥이' 세우기",
+   "장난감 가게 주인 되어 인형마다 가격표(100원~1000원) 붙이기"
+  ],
+  imagine:[
+   "인형들 앉혀 놓고 '지아 선생님' 되어 한글·노래 가르쳐 주기",
+   "인형 병원에 아픈 인형 3명 데려와 진찰하고 반창고 붙이기",
+   "카페 사장님 되어 메뉴판 그리고 인형 손님 주문받기",
+   "4컷 만화 그리기: 인형이 주인공인 짧은 모험 이야기 만들기",
+   "귓속말 아나운서: 오늘 우리 집 날씨랑 뉴스 조용히 방송하기",
+   "소파나 텐트를 '비밀 동굴'로 꾸며 탐험가 놀이하기",
+   "동물 움직임·입모양 흉내 내며 조용한 숲속 동물원 놀이하기",
+   "마법사 되어 연필 지팡이로 집안 물건에 착한 마법 걸기",
+   "미용실 놀이: 인형 머리 예쁘게 빗겨 주고 핀 꽂아 꾸며 주기",
+   "도서관 사서 놀이: 책 5권 골라 '오늘의 추천 책' 전시하기",
+   "무대 가수 놀이: 좋아하는 하츄핑·동요 조용히 립싱크 댄스 연습",
+   "요리사 놀이: 장난감 그릇·종이 음식으로 엄마 생일상 차려 두기",
+   "탐정 놀이: 동그란 종이 돋보기 들고 집안 비밀 단서 찾기",
+   "우주비행사 놀이: 베개·이불로 우주선 만들고 달나라 착륙 상상하기",
+   "사진작가 놀이: 종이 카메라 만들어 예쁜 인형·풍경 구도 잡기",
+   "인형 극장: 책상 뒤에서 인형 목소리 바꿔 가며 연극하기",
+   "미래의 나 그리기: 20살이 된 내 모습 상상해서 그려 보기",
+   "그림책 결말 바꾸기: 읽은 동화책 마지막 장면 새로 그리기",
+   "감정을 색깔로 그리기: '신날 때 색, 속상할 때 색' 자유롭게 칠하기",
+   "서윤이에게 들려줄 '지아 언니의 자장가' 가사 지어 보기"
+  ],
+  observe:[
+   "창밖 구름 1분 동안 가만히 보고 무슨 모양 닮았는지 그리기",
+   "손거울로 내 얼굴 자세히 보고 속눈썹까지 자화상 그리기",
+   "투명 컵에 물 담아 숟가락 넣으면 휘어 보이는 거 관찰하기",
+   "집 안 화분이나 냉장고 자석 자세히 보고 똑같이 세밀화 그리기",
+   "손가락에 사인펜 살짝 묻혀 지문 도장 찍고 동물 얼굴 그리기",
+   "스탠드나 햇빛에 손가락 비춰 그림자 동물(강아지·새) 만들기",
+   "눈 감고 손으로만 만져서 장난감 5개 이름 맞히기",
+   "집 안에서 들리는 소리 3가지(시계, 냉장고, 바람 등) 귀 기울여 적기",
+   "얼음 한 조각 접시에 두고 얼마나 빨리 녹나 지켜보기",
+   "책 1권에서 '동물'이나 '웃는 얼굴' 몇 번 나오는지 세어 보기",
+   "내 옷이나 양말에서 똑같은 무늬·글자 찾아보기",
+   "자로 내 손·발·연필·인형 길이 재서 누가 제일 긴지 비교하기",
+   "시계 초침 보면서 '1분 동안 조용히 숨 고르기' 성공하기",
+   "색연필·사인펜 전부 꺼내서 비슷한 색끼리 무지개 순으로 정리하기",
+   "동전이나 나뭇잎 위에 종이 대고 색연필로 문질러 본뜨기",
+   "유리창에 입김 호~ 불어서 그림 그렸다 사라지는 거 구경하기",
+   "동화책 속 주인공이 입은 옷과 표정 거울 보고 따라 해 보기",
+   "어제 읽은 책 표지만 보고 줄거리 혼자 3문장으로 말해 보기",
+   "우리 집에서 제일 부드러운 것, 제일 딱딱한 것 하나씩 찾아 비교하기",
+   "가슴에 손 대고 콩콩 뛰는 내 심장 소리 10번 세어 보기"
+  ],
+  body:[
+   "바닥에 쿠션·책 놓아 '용암 건너기' 징검다리(발끝으로 조용히!)",
+   "풍선이나 얇은 스카프 바닥에 안 떨어지게 10번 톡톡 치기",
+   "한 발로 서서 10초 버티기 (오른발, 왼발 번갈아 도전!)",
+   "이불이나 수건 반듯하게 네모로 접어 놓기 대결",
+   "내 책상·필통 연필 깎고 제자리에 예쁘게 줄 세우기",
+   "제자리에서 조용히 균형 잡기 체조(나무 자세·비행기 자세) 3가지",
+   "엄마 나올 때까지 미소 짓고 있다가 깜짝 놀래키기 표정 놀이",
+   "인형들 줄 세워 두고 부드럽게 토닥토닥 재워 주기",
+   "내일 입을 내 옷이랑 양말 미리 골라서 머리맡에 예쁘게 놓기",
+   "눈 감고 두 팔 벌려 코끝에 손가락 정확히 대 보기",
+   "가벼운 인형 머리 위에 올리고 안 떨어뜨리게 다섯 걸음 걷기",
+   "오늘 내가 잘한 일 1가지, 내일 해 보고 싶은 일 1가지 적기",
+   "코로 꽃향기 맡듯 숨 들이마시고 입으로 촛불 끄듯 3번 내쉬기",
+   "고양이 자세·기지개 쭉 펴며 키 크기 스트레칭하기",
+   "내 애착 인형한테 오늘 있었던 속상하거나 기뻤던 일 조용히 말하기",
+   "엄마·아빠·동생한테 줄 '안아주기 쿠폰' 3장 만들어 놓기",
+   "방에 굴러다니는 내 물건 5개 제자리에 돌려놓기",
+   "오디오북이나 잔잔한 음악 들으며 누워서 구름 여행 상상하기",
+   "양손으로 가위바위보 다르게 내기 연습하기",
+   "오늘 놀이 끝낸 뒤 '내가 만든 것 전시대' 책상 한쪽에 예쁘게 진열하기"
+  ]
+ };
+ const ALL=[];
+ for(const a of AREAS)for(const t of PLAYS[a.key])ALL.push({area:a.key,text:t});
+ const dialog=q('playPick'),cardEl=q('pickCard'),badgeEl=q('pickBadge'),textEl=q('pickText'),chipsEl=q('pickChips'),
+       openBtn=q('playPickOpen'),againEl=q('pickAgain'),speakEl=q('pickSpeak'),closeEl=q('pickClose');
+ if(!dialog||!cardEl||!openBtn||!chipsEl)return {open:function(){},close:function(){},count:ALL.length,plays:PLAYS};
+ let areaKey='all',current=null;
+ function areaOf(k){for(const a of AREAS)if(a.key===k)return a;return AREAS[0]}
+ function pool(){return areaKey==='all'?ALL:ALL.filter(p=>p.area===areaKey)}
+ function draw(){
+  const list=pool();if(!list.length)return current;
+  let p=list[Math.floor(Math.random()*list.length)];
+  if(list.length>1&&current){let g=0;while(p.area===current.area&&p.text===current.text&&g<40){p=list[Math.floor(Math.random()*list.length)];g++}}
+  current=p;return p;
+ }
+ function paint(p){
+  if(!p)return;
+  const a=areaOf(p.area);
+  cardEl.dataset.area=p.area;
+  badgeEl.textContent=a.label;
+  textEl.textContent=p.text;
+  try{textEl.style.animation='none';void textEl.offsetWidth;textEl.style.animation=''}catch(e){}
+  dialog.setAttribute('aria-label','심심할 때 뽑기 · '+a.label);
+  textEl.setAttribute('aria-live','polite');
+ }
+ function speechOf(p){if(!p)return '';const a=areaOf(p.area);return a.say+' 놀이! '+p.text}
+ function speak(p){try{if(typeof window.jiaSpeak==='function')window.jiaSpeak(speechOf(p||current||draw()))}catch(e){}}
+ function fresh(){
+  const p=draw();paint(p);speak(p);return p;
+ }
+ function open(){
+  if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}
+  fresh();
+  try{againEl.focus({preventScroll:true})}catch(e){try{againEl.focus()}catch(_){}}
+ }
+ function close(){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}
+ function buildChips(){
+  const items=[{key:'all',chip:'전체'}].concat(AREAS);
+  chipsEl.innerHTML='';
+  for(const it of items){
+   const b=document.createElement('button');
+   b.type='button';b.className='pick-chip';b.dataset.key=it.key;b.textContent=it.chip;
+   b.setAttribute('aria-pressed',String(it.key===areaKey));
+   b.addEventListener('click',()=>{
+    areaKey=it.key;
+    for(const c of chipsEl.children)c.setAttribute('aria-pressed',String(c.dataset.key===areaKey));
+    fresh();
+   });
+   chipsEl.append(b);
+  }
+ }
+ if(openBtn)openBtn.addEventListener('click',open);
+ if(againEl)againEl.addEventListener('click',()=>fresh());
+ if(speakEl)speakEl.addEventListener('click',()=>speak());
+ if(closeEl)closeEl.addEventListener('click',close);
+ dialog.addEventListener('close',()=>{try{openBtn.focus({preventScroll:true})}catch(e){}});
+ buildChips();
+ return {open:open,close:close,draw:draw,pick:()=>current,speech:()=>speechOf(current),count:ALL.length,plays:PLAYS,areas:AREAS};
 })();
 </script>
 <script>
