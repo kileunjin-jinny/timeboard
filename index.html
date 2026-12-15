@@ -757,7 +757,7 @@ body.night .talk-toast{display:none!important}
 @media(orientation:landscape) and (max-width:1000px){#shell>header .pick-btn .pick-long{display:none}}
 
 /* ── ⭐ 지아 놀이 별점 기록 (관리) ── */
-#ratingPanel{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 14px));height:auto;max-height:calc(100dvh - 16px);padding:0;border:none;border-radius:24px;background:linear-gradient(180deg,#fffafc 0%,#fff2f7 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;font-family:inherit;overflow:hidden}
+#ratingPanel{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 14px));height:fit-content;max-height:calc(100dvh - 16px);padding:0;border:none;border-radius:24px;background:linear-gradient(180deg,#fffafc 0%,#fff2f7 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;font-family:inherit;overflow:hidden}
 #ratingPanel[open]{display:flex;flex-direction:column}
 #ratingPanel::backdrop{background:#4b2f3e5c}
 #ratingPanel .rate-head{display:flex;align-items:center;gap:7px;padding:9px 11px;background:#fde8ef;border-bottom:1.5px solid #f6d6e2;flex:none}
@@ -768,7 +768,7 @@ body.night .talk-toast{display:none!important}
 #ratingPanel .rate-sorts{flex:none;display:flex;gap:6px;padding:8px 12px 7px}
 #ratingPanel .rate-sort{flex:1;min-height:36px;border-radius:12px;border:1.5px solid #ecd3e0;background:#fffdfb;color:#95637c;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer}
 #ratingPanel .rate-sort[aria-pressed="true"]{background:#f9dce7;border-color:#d38ba5;color:#66364c;box-shadow:0 2px 0 #eed3de}
-#ratingPanel .rate-list{flex:1;min-height:60px;max-height:min(50vh,360px);overflow:auto;overscroll-behavior:contain;padding:2px 10px 8px;display:flex;flex-direction:column;gap:5px}
+#ratingPanel .rate-list{flex:0 1 auto;min-height:60px;max-height:min(50vh,360px);overflow:auto;overscroll-behavior:contain;padding:2px 10px 8px;display:flex;flex-direction:column;gap:5px}
 #ratingPanel .rate-row{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:13px;background:#fffdfb;border:1px solid #f1dde6}
 #ratingPanel .rate-stars{flex:none;font-size:14px;letter-spacing:-1.5px;white-space:nowrap;color:#d98a2b;line-height:1.5;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
 #ratingPanel .rate-main{flex:1;min-width:0}
