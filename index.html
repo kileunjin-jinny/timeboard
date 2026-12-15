@@ -665,6 +665,10 @@ body.night .talk-toast{display:none!important}
   <p class="admin-info">지아 화면에 뜨는 팝업 알림이에요. 알림음(차임벨)이 울린 뒤 안내 문구를 소리 내어 읽어 줘요. 실제 알림은 마감 시간(기본 8:30 · 21:00)에 어떤 화면에서든 하루 한 번 떠요.</p>
   <div class="admin-btns"><button type="button" class="small-btn" id="previewTime0830">🌅 8:30 유치원 출발</button><button type="button" class="small-btn" id="previewTime2100">🌙 9:00 잘 시간</button></div>
  </section>
+ <section class="admin-group"><h3>⭐ 지아 놀이 별점 기록</h3>
+  <p class="admin-info" id="adminRatingInfo">지아가 뽑기 놀이에 준 별점이 쌓여요. 별점 높은 순·최근 순으로 보고, 파일로 백업하거나 초기화할 수 있어요.</p>
+  <div class="admin-btns"><button type="button" class="small-btn" id="adminRatingOpen">⭐ 별점 기록 보기</button></div>
+ </section>
  <section class="admin-group"><h3>기록 백업</h3>
   <p class="admin-info">할 일과 스티커를 파일로 저장해 두고, 기기를 바꾸거나 새로 설치했을 때 다시 불러올 수 있어요.</p>
   <div class="admin-btns"><button type="button" class="small-btn" id="backupSave">⬇️ 백업 저장</button><button type="button" class="small-btn" id="backupLoad">⬆️ 백업 불러오기</button></div>
@@ -700,7 +704,12 @@ body.night .talk-toast{display:none!important}
 #playPick .pick-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:0 0 9px}
 #playPick .pick-chip{min-height:30px;border:1.5px solid #ecd3e0;border-radius:99px;background:#fffdfb;color:#95637c;font-family:inherit;font-weight:850;font-size:clamp(11.5px,1.85vw,14px);line-height:1.12;letter-spacing:-.01em;padding:4px 10px;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #playPick .pick-chip[aria-pressed="true"]{background:#f9dce7;border-color:#d38ba5;color:#66364c;box-shadow:0 2px 0 #eed3de}
-#playPick .pick-card{margin:0;padding:clamp(11px,2.4vh,18px) clamp(11px,2vw,17px) clamp(12px,2.6vh,19px);border-radius:22px;background:#fffdfb;border:2px dashed #e7c4d4;box-shadow:0 4px 0 #f4e3ea,inset 0 0 0 5px #fffdfd}
+#playPick .pick-chip:disabled{opacity:.55;cursor:default}
+#playPick .pick-stage{position:relative}
+#playPick .pick-card{margin:0;padding:clamp(11px,2.4vh,18px) clamp(11px,2vw,17px) clamp(12px,2.6vh,19px);border-radius:22px;background:#fffdfb;border:2px dashed #e7c4d4;box-shadow:0 4px 0 #f4e3ea,inset 0 0 0 5px #fffdfd;transition:opacity .16s ease}
+#playPick .pick-card.spinning{border-style:solid;border-color:#e3b3c8;opacity:.94}
+#playPick .pick-card.landed{animation:pick-land .55s cubic-bezier(.2,1.45,.4,1) both}
+@keyframes pick-land{0%{transform:scale(.965)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
 #playPick .pick-badge{display:inline-block;padding:4px 12px;border-radius:99px;background:#fff0d9;border:1.5px solid #f0d0a0;color:#8a5c22;font-size:clamp(12px,2vw,15px);font-weight:900;letter-spacing:-.01em;line-height:1.3;white-space:nowrap}
 #playPick .pick-card[data-area="make"] .pick-badge{background:#fff0d9;border-color:#f0d0a0;color:#8a5c22}
 #playPick .pick-card[data-area="think"] .pick-badge{background:#e8f2fd;border-color:#b9d3ee;color:#3f6a92}
@@ -709,8 +718,21 @@ body.night .talk-toast{display:none!important}
 #playPick .pick-card[data-area="body"] .pick-badge{background:#fde8f1;border-color:#f0bcd2;color:#a3476c}
 #playPick .pick-text{margin:9px 0 0;font-size:clamp(21px,4.2vw,33px);line-height:1.34;font-weight:900;color:#7b3f60;letter-spacing:-.03em;word-break:keep-all;overflow-wrap:anywhere;animation:pick-text-in .42s cubic-bezier(.2,.9,.3,1.25) both}
 @keyframes pick-text-in{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+#playPick .pick-card.spinning .pick-text{animation:none;opacity:.86;color:#94627f;filter:blur(.3px)}
+#playPick .pick-confetti{position:absolute;inset:-6px 0 0;pointer-events:none;overflow:visible;z-index:3}
+#playPick .pick-confetti i{position:absolute;top:0;left:0;font-style:normal;line-height:1;font-size:clamp(13px,2.2vw,19px);animation:pick-fall 1.3s cubic-bezier(.25,.6,.5,1) forwards}
+@keyframes pick-fall{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.5)}14%{opacity:1}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,110px)) rotate(var(--rot,200deg)) scale(1.05)}}
+#playPick .pick-rating{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 8px;margin-top:9px;min-height:34px}
+#playPick .pick-ask{font-size:clamp(12.5px,2.1vw,15px);font-weight:900;color:#a4668a;letter-spacing:-.01em}
+#playPick .pick-stars{display:flex;gap:1px}
+#playPick .pick-star{border:none;background:none;padding:0 1px;font-size:clamp(21px,3.5vw,29px);line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif;filter:grayscale(.55) opacity(.62);transition:transform .12s ease,filter .12s ease}
+#playPick .pick-star[aria-pressed="true"]{filter:none;transform:scale(1.04)}
+#playPick .pick-star.pop{animation:pick-star-pop .34s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pick-star-pop{0%{transform:scale(.7) rotate(-8deg)}60%{transform:scale(1.3) rotate(4deg)}100%{transform:scale(1.04)}}
+#playPick .pick-score{font-size:clamp(11.5px,1.9vw,13.5px);font-weight:850;color:#8a5b74;line-height:1.3}
 #playPick .pick-btns{display:flex;gap:7px;margin-top:10px}
 #playPick .pick-btns button{flex:1;min-height:48px;border:none;border-radius:15px;font-family:inherit;font-weight:900;font-size:clamp(13px,2.3vw,17px);letter-spacing:-.02em;cursor:pointer;padding:0 6px;white-space:nowrap}
+#playPick .pick-btns button:disabled{opacity:.6}
 #playPick .pick-speak{background:#fff;border:2px solid #e7b7c9;color:#9a4767;box-shadow:0 3px 0 #f0dae2}
 #playPick .pick-speak:active{transform:translateY(2px);box-shadow:0 1px 0 #f0dae2}
 #playPick .pick-again{flex:1.12;background:#ffe9c9;border:2px solid #f0c894;color:#8a5a1e;box-shadow:0 3px 0 #f6e1c4}
@@ -718,9 +740,49 @@ body.night .talk-toast{display:none!important}
 #playPick .pick-close{flex:.72;background:#b96382;color:#fff;box-shadow:0 4px 0 #9c4b69}
 #playPick .pick-close:active{transform:translateY(2px);box-shadow:0 2px 0 #9c4b69}
 #playPick button:focus-visible{outline:3px solid #7b3f60;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){#playPick[open],#playPick .pick-text,.pick-btn .pick-die{animation:none}}
+@media(prefers-reduced-motion:reduce){#playPick[open],#playPick .pick-text,#playPick .pick-card.landed,#playPick .pick-star.pop,#playPick .pick-confetti i,.pick-btn .pick-die{animation:none!important}#playPick .pick-card.spinning .pick-text{filter:none}}
+@media(orientation:landscape) and (max-height:560px){
+ #playPick{padding:9px 15px 10px;border-radius:20px;width:min(600px,calc(100vw - 14px))}
+ #playPick .pick-kicker{font-size:11px;margin-bottom:3px}
+ #playPick .pick-chips{margin-bottom:5px;gap:4px}
+ #playPick .pick-chip{min-height:25px;font-size:11px;padding:3px 8px}
+ #playPick .pick-card{padding:7px 10px 9px;border-radius:16px}
+ #playPick .pick-text{font-size:clamp(17px,3.3vw,23px);margin-top:5px;line-height:1.28}
+ #playPick .pick-badge{font-size:11.5px;padding:3px 9px}
+ #playPick .pick-rating{margin-top:5px;min-height:28px}
+ #playPick .pick-star{font-size:21px}
+ #playPick .pick-btns{margin-top:6px}
+ #playPick .pick-btns button{min-height:40px;font-size:13.5px;border-radius:13px}
+}
 @media(orientation:landscape) and (max-width:1000px){#shell>header .pick-btn .pick-long{display:none}}
 
+/* ── ⭐ 지아 놀이 별점 기록 (관리) ── */
+#ratingPanel{position:fixed;inset:0;margin:auto;width:min(660px,calc(100vw - 14px));height:min(640px,calc(100dvh - 16px));max-height:calc(100dvh - 16px);padding:0;border:none;border-radius:24px;background:linear-gradient(180deg,#fffafc 0%,#fff2f7 100%);box-shadow:0 18px 52px #6b3d5540;color:#5d374b;font-family:inherit;overflow:hidden}
+#ratingPanel[open]{display:flex;flex-direction:column}
+#ratingPanel::backdrop{background:#4b2f3e5c}
+#ratingPanel .rate-head{display:flex;align-items:center;gap:7px;padding:9px 11px;background:#fde8ef;border-bottom:1.5px solid #f6d6e2;flex:none}
+#ratingPanel .rate-title{flex:1;min-width:0;font-size:clamp(15px,2.2vw,19px);font-weight:900;color:#8a4463;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ratingPanel .rate-icon{flex:none;width:34px;height:34px;border-radius:99px;border:1.5px solid #e9bccd;background:#fff;color:#8a4463;font-size:15px;font-weight:900;display:grid;place-items:center;line-height:1;cursor:pointer}
+#ratingPanel .rate-icon:active{background:#fce5ed}
+#ratingPanel .rate-summary{flex:none;margin:0;padding:8px 13px 0;font-size:13px;font-weight:850;color:#95607c;line-height:1.45}
+#ratingPanel .rate-sorts{flex:none;display:flex;gap:6px;padding:8px 12px 7px}
+#ratingPanel .rate-sort{flex:1;min-height:36px;border-radius:12px;border:1.5px solid #ecd3e0;background:#fffdfb;color:#95637c;font-family:inherit;font-weight:900;font-size:13px;cursor:pointer}
+#ratingPanel .rate-sort[aria-pressed="true"]{background:#f9dce7;border-color:#d38ba5;color:#66364c;box-shadow:0 2px 0 #eed3de}
+#ratingPanel .rate-list{flex:1;min-height:60px;overflow:auto;overscroll-behavior:contain;padding:2px 10px 8px;display:flex;flex-direction:column;gap:5px}
+#ratingPanel .rate-row{display:flex;align-items:flex-start;gap:8px;padding:7px 10px;border-radius:13px;background:#fffdfb;border:1px solid #f1dde6}
+#ratingPanel .rate-stars{flex:none;font-size:14px;letter-spacing:-1.5px;white-space:nowrap;color:#d98a2b;line-height:1.5;font-family:'Noto Color Emoji','Apple Color Emoji','Segoe UI Emoji',sans-serif}
+#ratingPanel .rate-main{flex:1;min-width:0}
+#ratingPanel .rate-name{display:block;font-size:13.5px;font-weight:850;color:#6b4055;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
+#ratingPanel .rate-meta{display:block;font-size:11.5px;font-weight:750;color:#a1798c;margin-top:2px}
+#ratingPanel .rate-empty{margin:18px 10px;text-align:center;font-size:13px;font-weight:800;color:#a1798c;line-height:1.6}
+#ratingPanel .rate-foot{flex:none;display:flex;gap:7px;padding:8px 12px 6px;border-top:1px dashed #f2d6e1;background:#fff6fa}
+#ratingPanel .rate-btn{flex:1;min-height:44px;border-radius:13px;border:1.5px solid #e9bccd;background:#fff;color:#8a4463;font-family:inherit;font-weight:900;font-size:13.5px;padding:0 6px;cursor:pointer}
+#ratingPanel .rate-btn:active{background:#fce5ed}
+#ratingPanel .rate-btn.danger{border-color:#eab8b8;color:#a8442f;background:#fff7f5}
+#ratingPanel .rate-note{margin:0;padding:0 13px 9px;font-size:11.5px;font-weight:800;color:#9a6a7e;line-height:1.4;background:#fff6fa;min-height:0}
+#ratingPanel .rate-note:empty{padding-bottom:0}
+#ratingPanel button:focus-visible{outline:3px solid #7b3f60;outline-offset:3px}
+@media(max-width:430px){#ratingPanel{width:calc(100vw - 8px);height:calc(100dvh - 8px);border-radius:18px}}
 </style>
 <dialog id="timePopup" class="time-popup" aria-labelledby="timePopupTitle" aria-describedby="timePopupMsg"><span class="time-popup-spark" aria-hidden="true">✦ ✿ ✦</span><h2 id="timePopupTitle">🎒 8시 30분이에요!</h2><p id="timePopupMsg">지아야, 이제 유치원 출발할 시간이에요 ✨</p><button type="button" class="time-popup-ok" id="timePopupOk" autofocus>확인</button></dialog>
 <dialog id="dailyStudy" class="study-popup" aria-label="오늘의 속담">
@@ -737,11 +799,35 @@ body.night .talk-toast{display:none!important}
 <dialog id="playPick" aria-label="심심할 때 뽑기">
 <span class="pick-kicker" id="pickKicker">🎲 심심할 때 뽑기</span>
 <div class="pick-chips" id="pickChips" role="group" aria-label="놀이 영역 고르기"></div>
-<div class="pick-card" id="pickCard" data-area="make">
-<span class="pick-badge" id="pickBadge">🎨 만들기 · 꾸미기</span>
-<p class="pick-text" id="pickText" aria-live="polite">🎲 무엇을 해 볼까?</p>
+<div class="pick-stage">
+ <div class="pick-confetti" id="pickConfetti" aria-hidden="true"></div>
+ <div class="pick-card" id="pickCard" data-area="make">
+  <span class="pick-badge" id="pickBadge">🎨 만들기 · 꾸미기</span>
+  <p class="pick-text" id="pickText" aria-live="polite">🎲 무엇을 해 볼까?</p>
+ </div>
 </div>
-<div class="pick-btns"><button type="button" class="pick-speak" id="pickSpeak">🔊 읽어 주기</button><button type="button" class="pick-again" id="pickAgain" autofocus>🎲 다른 놀이 뽑기</button><button type="button" class="pick-close" id="pickClose">닫기</button></div>
+<div class="pick-rating">
+ <span class="pick-ask" id="pickAsk">이 놀이 어땠어?</span>
+ <div class="pick-stars" id="pickStars" role="group" aria-label="이 놀이에 별점 주기"></div>
+ <span class="pick-score" id="pickScore" role="status"></span>
+</div>
+<div class="pick-btns"><button type="button" class="pick-speak" id="pickSpeak">🔊 읽어 주기</button><button type="button" class="pick-again" id="pickAgain">🎲 다른 놀이 뽑기</button><button type="button" class="pick-close" id="pickClose">닫기</button></div>
+</dialog>
+
+<dialog id="ratingPanel" aria-label="지아 놀이 별점 기록">
+ <div class="rate-head">
+  <span class="rate-title">⭐ 지아 놀이 별점 기록</span>
+  <button type="button" class="rate-icon" id="rateRefresh" aria-label="별점 기록 새로 고치기" title="새로 고치기">↻</button>
+  <button type="button" class="rate-icon" id="rateClose" aria-label="별점 기록 닫기">✕</button>
+ </div>
+ <p class="rate-summary" id="rateSummary">기록을 불러오는 중이에요…</p>
+ <div class="rate-sorts" role="group" aria-label="정렬 방법">
+  <button type="button" class="rate-sort" data-sort="recent" aria-pressed="true">⏱ 최근 순</button>
+  <button type="button" class="rate-sort" data-sort="rating" aria-pressed="false">⭐ 별점 높은 순</button>
+ </div>
+ <div class="rate-list" id="rateList"></div>
+ <div class="rate-foot"><button type="button" class="rate-btn" id="rateBackup">⬇️ JSON 백업</button><button type="button" class="rate-btn danger" id="rateReset">🗑 기록 초기화</button></div>
+ <p class="rate-note" id="rateNote" role="status"></p>
 </dialog>
 
 <dialog id="talkPanel" aria-label="가족 톡과 가족 전화">
@@ -2111,7 +2197,7 @@ try{if(window.jiaSync){window.jiaSync.onValue(key,applyRemote);window.jiaMission
 })();
 </script>
 <script>
-/* ---------- 🎲 심심할 때 뽑기 ---------- */
+/* ---------- 🎲 심심할 때 뽑기 (+ ⭐ 별점 기록) ---------- */
 window.jiaPlayPick=(function(){
  'use strict';
  const q=id=>document.getElementById(id);
@@ -2235,38 +2321,216 @@ window.jiaPlayPick=(function(){
   ]
  };
  const ALL=[];
- for(const a of AREAS)for(const t of PLAYS[a.key])ALL.push({area:a.key,text:t});
+ for(const a of AREAS)for(const t of PLAYS[a.key]||[])ALL.push({id:'p'+(ALL.length+1),area:a.key,text:t});
+
  const dialog=q('playPick'),cardEl=q('pickCard'),badgeEl=q('pickBadge'),textEl=q('pickText'),chipsEl=q('pickChips'),
-       openBtn=q('playPickOpen'),againEl=q('pickAgain'),speakEl=q('pickSpeak'),closeEl=q('pickClose');
+       openBtn=q('playPickOpen'),againEl=q('pickAgain'),speakEl=q('pickSpeak'),closeEl=q('pickClose'),
+       confettiEl=q('pickConfetti'),askEl=q('pickAsk'),starsEl=q('pickStars'),scoreEl=q('pickScore');
  if(!dialog||!cardEl||!openBtn||!chipsEl)return {open:function(){},close:function(){},count:ALL.length,plays:PLAYS};
- let areaKey='all',current=null;
+ let areaKey='all',current=null,spinning=false,limbo=false,lastTick=0,lastSpin=0;
  function areaOf(k){for(const a of AREAS)if(a.key===k)return a;return AREAS[0]}
  function pool(){return areaKey==='all'?ALL:ALL.filter(p=>p.area===areaKey)}
  function draw(){
   const list=pool();if(!list.length)return current;
   let p=list[Math.floor(Math.random()*list.length)];
   if(list.length>1&&current){let g=0;while(p.area===current.area&&p.text===current.text&&g<40){p=list[Math.floor(Math.random()*list.length)];g++}}
-  current=p;return p;
+  return p;
  }
- function paint(p){
+ function paintText(p){
   if(!p)return;
   const a=areaOf(p.area);
   cardEl.dataset.area=p.area;
   badgeEl.textContent=a.label;
   textEl.textContent=p.text;
-  try{textEl.style.animation='none';void textEl.offsetWidth;textEl.style.animation=''}catch(e){}
   dialog.setAttribute('aria-label','심심할 때 뽑기 · '+a.label);
-  textEl.setAttribute('aria-live','polite');
  }
+
+ /* ── 효과음 (Web Audio, 클릭 제스처 안에서 연다) ── */
+ let actx=null;
+ function soundOn(){try{return localStorage.getItem('jia-mission-sound-v1')!=='off'}catch(e){return true}}
+ function ac(){
+  if(!soundOn())return null;
+  try{
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;
+   if(!actx)actx=new AC();
+   if(actx.state!=='running'){try{actx.resume().catch(()=>{})}catch(e){}}
+   return actx;
+  }catch(e){actx=null;return null}
+ }
+ function note(ctx,t,f,vol,dur,type){
+  try{
+   const o=ctx.createOscillator(),g=ctx.createGain();
+   o.type=type||'sine';o.frequency.value=f;
+   g.gain.setValueAtTime(.0001,t);
+   g.gain.exponentialRampToValueAtTime(Math.max(.0006,vol),t+.012);
+   g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+   o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+dur+.05);
+   o.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}};
+  }catch(e){}
+ }
+ function tickSound(){
+  const ctx=ac();if(!ctx)return;
+  const now=Date.now();if(now-lastTick<40)return;lastTick=now;
+  note(ctx,ctx.currentTime+.004,980+Math.random()*460,.045,.045,'triangle');
+ }
+ function landSound(){
+  const ctx=ac();if(!ctx)return;
+  const t=ctx.currentTime+.02;
+  [1046.50,1318.51,1568.00,2093.00].forEach((f,i)=>{
+   note(ctx,t+i*.075,f,.12,.55,'sine');
+   note(ctx,t+i*.075,f*2,.04,.34,'sine');
+  });
+  note(ctx,t+.32,2637.02,.05,.5,'sine');
+ }
+ function starSound(level){
+  const ctx=ac();if(!ctx)return;
+  const t=ctx.currentTime+.01,base=740+level*90;
+  note(ctx,t,base,.09,.14,'triangle');
+  note(ctx,t+.08,base*1.5,.07,.2,'sine');
+ }
+
+ /* ── 뽑기 연출: 룰렛처럼 돌다가 멈추고 반짝이 ── */
+ function confetti(){
+  if(!confettiEl)return;
+  const faces=['✨','⭐','🎉','💗','🌟','🎈','💫'];
+  const colors=['#f5a3c7','#f7cf6b','#a7c8f2','#b7e0c0','#d9b9f2'];
+  confettiEl.innerHTML='';
+  for(let i=0;i<26;i++){
+   const piece=document.createElement('i');
+   const emoji=i%3!==0;
+   piece.textContent=emoji?faces[Math.floor(Math.random()*faces.length)]:'●';
+   if(!emoji)piece.style.color=colors[Math.floor(Math.random()*colors.length)];
+   piece.style.left=(6+Math.random()*88)+'%';
+   piece.style.setProperty('--dx',(Math.random()*90-45)+'px');
+   piece.style.setProperty('--dy',(90+Math.random()*80)+'px');
+   piece.style.setProperty('--rot',(Math.random()*420-210)+'deg');
+   piece.style.animationDelay=(Math.random()*.22)+'.35s';
+   confettiEl.append(piece);
+  }
+  setTimeout(()=>{try{confettiEl.innerHTML=''}catch(e){}},2400);
+ }
+ function spinTo(finalPick){
+  if(spinning||!finalPick)return;
+  spinning=true;
+  againEl.disabled=true;speakEl.disabled=true;
+  for(const c of chipsEl.children)c.disabled=true;
+  try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}
+  cardEl.classList.remove('landed');
+  cardEl.classList.add('spinning');
+  try{textEl.setAttribute('aria-live','off')}catch(e){}
+  const list=pool(),dur=900,t0=performance.now();
+  const still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still){finish();return}
+  tickSound();
+  function frame(){
+   const t=performance.now()-t0;
+   if(t>=dur){finish();return}
+   const p=t/dur,gap=48+Math.pow(p,2)*115;
+   if(t-lastSpin>=gap){lastSpin=t;paintText(list[Math.floor(Math.random()*list.length)]);tickSound()}
+   requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  function finish(){
+   spinning=false;
+   againEl.disabled=false;speakEl.disabled=false;
+   for(const c of chipsEl.children)c.disabled=false;
+   cardEl.classList.remove('spinning');
+   current=finalPick;
+   paintText(finalPick);
+   try{textEl.setAttribute('aria-live','polite')}catch(e){}
+   cardEl.classList.add('landed');
+   landSound();confetti();
+   resetRating(finalPick);
+   setTimeout(()=>{try{cardEl.classList.remove('landed')}catch(e){}},700);
+   setTimeout(()=>{if(dialog.open)speak(finalPick)},300);
+   try{againEl.focus({preventScroll:true})}catch(e){}
+  }
+ }
+
+ /* ── 읽어 주기 ── */
  function speechOf(p){if(!p)return '';const a=areaOf(p.area);return a.say+' 놀이! '+p.text}
- function speak(p){try{if(typeof window.jiaSpeak==='function')window.jiaSpeak(speechOf(p||current||draw()))}catch(e){}}
- function fresh(){
-  const p=draw();paint(p);speak(p);return p;
+ function speak(p){try{if(typeof window.jiaSpeak==='function')window.jiaSpeak(speechOf(p||current))}catch(e){}}
+
+ /* ── ⭐ 별점 (localStorage + Firebase rooms/<room>/playRatings) ── */
+ const RKEY='jia-play-ratings-v1';
+ const DB='https://jia-timeboard-default-rtdb.asia-southeast1.firebasedatabase.app';
+ const ROOM_KEY='jia-family-room-v1', DEF_ROOM='jia-family-home-920115';
+ function roomCode(){try{const r=localStorage.getItem(ROOM_KEY);if(r&&/^[A-Za-z0-9_-]{10,64}$/.test(r))return r}catch(e){}return DEF_ROOM}
+ function loadRatings(){try{const v=JSON.parse(localStorage.getItem(RKEY)||'[]');return Array.isArray(v)?v.filter(r=>r&&r.playId&&r.rating):[]}catch(e){return []}}
+ function saveRatings(list){try{localStorage.setItem(RKEY,JSON.stringify(list.slice(-800)))}catch(e){}}
+ function lastFor(playId){const list=loadRatings();for(let i=list.length-1;i>=0;i--)if(list[i].playId===playId)return list[i];return null}
+ function pushRemote(rec,cb){
+  let done=false;const finish=(ok)=>{if(done)return;done=true;if(cb)cb(ok)};
+  if(window.firebase&&window.firebase.database){
+   try{
+    window.firebase.database().ref('rooms/'+roomCode()+'/playRatings/'+rec.id).set(rec).then(()=>finish(true)).catch(()=>rest());
+    return;
+   }catch(e){}
+  }
+  rest();
+  function rest(){
+   const url=DB+'/rooms/'+encodeURIComponent(roomCode())+'/playRatings/'+encodeURIComponent(rec.id)+'.json';
+   fetch(url,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(rec)}).then(r=>finish(Boolean(r&&r.ok))).catch(()=>finish(false));
+  }
  }
+ function pullRemote(){
+  return new Promise(resolve=>{
+   const got=v=>resolve(v&&typeof v==='object'?Object.keys(v).map(k=>Object.assign({id:k},v[k])):[]);
+   if(window.firebase&&window.firebase.database){
+    try{
+     window.firebase.database().ref('rooms/'+roomCode()+'/playRatings').once('value').then(s=>got(s&&s.val())).catch(()=>rest());
+     return;
+    }catch(e){}
+   }
+   rest();
+   function rest(){
+    fetch(DB+'/rooms/'+encodeURIComponent(roomCode())+'/playRatings.json',{cache:'no-store'}).then(r=>r&&r.ok?r.json():null).then(got).catch(()=>resolve(null));
+   }
+  });
+ }
+ function mergeRecords(remote){
+  const map=new Map();
+  for(const r of loadRatings())map.set(r.id,r);
+  if(Array.isArray(remote))for(const r of remote){if(r&&r.playId&&r.rating&&!map.has(r.id))map.set(r.id,r)}
+  return Array.from(map.values()).filter(r=>r&&r.playId&&r.rating);
+ }
+ function paintStars(n){
+  if(!starsEl)return;
+  const stars=starsEl.querySelectorAll('.pick-star');
+  stars.forEach((b,i)=>{const on=i<n;b.textContent=on?'⭐':'☆';b.setAttribute('aria-pressed',String(on))});
+ }
+ function resetRating(p){
+  paintStars(0);
+  if(askEl)askEl.textContent='이 놀이 어땠어?';
+  const prev=p?lastFor(p.id):null;
+  if(scoreEl)scoreEl.textContent=prev?('지난번엔 ⭐'+prev.rating):'';
+ }
+ function rate(value){
+  if(spinning||!current||limbo)return;
+  const now=Date.now();
+  const prev=lastFor(current.id);
+  let rec;
+  if(prev&&prev.ratedAt&&(now-Date.parse(prev.ratedAt))<120000){
+   rec=Object.assign({},prev,{rating:value,ratedAt:new Date(now).toISOString()});
+   const list=loadRatings().map(r=>r.id===rec.id?rec:r);saveRatings(list);
+  }else{
+   rec={id:String(now)+'-'+Math.random().toString(36).slice(2,6),playId:current.id,category:current.area,title:current.text,rating:value,ratedAt:new Date(now).toISOString()};
+   const list=loadRatings();list.push(rec);saveRatings(list);
+  }
+  paintStars(value);
+  const tapped=starsEl&&starsEl.querySelectorAll('.pick-star')[value-1];
+  if(tapped){tapped.classList.remove('pop');void tapped.offsetWidth;tapped.classList.add('pop')}
+  if(askEl)askEl.textContent='⭐'+value+'점';
+  if(scoreEl)scoreEl.textContent='저장 중…';
+  starSound(value);
+  pushRemote(rec,ok=>{if(scoreEl)scoreEl.textContent=ok?'저장했어요 ♡':'이 기기에 저장했어요'});
+  try{window.jiaSpeak('별 '+value+'개! 고마워 지아 ♡')}catch(e){}
+ }
+
+ /* ── 팝업 열고 닫기 ── */
  function open(){
   if(!dialog.open){if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','')}
-  fresh();
-  try{againEl.focus({preventScroll:true})}catch(e){try{againEl.focus()}catch(_){}}
+  spinTo(draw());
  }
  function close(){if(typeof dialog.close==='function')dialog.close();else dialog.removeAttribute('open')}
  function buildChips(){
@@ -2277,20 +2541,129 @@ window.jiaPlayPick=(function(){
    b.type='button';b.className='pick-chip';b.dataset.key=it.key;b.textContent=it.chip;
    b.setAttribute('aria-pressed',String(it.key===areaKey));
    b.addEventListener('click',()=>{
+    if(spinning)return;
     areaKey=it.key;
     for(const c of chipsEl.children)c.setAttribute('aria-pressed',String(c.dataset.key===areaKey));
-    fresh();
+    spinTo(draw());
    });
    chipsEl.append(b);
   }
  }
+ function buildStars(){
+  if(!starsEl)return;
+  starsEl.innerHTML='';
+  for(let i=1;i<=5;i++){
+   const b=document.createElement('button');
+   b.type='button';b.className='pick-star';b.textContent='☆';
+   b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',i+'점 주기');
+   b.addEventListener('click',()=>rate(i));
+   starsEl.append(b);
+  }
+ }
  if(openBtn)openBtn.addEventListener('click',open);
- if(againEl)againEl.addEventListener('click',()=>fresh());
+ if(againEl)againEl.addEventListener('click',()=>spinTo(draw()));
  if(speakEl)speakEl.addEventListener('click',()=>speak());
  if(closeEl)closeEl.addEventListener('click',close);
  dialog.addEventListener('close',()=>{try{openBtn.focus({preventScroll:true})}catch(e){}});
- buildChips();
- return {open:open,close:close,draw:draw,pick:()=>current,speech:()=>speechOf(current),count:ALL.length,plays:PLAYS,areas:AREAS};
+ try{dialog.addEventListener('cancel',()=>{try{window.speechSynthesis&&window.speechSynthesis.cancel()}catch(e){}})}catch(e){}
+ buildChips();buildStars();paintStars(0);
+
+ /* ── ⚙️ 관리: ⭐ 지아 놀이 별점 기록 ── */
+ const panel=q('ratingPanel'),rateList=q('rateList'),rateSummary=q('rateSummary'),rateNote=q('rateNote'),
+       rateCloseEl=q('rateClose'),rateRefreshEl=q('rateRefresh'),rateBackupEl=q('rateBackup'),rateResetEl=q('rateReset'),
+       adminRateOpen=q('adminRatingOpen');
+ let cache=[],sortBy='recent',remoteOk=null;
+ function whenText(iso){
+  try{return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso))}catch(e){return String(iso||'')}
+ }
+ function sorted(){
+  const list=cache.slice();
+  if(sortBy==='rating')list.sort((a,b)=>(Number(b.rating)||0)-(Number(a.rating)||0)||String(b.ratedAt).localeCompare(String(a.ratedAt)));
+  else list.sort((a,b)=>String(b.ratedAt).localeCompare(String(a.ratedAt)));
+  return list;
+ }
+ function paintPanel(){
+  if(!rateList)return;
+  const list=sorted();
+  const total=cache.length;
+  const avg=total?cache.reduce((s,r)=>s+(Number(r.rating)||0),0)/total:0;
+  if(rateSummary)rateSummary.textContent=total?('총 '+total+'번 · 평균 ⭐'+avg.toFixed(1)+' · '+(remoteOk===false?'📱 이 기기 기록만':'☁️ Firebase와 함께 저장')):'아직 기록이 없어요. 지아가 뽑기에서 별을 눌러 주면 여기에 쌓여요.';
+  rateList.innerHTML='';
+  if(!list.length){
+   const p=document.createElement('p');p.className='rate-empty';p.textContent='🌱 아직 쌓인 별점이 없어요.\n대시보드의 🎲 심심할 때 뽑기에서 놀이를 하고 별을 눌러 보세요.';
+   rateList.append(p);return;
+  }
+  for(const r of list){
+   const row=document.createElement('div');row.className='rate-row';
+   const n=Math.max(1,Math.min(5,Number(r.rating)||0));
+   const stars=document.createElement('span');stars.className='rate-stars';stars.textContent='⭐'.repeat(n)+'☆'.repeat(5-n);
+   const main=document.createElement('div');main.className='rate-main';
+   const name=document.createElement('span');name.className='rate-name';name.textContent=r.title||'(놀이 이름 없음)';
+   const meta=document.createElement('span');meta.className='rate-meta';
+   const areaLabel=areaOf(r.category).chip;
+   meta.textContent=areaLabel+' · '+whenText(r.ratedAt);
+   main.append(name,meta);row.append(stars,main);rateList.append(row);
+  }
+ }
+ function refreshRemote(){
+  if(rateNote)rateNote.textContent='☁️ 기록을 불러오는 중…';
+  return pullRemote().then(remote=>{
+   remoteOk=remote!==null;
+   cache=mergeRecords(remote);
+   if(remoteOk)saveRatings(cache);
+   if(rateNote)rateNote.textContent=remoteOk?'☁️ Firebase 기록까지 모두 불러왔어요.':'📱 연결이 안 되어 이 기기 기록만 보여요.';
+   paintPanel();
+  }).catch(()=>{remoteOk=false;cache=mergeRecords(null);paintPanel();if(rateNote)rateNote.textContent='📱 이 기기 기록만 보여요.'});
+ }
+ function openRatings(){
+  if(!panel)return;
+  cache=mergeRecords(null);
+  paintPanel();
+  if(typeof panel.showModal==='function')panel.showModal();else panel.setAttribute('open','');
+  try{rateCloseEl.focus({preventScroll:true})}catch(e){}
+  refreshRemote();
+ }
+ function closeRatings(){if(!panel)return;if(typeof panel.close==='function')panel.close();else panel.removeAttribute('open')}
+ if(adminRateOpen)adminRateOpen.addEventListener('click',openRatings);
+ if(rateCloseEl)rateCloseEl.addEventListener('click',closeRatings);
+ if(rateRefreshEl)rateRefreshEl.addEventListener('click',()=>{refreshRemote()});
+ if(panel){
+  panel.querySelectorAll('.rate-sort').forEach(b=>{
+   b.addEventListener('click',()=>{
+    sortBy=b.dataset.sort||'recent';
+    panel.querySelectorAll('.rate-sort').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.sort===sortBy)));
+    paintPanel();
+   });
+  });
+ }
+ if(rateBackupEl)rateBackupEl.addEventListener('click',()=>{
+  try{
+   const list=cache.slice();
+   const payload={app:'jia-home-dashboard-play-ratings',exportedAt:new Date().toISOString(),count:list.length,ratings:list};
+   const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+   const d=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='지아-놀이-별점-'+d+'.json';
+   document.body.append(a);a.click();a.remove();
+   setTimeout(()=>{try{URL.revokeObjectURL(a.href)}catch(e){}},5000);
+   if(rateNote)rateNote.textContent='⬇️ 별점 기록 '+list.length+'개를 파일로 저장했어요.';
+  }catch(e){if(rateNote)rateNote.textContent='백업 파일을 만들 수 없어요. 잠시 뒤 다시 해 주세요.'}
+ });
+ if(rateResetEl)rateResetEl.addEventListener('click',()=>{
+  if(!cache.length){if(rateNote)rateNote.textContent='지울 기록이 없어요.';return}
+  let ok=false;
+  try{ok=window.confirm('지아가 준 별점 기록 '+cache.length+'개를 모두 지울까요?\n지운 기록은 되돌릴 수 없어요.')}catch(e){ok=true}
+  if(!ok)return;
+  limbo=true;
+  cache=[];saveRatings([]);paintPanel();
+  const url=DB+'/rooms/'+encodeURIComponent(roomCode())+'/playRatings.json';
+  fetch(url,{method:'DELETE'}).then(r=>{
+   if(rateNote)rateNote.textContent=r&&r.ok?'🗑 기록을 모두 지웠어요.':'📱 이 기기 기록만 지웠어요. (연결되면 다시 지워 주세요)';
+  }).catch(()=>{if(rateNote)rateNote.textContent='📱 이 기기 기록만 지웠어요. (연결되면 다시 지워 주세요)'}).finally(()=>{limbo=false});
+ });
+
+ return {open:open,close:close,draw:draw,pick:()=>current,speech:()=>speechOf(current),count:ALL.length,plays:PLAYS,areas:AREAS,
+         ratings:{list:()=>loadRatings(),open:openRatings,close:closeRatings,refresh:refreshRemote},
+         debug:()=>({spinning:spinning,area:areaKey,current:current&&current.id,actx:actx?actx.state:'none',remote:remoteOk,cached:cache.length})};
 })();
 </script>
 <script>
