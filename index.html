@@ -2572,7 +2572,7 @@ window.jiaPlayPick=(function(){
  const panel=q('ratingPanel'),rateList=q('rateList'),rateSummary=q('rateSummary'),rateNote=q('rateNote'),
        rateCloseEl=q('rateClose'),rateRefreshEl=q('rateRefresh'),rateBackupEl=q('rateBackup'),rateResetEl=q('rateReset'),
        adminRateOpen=q('adminRatingOpen');
- let cache=[],sortBy='recent',remoteOk=null;
+ let cache=[],sortBy='recent',remoteOk=null,adminWasOpen=false;
  function whenText(iso){
   try{return new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}).format(new Date(iso))}catch(e){return String(iso||'')}
  }
@@ -2619,11 +2619,21 @@ window.jiaPlayPick=(function(){
   if(!panel)return;
   cache=mergeRecords(null);
   paintPanel();
+  const adminDlg=q('admin');
+  adminWasOpen=Boolean(adminDlg&&adminDlg.open);
+  if(adminWasOpen){try{adminDlg.close()}catch(e){}}
   if(typeof panel.showModal==='function')panel.showModal();else panel.setAttribute('open','');
   try{rateCloseEl.focus({preventScroll:true})}catch(e){}
   refreshRemote();
  }
  function closeRatings(){if(!panel)return;if(typeof panel.close==='function')panel.close();else panel.removeAttribute('open')}
+ if(panel)panel.addEventListener('close',()=>{
+  if(adminWasOpen){
+   adminWasOpen=false;
+   const adminDlg=q('admin');
+   if(adminDlg){try{if(typeof adminDlg.showModal==='function')adminDlg.showModal();else adminDlg.setAttribute('open','')}catch(e){}}
+  }
+ });
  if(adminRateOpen)adminRateOpen.addEventListener('click',openRatings);
  if(rateCloseEl)rateCloseEl.addEventListener('click',closeRatings);
  if(rateRefreshEl)rateRefreshEl.addEventListener('click',()=>{refreshRemote()});
